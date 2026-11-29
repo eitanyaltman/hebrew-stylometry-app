@@ -29,19 +29,18 @@ input[type=checkbox],input[type=file]{width:auto}
 .heb{flex:1;direction:rtl;text-align:right;font-size:20px;line-height:1.7;font-family:"SBL Hebrew","Ezra SIL","Times New Roman",serif}.qv{color:var(--mut);font-size:17px}
 .pw{position:relative}.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:4px 8px;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.25);white-space:nowrap;z-index:5}.tip b{font-size:13px}.lgk{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0;font-size:12px}.lgk svg{vertical-align:-3px;margin-right:4px}
 .nt{white-space:pre-wrap;font-style:italic}td[data-wk]{cursor:pointer}td[data-wk]:hover{outline:2px solid var(--ac);outline-offset:-2px}#wx{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow:auto}#wx[hidden]{display:none}#wxp{background:var(--bg);border:1px solid var(--bd);border-radius:8px;max-width:980px;width:100%;padding:12px 14px;position:relative}#wxp .x{position:absolute;right:10px;top:8px}
-.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}.bar .ed{margin-left:auto;padding-left:24px}
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}.bar .ed{margin-left:auto;padding-left:24px}.r.gtc{border-left:3px solid var(--ac);padding-left:6px}.tag.gt{color:var(--ac);border-color:var(--ac);font-weight:600}
 </style></head><body>
 <h1>Hebrew Stylometry (Higher Criticism)</h1>
 <div class="m">Reproduces the method of Faigenbaum-Golovin et al. (PLOS ONE 2025) on the Open Scriptures Hebrew Bible (CC BY). The three built-in corpora are a reproduction, not an exact replica of the paper's numbers. <span id="st">Loading…</span> &middot; <a href="validation.html">How closely does this match the paper? &rarr;</a></div>
 <label class="m" style="display:inline-flex;gap:6px;align-items:center;margin-top:4px" title="Proper names, gentilic nouns and pronoun suffixes track narration and characters (genre) more than authorship. Excluding them removes about 17% of tokens. The paper includes them, so leave this off to compare with the paper."><input type="checkbox" id="mask"> Exclude proper names, gentilic nouns and pronoun suffixes from all tests</label>
 
-<div class="tabs" role="tablist"><button data-a="tab" data-t="home" class="on">Home</button><button data-a="tab" data-t="unit">Unit builder</button><button data-a="tab" data-t="sec">Section builder</button><button data-a="tab" data-t="corp">Corpus builder</button></div>
+<div class="tabs" role="tablist"><button data-a="tab" data-t="home" class="on">Home</button><button data-a="tab" data-t="unit">Unit builder</button><button data-a="tab" data-t="corp">Corpus builder</button></div>
 
 <div id="p-home" class="pane">
 <div class="g">
 <div class="col">
-<section><h2>Corpora <span class="m">(a group of units)</span></h2><div id="cl" class="l"></div></section>
-<section><h2>Sections <span class="m">(a set of units, each tested separately)</span></h2><div id="hl" class="l"></div></section>
+<section><h2>Corpora <span class="m">(a group of units; <b>bold</b> with a GTC tag = Ground Truth Corpus, a reference)</span></h2><div id="cl" class="tall"></div></section>
 </div>
 <div class="col">
 <section><h2>Units <span class="m">(a text made of verse ranges)</span></h2><input id="uf" placeholder="Filter units (e.g. Deut 6, Exod)…"><div id="ut" class="tall tree"></div></section>
@@ -67,29 +66,21 @@ input[type=checkbox],input[type=file]{width:auto}
 <div><button id="up">Preview Hebrew</button> <button id="us">Save unit</button> <button id="uc" hidden data-a="ucancel">Cancel edit / new unit</button> <span id="um" class="m"></span></div>
 <div id="upv"></div></section></div>
 
-<div id="p-sec" class="pane" hidden>
-<section><h2>Your custom sections</h2><div id="sl" class="l"></div></section>
-<section><h2 id="sh">Section builder <span class="m">(a set of units, each tested separately)</span></h2>
-<p class="m">The method is calibrated on chapter-sized texts (roughly 400–1,000 tokens), and long texts give p-values that are too low. To test a long text, cut it into several chapter-sized units (Unit builder), group them here, and test them one by one. Nothing is pooled: each unit gets its own p-value against each corpus.</p>
-<input id="sn" placeholder="Name">
-<textarea id="snote" rows="2" placeholder="Notes (optional)"></textarea>
-<input id="sf" placeholder="Filter units…">
-<div id="sxt" class="tall tree"></div>
-<div class="m" id="scn">0 units selected</div>
-<button id="sb">Save section</button> <button id="sk" hidden data-a="scancel">Cancel edit / new section</button> <span id="sm" class="m"></span></section></div>
-
 <div id="p-corp" class="pane" hidden>
 <section><h2>Your custom corpora</h2><div id="cu" class="l"></div></section>
 <section><h2 id="ch">Corpus builder <span class="m">(a group of units)</span></h2>
+<p class="m">A corpus is a named group of units. A <b>Ground Truth Corpus (GTC)</b> is a corpus used as a reference: other texts are tested against it, it gets a leave-one-out internal test, and it is a column in the comparison tables. A corpus that is not a GTC is tested instead: each of its units is compared with every GTC on its own. The method is calibrated on chapter-sized texts (roughly 400–1,000 tokens) and long texts give p-values that are too low, so to test a long text, cut it into chapter-sized units (Unit builder) and group them here without ticking GTC.</p>
 <input id="cn" placeholder="Name">
 <input id="cs" placeholder="Short label for table column headers (optional, e.g. Ark)" maxlength="20">
 <textarea id="cnote" rows="2" placeholder="Notes (optional)"></textarea>
 <input id="cf" placeholder="Filter units…">
 <div id="ct" class="tall tree"></div>
-<div class="m"><span id="cc">0 units selected</span>. Minimums: 5 testable units, 5,000 tokens, 250 tokens per unit.</div>
+<div class="m"><span id="cc">0 units selected</span></div>
+<label><input type="checkbox" id="cgtc" disabled> Ground Truth Corpus (GTC)</label> <span class="m">A GTC needs at least 5 testable units, 5,000 tokens, and 250 tokens per unit.</span>
+<div id="cgw" class="warn m"></div>
 <button id="cb">Save corpus</button> <button id="cx" hidden data-a="ccancel">Cancel edit / new corpus</button> <span id="cm" class="m"></span></section></div>
 
-<div><button id="ex">Export my units/corpora/sections</button> <label class="m">Import: <input type="file" id="im" accept=".json"></label></div>
+<div><button id="ex">Export my units and corpora</button> <label class="m">Import: <input type="file" id="im" accept=".json"></label></div>
 <p class="m">Units and corpora you create are saved in this browser only. Export them to keep a copy or move them elsewhere.</p>
 
 <div id="wx" hidden><div id="wxp" role="dialog" aria-label="Words behind this result"><button class="x" data-a="wxclose" title="Close (Esc)">✕ Close</button><div id="wxb"></div></div></div>
@@ -101,10 +92,11 @@ let RAW=null,MASKED=false;
 function initIdx(){if(!MASKED){Stylo.init(RAW);return}const drop=new Set(RAW.features.map((f,i)=>/^<N[pg]>$|^\[Sp/.test(f)?i:-1).filter(i=>i>=0)),books={};
  for(const b in RAW.books){const o={};for(const v in RAW.books[b]){const a=RAW.books[b][v],r=[];for(let i=0;i<a.length;i+=2)if(!drop.has(a[i]))r.push(a[i],a[i+1]);o[v]=r}books[b]=o}
  Stylo.init({...RAW,books})}
-let base,CHU={},U={},C={},mem={},my={units:{},corpora:{},sections:{}},SEC={};
-const openSt={},selC=new Set(),selS=new Set(),selOf=m=>m==='picks'?selS:selC,pick=new Set(),docs={};
+let base,CHU={},U={},C={},mem={},my={units:{},corpora:{}};
+const openSt={},selC=new Set(),pick=new Set(),docs={};
 const pb=p=>p===null?'':p<=.01?'b2':p<=.05?'b3':p<=.10?'b4':p<=.30?'':p<=.60?'b6':'b7';
 const LEGEND='<div class="lg2"><span style="background:rgba(170,20,20,.62)">≤ 0.01</span><span style="background:rgba(225,60,50,.40)">≤ 0.05</span><span style="background:rgba(245,140,30,.38)">≤ 0.10</span><span style="border:1px solid var(--bd)">0.10–0.30</span><span style="background:rgba(40,160,90,.20)">0.30–0.60</span><span style="background:rgba(40,160,90,.42)">&gt; 0.60</span> <span class="m" style="padding:0">Click any p-value to see the words behind it.</span></div>';
+const isG=k=>C[k].gtc!==false,gk=()=>Object.keys(C).filter(isG);
 const shortName=k=>C[k].short||C[k].name.split(/ [—(]/)[0];
 const rc=(p,a)=>`<td class="${p!==null&&p<=a?'bad':'ok'}">${p===null?'':p<=a?'rejected':'not rejected'}</td>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fp=p=>p<1e-3?p.toExponential(1):p.toFixed(3),fx=x=>x.toLocaleString();
@@ -113,9 +105,10 @@ const bname=k=>(Stylo.BOOKS.find(b=>b[0]===k)||[k,k])[1];
 const tok=id=>{try{return Stylo.quickTokens(U[id].ranges)}catch(e){return 0}};
 const lab=id=>U[id].auto?'Chapter '+U[id].ch:U[id].name;
 const parseRanges=t=>t.split(/[\n;]+/).map(s=>s.trim()).filter(Boolean);
-function load(){try{const j=JSON.parse((LS&&LS.getItem('stylo'))||'{}');my.units=j.units||{};my.corpora=j.corpora||{};my.sections=j.sections||{}}catch(e){}}
+function adopt(j){const o={units:j.units||{},corpora:j.corpora||{}};for(const k in (j.sections||{}))o.corpora[k]={...j.sections[k],gtc:false};return o}
+function load(){try{const j=JSON.parse((LS&&LS.getItem('stylo'))||'{}'),a=adopt(j);my.units=a.units;my.corpora=a.corpora;if(j.sections)save()}catch(e){}}
 function save(){try{LS&&LS.setItem('stylo',JSON.stringify(my))}catch(e){}}
-function merge(){U={...CHU,...base.units,...my.units};C={...base.corpora,...my.corpora};SEC={...(base.sections||{}),...my.sections};mem={};for(const k in base.corpora)for(const id of base.corpora[k].units)(mem[id]=mem[id]||[]).push(k)}
+function merge(){U={...CHU,...base.units,...my.units};C={...base.corpora,...my.corpora};mem={};for(const k in base.corpora)for(const id of base.corpora[k].units)(mem[id]=mem[id]||[]).push(k)}
 
 /* ---------- grouped unit trees (browse list and corpus picker) ---------- */
 function groups(){const custom=Object.keys(U).filter(id=>!U[id].auto);
@@ -123,42 +116,45 @@ function groups(){const custom=Object.keys(U).filter(id=>!U[id].auto);
 function rowB(id){const u=U[id],mine=!!my.units[id];
  return `<div class="r"><span>${esc(lab(id))}${u.ref?' <span class="m">(reference)</span>':''} <span class="m">${fx(tok(id))} tokens</span>${(mem[id]||[]).map(k=>` <span class="tag">${esc(k)}</span>`).join('')}${mine?' <span class="tag">mine</span>':''}</span><span class="nw"><button data-a="vu" data-id="${esc(id)}">View</button>${mine?` <button data-a="du" data-id="${esc(id)}" title="Delete this unit">&#10005;</button>`:''}</span></div>`}
 function rowP(id,mode){const u=U[id];
- return `<label class="r"><span><input type="checkbox" data-u="${esc(id)}"${selOf(mode).has(id)?' checked':''}> ${esc(lab(id))}${u.ref?' <span class="m">(reference)</span>':''} <span class="m">${fx(tok(id))} tokens</span>${(mem[id]||[]).map(k=>` <span class="tag">${esc(k)}</span>`).join('')}${u.auto?'':` <span class="m">${esc(u.ranges.join('; ').slice(0,56))}</span>`}</span></label>`}
+ return `<label class="r"><span><input type="checkbox" data-u="${esc(id)}"${selC.has(id)?' checked':''}> ${esc(lab(id))}${u.ref?' <span class="m">(reference)</span>':''} <span class="m">${fx(tok(id))} tokens</span>${(mem[id]||[]).map(k=>` <span class="tag">${esc(k)}</span>`).join('')}${u.auto?'':` <span class="m">${esc(u.ranges.join('; ').slice(0,56))}</span>`}</span></label>`}
 function fill(d){if(d._done||!d.open)return;d._done=true;
  const ctl=d._mode!=='browse'?`<div class="ctl"><button data-a="gall" data-g="${esc(d.dataset.g)}">Select all</button> <button data-a="gnone" data-g="${esc(d.dataset.g)}">None</button></div>`:'';
  d.querySelector('.gb').innerHTML=ctl+(d._ids.length?d._ids.map(id=>d._mode==='browse'?rowB(id):rowP(id,d._mode)).join(''):'<span class="m">Nothing here yet. Units you build with fewer than a full chapter appear here.</span>');updSel(d)}
-function updSel(d){if(d._mode==='browse')return;const n=d._ids.filter(i=>selOf(d._mode).has(i)).length;d.querySelector('.sc').textContent=n?` · ${n} selected`:''}
+function updSel(d){if(d._mode==='browse')return;const n=d._ids.filter(i=>selC.has(i)).length;d.querySelector('.sc').textContent=n?` · ${n} selected`:''}
 function drawTree(root,mode,q){q=(q||'').trim().toLowerCase();root.textContent='';
- for(const g of groups()){const src=mode==='picks'?g.ids.filter(id=>!U[id].ref):g.ids,ids=q?src.filter(id=>(U[id].name+' '+U[id].ranges.join(' ')).toLowerCase().includes(q)):src;if(q&&!ids.length)continue;
+ for(const g of groups()){const src=g.ids,ids=q?src.filter(id=>(U[id].name+' '+U[id].ranges.join(' ')).toLowerCase().includes(q)):src;if(q&&!ids.length)continue;
   const d=document.createElement('details'),key=mode+g.k;d.dataset.g=g.k;d._ids=ids;d._mode=mode;d.open=!!q||(key in openSt?openSt[key]:g.k==='custom');
   d.innerHTML=`<summary><b>${esc(g.t)}</b> <span class="m">${ids.length} ${g.w}${ids.length===1?'':'s'}</span><span class="sc m"></span></summary><div class="gb"></div>`;
   root.appendChild(d);fill(d)}}
-for(const id of ['ut','ct','sxt'])$('#'+id).addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'||!d.dataset.g)return;openSt[d._mode+d.dataset.g]=d.open;fill(d)},true);
-for(const [root,set,cnt] of [['#ct',selC,()=>selCount()],['#sxt',selS,()=>selSCount()]])$(root).addEventListener('change',e=>{const id=e.target.dataset.u;if(!id)return;e.target.checked?set.add(id):set.delete(id);
- const d=e.target.closest('details');if(d)updSel(d);cnt()});
-function selSCount(){const ids=[...selS];$('#scn').textContent=ids.length+' unit'+(ids.length===1?'':'s')+' selected · '+fx(ids.reduce((a,i)=>a+tok(i),0))+' tokens'}
-function selCount(){$('#cc').textContent=selC.size+' unit'+(selC.size===1?'':'s')+' selected'}
+for(const id of ['ut','ct'])$('#'+id).addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'||!d.dataset.g)return;openSt[d._mode+d.dataset.g]=d.open;fill(d)},true);
+$('#ct').addEventListener('change',e=>{const id=e.target.dataset.u;if(!id)return;e.target.checked?selC.add(id):selC.delete(id);
+ const d=e.target.closest('details');if(d)updSel(d);selCount()});
+function selCount(){const ids=[...selC];$('#cc').textContent=ids.length+' unit'+(ids.length===1?'':'s')+' selected · '+fx(ids.reduce((a,i)=>a+tok(i),0))+' tokens';gtcCheck()}
+function gtcCheck(){const cb=$('#cgtc'),w=$('#cgw');let e=selC.size?Stylo.validate([...selC],U):[];const none=!selC.size;
+ if(e.length>3)e=e.slice(0,3).concat('and '+(e.length-3)+' more.');
+ cb.disabled=none||e.length>0;if(cb.disabled)cb.checked=false;
+ w.innerHTML=none?'':e.length?'Cannot be a GTC yet: '+e.map(esc).join(' '):''}
 function render(){merge();
- $('#cl').innerHTML=Object.keys(C).map(k=>`<div class="r"><span>${esc(C[k].name)} <span class="m">${C[k].units.length} units${my.corpora[k]?' · mine':''}</span></span><span class="nw"><button data-a="vc" data-id="${esc(k)}">View</button>${my.corpora[k]?` <button data-a="dc" data-id="${esc(k)}" title="Delete this corpus">&#10005;</button>`:''}</span></div>`).join('');
- drawTree($('#ut'),'browse',$('#uf').value);drawTree($('#ct'),'pick',$('#cf').value);drawTree($('#sxt'),'picks',$('#sf').value);selCount();selSCount();
- const sk=Object.keys(SEC),secTok=k=>SEC[k].units.reduce((a,i)=>a+(U[i]?tok(i):0),0);
- $('#hl').innerHTML=sk.length?sk.map(k=>`<div class="r"><span>${esc(SEC[k].name)} <span class="m">${SEC[k].units.length} units · ${fx(secTok(k))} tokens${my.sections[k]?' · mine':''}</span></span><span class="nw"><button data-a="vs" data-id="${esc(k)}">View</button>${my.sections[k]?` <button data-a="ds" data-id="${esc(k)}" title="Delete this section">&#10005;</button>`:''}</span></div>`).join(''):'<span class="m">None yet. Build one in the Section builder tab, for example 3–5 chapter-sized units cut from a long text.</span>';
- $('#sl').innerHTML=Object.keys(my.sections).length?Object.keys(my.sections).map(k=>`<div class="r"><span>${esc(my.sections[k].name)} <span class="m">${my.sections[k].units.length} units · ${fx(secTok(k))} tokens</span></span><span class="nw"><button data-a="es" data-id="${esc(k)}">Edit</button> <button data-a="ds" data-id="${esc(k)}" title="Delete">&#10005;</button></span></div>`).join(''):'<span class="m">None yet. Sections you save appear here.</span>';
+ const ks=Object.keys(C).sort((a,b)=>isG(b)-isG(a)),ct=k=>C[k].units.reduce((a,i)=>a+(U[i]?tok(i):0),0);
+ $('#cl').innerHTML=ks.map(k=>{const g=isG(k),c=C[k],mine=!!my.corpora[k];return `<div class="r${g?' gtc':''}"><span>${g?`<b>${esc(c.name)}</b> <span class="tag gt">GTC</span>`:esc(c.name)} <span class="m">${c.units.length} units · ${fx(ct(k))} tokens${mine?' · mine':''}</span></span><span class="nw"><button data-a="vc" data-id="${esc(k)}">View</button>${mine?` <button data-a="dc" data-id="${esc(k)}" title="Delete this corpus">&#10005;</button>`:''}</span></div>`}).join('');
+ drawTree($('#ut'),'browse',$('#uf').value);drawTree($('#ct'),'pick',$('#cf').value);selCount();
  const mu=Object.keys(my.units),mc=Object.keys(my.corpora);
  $('#ul').innerHTML=mu.length?mu.map(id=>`<div class="r"><span>${esc(my.units[id].name)}${my.units[id].ref?' <span class="m">(reference)</span>':''} <span class="m">${fx(tok(id))} tokens · ${esc(my.units[id].ranges.join('; ').slice(0,60))}</span></span><span class="nw"><button data-a="eu" data-id="${esc(id)}">Edit</button> <button data-a="du" data-id="${esc(id)}" title="Delete">&#10005;</button></span></div>`).join(''):'<span class="m">None yet. Units you save appear here.</span>';
- $('#cu').innerHTML=mc.length?mc.map(id=>`<div class="r"><span>${esc(my.corpora[id].name)} <span class="m">${my.corpora[id].units.length} units</span></span><span class="nw"><button data-a="ec" data-id="${esc(id)}">Edit</button> <button data-a="dc" data-id="${esc(id)}" title="Delete">&#10005;</button></span></div>`).join(''):'<span class="m">None yet. Corpora you save appear here.</span>'}
+ $('#cu').innerHTML=mc.length?mc.map(id=>`<div class="r"><span>${esc(my.corpora[id].name)}${isG(id)?' <span class="tag gt">GTC</span>':''} <span class="m">${my.corpora[id].units.length} units</span></span><span class="nw"><button data-a="ec" data-id="${esc(id)}">Edit</button> <button data-a="dc" data-id="${esc(id)}" title="Delete">&#10005;</button></span></div>`).join(''):'<span class="m">None yet. Corpora you save appear here.</span>'}
 const MASKNOTE='<p class="warn m">Names, gentilics and pronoun suffixes excluded (not the paper\'s setup).</p>';
 const show=h=>{$('#out').innerHTML=(MASKED?MASKNOTE:'')+h;$('#out').scrollIntoView({block:'nearest',behavior:'smooth'})};
 
 /* ---------- views ---------- */
-function viewCorpus(id){const c=C[id],ids=c.units,F=new Set();let tk=0;
+function viewCorpus(id){const c=C[id],ids=c.units.filter(i=>U[i]),F=new Set(),g=isG(id);let tk=0;const sm=n=>n.length>3?n.slice(0,3).concat('and '+(n.length-3)+' more.'):n;
  ids.forEach(i=>{const u=Stylo.ucount(U[i]);tk+=u.tokens;u.arr.forEach((x,j)=>{if(x>0)F.add(j)})});const e=Stylo.validate(ids,U);
- show(`<h2>${esc(c.name)}</h2><p>${ids.length} units (${ids.filter(i=>!U[i].ref).length} testable) · ${fx(tk)} tokens · ${fx(F.size)} distinct features</p>${e.length?`<p class="bad">${e.map(esc).join('<br>')}</p>`:''}<p class="m">${ids.map(i=>esc(U[i].name)).join(', ')}</p>${note(c)}<div class="bar"><button data-a="ic" data-id="${esc(id)}">Run internal consistency</button><button data-a="xc" data-id="${esc(id)}">Compare to other corpora</button><button data-a="hc" data-id="${esc(id)}">HC discrepancy</button>${my.corpora[id]?`<span class="ed"><button data-a="ec" data-id="${esc(id)}">Edit custom corpus</button></span>`:''}</div><div id="ix"></div>`)}
+ const bar=g?`<button data-a="ic" data-id="${esc(id)}">Run internal consistency</button><button data-a="xc" data-id="${esc(id)}">Compare to other corpora</button><button data-a="hc" data-id="${esc(id)}">HC discrepancy</button>`:`<button data-a="ts" data-id="${esc(id)}">Test each unit vs corpora</button><button data-a="hs" data-id="${esc(id)}">HC discrepancy</button>`;
+ const st=g?(e.length?`<p class="bad">${sm(e).map(esc).join('<br>')}</p>`:''):`<p class="m">Not a GTC: it is not used as a reference and has no internal test; each of its units is tested against the GTCs. ${e.length?'It cannot be a GTC yet. '+sm(e).map(esc).join(' '):'It meets the GTC minimums; tick Ground Truth Corpus in the Corpus builder to use it as a reference.'}</p>`;
+ show(`<h2>${esc(c.name)} <span class="m">(${g?'GTC':'not a GTC'})</span></h2><p>${ids.length} units (${ids.filter(i=>!U[i].ref).length} testable) · ${fx(tk)} tokens · ${fx(F.size)} distinct features</p>${st}<p class="m">${ids.map(i=>esc(U[i].name)+(g?'':' ('+fx(tok(i))+')')).join(', ')}</p>${note(c)}<div class="bar">${bar}${my.corpora[id]?`<span class="ed"><button data-a="ec" data-id="${esc(id)}">Edit custom corpus</button></span>`:''}</div><div id="ix"></div>`)}
 function runInternal(id){$('#ix').textContent='Running…';setTimeout(()=>{try{const res=Stylo.internal(C[id].units,U);let rej=0;
  const rows=res.map(x=>{const p=x.r?x.r.p:null;if(p!==null&&p<=.05)rej++;return `<tr><td>${esc(U[x.id].name)}</td><td>${fx(Stylo.ucount(U[x.id]).tokens)}</td><td class="${pb(p)}"${p===null?'':wk(x.id,id)}>${p===null?'n/a':fp(p)}</td>${rc(p,.05)}${rc(p,.10)}</tr>`}).join('');
  $('#ix').innerHTML=`<p>Each testable unit against the rest of its own corpus (leave-one-out). Rejections: <b>${rej}</b> of ${res.length} (about 5% expected for a homogeneous corpus).</p><table><tr><th>Unit</th><th>Tokens</th><th>p</th><th>Result at 0.05</th><th>Result at 0.10</th></tr>${rows}</table>`}catch(e){$('#ix').innerHTML='<span class="bad">'+esc(e.message)+'</span>'}},30)}
 function compareCorpus(id){$('#ix').textContent='Running…';setTimeout(()=>{try{
- const ids=C[id].units.filter(i=>!U[i].ref),ks=[id].concat(Object.keys(C).filter(k=>k!==id)),sh=shortName,cls=pb;
+ const ids=C[id].units.filter(i=>!U[i].ref),ks=[id].concat(gk().filter(k=>k!==id)),sh=shortName,cls=pb;
  const R=ids.map(i=>ks.map(k=>{const r=Stylo.testVs(U[i],C[k].units,U);return r?r.p:null}));
  const top=R.map(r=>{let b=-1;r.forEach((p,c)=>{if(p!==null&&(b<0||p>r[b]))b=c});return b});
  const col=c=>R.map(r=>r[c]).filter(p=>p!==null);
@@ -188,12 +184,12 @@ function hcPlot(cur,name,pool){const R=hcRefs(),refs=R.pts,all=refs.concat(cur,p
  const rp=refs.map(p=>p.g==='d'?`<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="3.5" fill="var(--s1)" fill-opacity=".35" stroke="var(--s1)"/>`:sq(sx(p.x),sy(p.y),3.2,'var(--s2)')).join('');
  const dia=(x,y,r)=>`<path d="M${x} ${y-r}L${x+r} ${y}L${x} ${y+r}L${x-r} ${y}Z" fill="var(--s3)" stroke="var(--bg)" stroke-width="2"/>`;
  const cp=cur.map(p=>dia(sx(p.x),sy(p.y),7)).join('')+(pool?`<path d="M${sx(pool.x)} ${sy(pool.y)-10}L${sx(pool.x)+10} ${sy(pool.y)}L${sx(pool.x)} ${sy(pool.y)+10}L${sx(pool.x)-10} ${sy(pool.y)}Z" fill="var(--bg)" fill-opacity=".6" stroke="var(--s3)" stroke-width="2.5"/>`:''),placed=[],lab=[];
- if(pool){const x=Math.min(Math.max(sx(pool.x),M.l+40),W-M.r-40),y=sy(pool.y)+(sy(pool.y)>H-M.b-40?-14:23);placed.push({x0:x-40,x1:x+40,y0:y-10,y1:y+2});lab.push(`<text x="${x}" y="${y}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fg)">Whole section</text>`)}
+ if(pool){const x=Math.min(Math.max(sx(pool.x),M.l+40),W-M.r-40),y=sy(pool.y)+(sy(pool.y)>H-M.b-40?-14:23);placed.push({x0:x-40,x1:x+40,y0:y-10,y1:y+2});lab.push(`<text x="${x}" y="${y}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fg)">Whole corpus</text>`)}
  if(cur.length<=30)cur.forEach(p=>{const t=hcAb(p.n),w=t.length*5.6,x=sx(p.x),y=sy(p.y);
   for(const [dx,dy,an] of [[9,-7,'start'],[9,13,'start'],[-9,-7,'end'],[-9,13,'end']]){const xa=an==='start'?x+dx:x+dx-w,b={x0:xa,x1:xa+w,y0:y+dy-9,y1:y+dy+2};
    if(!placed.some(o=>b.x0<o.x1&&b.x1>o.x0&&b.y0<o.y1&&b.y1>o.y0)||(an==='end'&&dy===13)){placed.push(b);lab.push(`<text x="${x+dx}" y="${y+dy}" text-anchor="${an}" font-size="10" fill="var(--fg)">${esc(t)}</text>`);return}}});
  const svg=`<svg id="hcs" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Scatter of t against D** versus t against P*; the table above lists every value">${grid}${cl}${quads}${rp}${cp}${lab.join('')}<text x="${(M.l+W-M.r)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--fg)">t vs D** (0 = typical D** unit; right of red line = rejected)</text><text transform="translate(13 ${(M.t+H-M.b)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--fg)">t vs P* (0 = typical P* unit; above red line = rejected)</text></svg>`;
- const key=`<div class="lgk"><span><svg width="14" height="14"><circle cx="7" cy="7" r="4" fill="var(--s1)" fill-opacity=".35" stroke="var(--s1)"/></svg>D** units</span><span><svg width="14" height="14"><rect x="3" y="3" width="8" height="8" fill="var(--s2)" fill-opacity=".35" stroke="var(--s2)"/></svg>P* units</span><span><svg width="16" height="16"><path d="M8 1L15 8L8 15L1 8Z" fill="var(--s3)" stroke="var(--bg)" stroke-width="1.5"/></svg>${esc(name)}</span>${pool?'<span><svg width="18" height="18"><path d="M9 1L17 9L9 17L1 9Z" fill="none" stroke="var(--s3)" stroke-width="2"/></svg>whole section, pooled</span>':''}<span><svg width="18" height="14"><line x1="1" y1="7" x2="17" y2="7" stroke="var(--bad)" stroke-dasharray="4 3"/></svg>rejection line, p = 0.05</span></div>`;
+ const key=`<div class="lgk"><span><svg width="14" height="14"><circle cx="7" cy="7" r="4" fill="var(--s1)" fill-opacity=".35" stroke="var(--s1)"/></svg>D** units</span><span><svg width="14" height="14"><rect x="3" y="3" width="8" height="8" fill="var(--s2)" fill-opacity=".35" stroke="var(--s2)"/></svg>P* units</span><span><svg width="16" height="16"><path d="M8 1L15 8L8 15L1 8Z" fill="var(--s3)" stroke="var(--bg)" stroke-width="1.5"/></svg>${esc(name)}</span>${pool?'<span><svg width="18" height="18"><path d="M9 1L17 9L9 17L1 9Z" fill="none" stroke="var(--s3)" stroke-width="2"/></svg>whole corpus, pooled</span>':''}<span><svg width="18" height="14"><line x1="1" y1="7" x2="17" y2="7" stroke="var(--bad)" stroke-dasharray="4 3"/></svg>rejection line, p = 0.05</span></div>`;
  return {html:key+'<div class="pw">'+svg+'<div class="tip" id="hct" hidden></div></div>',all,sx,sy,W}}
 function hcTip(P){const s=$('#hcs'),t=$('#hct');if(!s)return;
  s.onpointermove=e=>{const r=s.getBoundingClientRect(),k=r.width/P.W,mx=(e.clientX-r.left)/k,my=(e.clientY-r.top)/k;let b=null,bd=1e9;
@@ -225,29 +221,27 @@ function hcDisc(id){$('#ix').textContent='Running…';setTimeout(()=>{try{
  setTimeout(()=>{try{const P=hcPlot(cur,C[id].short||C[id].name.split(/ [—(]/)[0]);$('#hcp').innerHTML=P.html;hcTip(P)}catch(e){$('#hcp').innerHTML='<span class="bad">'+esc(e.message)+'</span>'}},20)}catch(e){$('#ix').innerHTML='<span class="bad">'+esc(e.message)+'</span>'}},30)}
 function hcDiscSec(id){$('#ix').textContent='Running…';setTimeout(()=>{try{
  if(!C.DD||!C.P)throw new Error('The D** and P* corpora are needed for this test.');
- const s=SEC[id],ids=s.units.filter(i=>U[i]&&!U[i].ref);
+ const s=C[id],ids=s.units.filter(i=>U[i]&&!U[i].ref);
  const R=ids.map(i=>{const a=Stylo.testVs(U[i],C.DD.units,U),c=Stylo.testVs(U[i],C.P.units,U);const top=a&&c?(a.p>=c.p?1:2):a?1:c?2:-1;return{i,a,c,top}});
  const ok=R.filter(r=>r.a&&r.c),n=ok.length,cnt=(f,t)=>ok.filter(r=>r[f].p<=t).length,mt=f=>n?ok.reduce((s,r)=>s+tv(r[f]),0)/n:null,H=hcRefs();
  const cell=(r,j,top,a)=>r?`<td class="${pb(r.p)}${j===top?' top':''}"${a||''}>${fp(r.p)}</td>`:'<td>n/a</td>',tc=r=>r?`<td title="raw HC ${r.x.toFixed(2)}">${ft(tv(r))}</td>`:'<td>n/a</td>';
  const W={name:s.name,ranges:ids.flatMap(i=>U[i].ranges)},wt=Stylo.ucount(W).tokens,wa=Stylo.testVs(W,C.DD.units,U),wc=Stylo.testVs(W,C.P.units,U),wtop=wa&&wc?(wa.p>=wc.p?1:2):wa?1:wc?2:-1;
- const pool=wa&&wc?{k:'Whole section, pooled',n:'Whole section',x:tv(wa),y:tv(wc),a:wa,c:wc}:null;
+ const pool=wa&&wc?{k:'Whole corpus, pooled',n:'Whole corpus',x:tv(wa),y:tv(wc),a:wa,c:wc}:null;
  const rows=R.map(r=>`<tr><td>${esc(U[r.i].name)}</td><td>${fx(tok(r.i))}</td>${cell(r.a,1,r.top,wk(r.i,'DD'))}${cell(r.c,2,r.top,wk(r.i,'P'))}${tc(r.a)}${tc(r.c)}</tr>`).join('');
- const wrow=`<tr class="whole"><td>Whole section, as one unit</td><td>${fx(wt)}</td>${cell(wa,1,wtop,wks(id,'DD'))}${cell(wc,2,wtop,wks(id,'P'))}${tc(wa)}${tc(wc)}</tr>`;
+ const wrow=`<tr class="whole"><td>Whole corpus, as one unit</td><td>${fx(wt)}</td>${cell(wa,1,wtop,wks(id,'DD'))}${cell(wc,2,wtop,wks(id,'P'))}${tc(wa)}${tc(wc)}</tr>`;
  const sm=(l,b,c,e)=>`<tr class="sm"><td colspan="2"><b>${l}</b></td><td>${b}</td><td>${c}</td><td>${e[0]}</td><td>${e[1]}</td></tr>`;
  const nD=R.filter(r=>r.top===1).length,nP=R.filter(r=>r.top===2).length;
- const cur=ok.map(r=>({k:'This section',n:U[r.i].name,x:tv(r.a),y:tv(r.c),a:r.a,c:r.c}));
- $('#ix').innerHTML=`<p>Each unit of the section against the two reference corpora, D** and P*. A section is too small for a leave-one-out test, so there is no internal column and no "win"; the green box marks the reference with the higher p. <b>t</b> is the unit's HC discrepancy in units of the reference corpus's own spread (0 = like a typical member; rejected at t ≥ ${H.cx.toFixed(2)} for D** and ${H.cy.toFixed(2)} for P*). Hover a t value for the raw HC.</p>
+ const cur=ok.map(r=>({k:'This corpus',n:U[r.i].name,x:tv(r.a),y:tv(r.c),a:r.a,c:r.c}));
+ $('#ix').innerHTML=`<p>Each unit of the corpus against the two reference corpora, D** and P*. This corpus is not a GTC, so it has no leave-one-out test: there is no internal column and no "win"; the green box marks the reference with the higher p. <b>t</b> is the unit's HC discrepancy in units of the reference corpus's own spread (0 = like a typical member; rejected at t ≥ ${H.cx.toFixed(2)} for D** and ${H.cy.toFixed(2)} for P*). Hover a t value for the raw HC.</p>
  <p>Closer to D**: <b>${nD}</b> · closer to P*: <b>${nP}</b> · rejected by D**: <b>${cnt('a',.05)}</b>/${n} at 0.05, <b>${cnt('a',.10)}</b>/${n} at 0.10 · rejected by P*: <b>${cnt('c',.05)}</b>/${n} at 0.05, <b>${cnt('c',.10)}</b>/${n} at 0.10</p>
  <div class="t"><table><tr><th>Unit</th><th>Tokens</th><th>p vs D**</th><th>p vs P*</th><th>t vs D**</th><th>t vs P*</th></tr>${rows}${wrow}
  ${sm('Rejected at 0.05',cnt('a',.05)+'/'+n,cnt('c',.05)+'/'+n,['',''])}${sm('Rejected at 0.10',cnt('a',.10)+'/'+n,cnt('c',.10)+'/'+n,['',''])}${sm('Mean t','','',[mt('a')===null?'':ft(mt('a')),mt('c')===null?'':ft(mt('c'))])}</table></div>${LEGEND}
  <h3 style="font-size:14px;margin:10px 0 2px">HC discrepancy plot (normalized)</h3><div id="hcp">Plotting…</div>
- <p class="m">D** is D* and DtrH* combined without Deut 28, Josh 6, 1 Kgs 8, Judg 6 and 2 Kgs 25; P* is the paper's priestly corpus. Reference units are plotted leave-one-out against their own corpus. A unit that shares verses with D** or P* is tested with those verses removed from that corpus. Longer units score higher on both axes. The "whole section" row and the hollow diamond pool every unit into one text and are not in the summary rows${wt>1200?`; at ${fx(wt)} tokens it is far longer than the chapter-sized texts the method is calibrated on, so its p-values come out too low and its t values too high`:''}.</p>`;
+ <p class="m">D** is D* and DtrH* combined without Deut 28, Josh 6, 1 Kgs 8, Judg 6 and 2 Kgs 25; P* is the paper's priestly corpus. Reference units are plotted leave-one-out against their own corpus. A unit that shares verses with D** or P* is tested with those verses removed from that corpus. Longer units score higher on both axes. The "whole corpus" row and the hollow diamond pool every unit into one text and are not in the summary rows${wt>1200?`; at ${fx(wt)} tokens it is far longer than the chapter-sized texts the method is calibrated on, so its p-values come out too low and its t values too high`:''}.</p>`;
  setTimeout(()=>{try{const P=hcPlot(cur,s.name,pool);$('#hcp').innerHTML=P.html;hcTip(P)}catch(e){$('#hcp').innerHTML='<span class="bad">'+esc(e.message)+'</span>'}},20)}catch(e){$('#ix').innerHTML='<span class="bad">'+esc(e.message)+'</span>'}},30)}
-function viewUnit(id){const u=U[id],c=Stylo.ucount(u),w=[];if(c.tokens<250)w.push('Under 250 tokens: results may be unreliable.');if(c.tokens>1200)w.push('Long text ('+fx(c.tokens)+' tokens, about '+Math.round(c.tokens/600)+'× a typical chapter): the test is calibrated on chapter-sized texts, so p-values tend to come out too low. Consider cutting it into chapter-sized units and testing them as a section.');if(c.vs.size<10)w.push('Under 10 verses: the paper reports poor accuracy for very short texts.');
+function viewUnit(id){const u=U[id],c=Stylo.ucount(u),w=[];if(c.tokens<250)w.push('Under 250 tokens: results may be unreliable.');if(c.tokens>1200)w.push('Long text ('+fx(c.tokens)+' tokens, about '+Math.round(c.tokens/600)+'× a typical chapter): the test is calibrated on chapter-sized texts, so p-values tend to come out too low. Consider cutting it into chapter-sized units and grouping them in a corpus that is not a GTC, so they are tested one by one.');if(c.vs.size<10)w.push('Under 10 verses: the paper reports poor accuracy for very short texts.');
  show(`<h2>${esc(u.name)}</h2><p class="m">${esc(u.ranges.join('; '))}</p>${note(u)}<p>${c.vs.size} verses · ${fx(c.tokens)} tokens · ${fx(c.distinct)} distinct features</p>${w.length?`<p class="bad">${w.join('<br>')}</p>`:''}${u.ref?'<p class="m">Reference-only unit: it adds to corpus counts but is never tested.</p>':''}<div class="bar">${u.ref?'':`<button data-a="tu" data-id="${esc(id)}">Test vs corpora</button>`}<button data-a="hb" data-id="${esc(id)}">Show Hebrew</button>${my.units[id]?`<span class="ed"><button data-a="eu" data-id="${esc(id)}">Edit custom unit</button></span>`:''}</div><div id="ix"></div>`)}
-function viewSection(id){const s=SEC[id],ids=s.units.filter(i=>U[i]),F=new Set();let tk=0;const small=[];ids.forEach(i=>{const u=Stylo.ucount(U[i]),n=u.tokens;tk+=n;u.arr.forEach((x,j)=>{if(x>0)F.add(j)});if(n<250)small.push(U[i].name)});
- show(`<h2>${esc(s.name)} <span class="m">(section)</span></h2><p>${ids.length} units · ${fx(tk)} tokens · ${fx(F.size)} distinct features</p>${small.length?`<p class="bad">Under 250 tokens (results may be unreliable): ${small.map(esc).join(', ')}</p>`:''}<p class="m">${ids.map(i=>esc(U[i].name)+' ('+fx(tok(i))+')').join(', ')}</p>${note(s)}<div class="bar"><button data-a="ts" data-id="${esc(id)}">Test each unit vs corpora</button><button data-a="hs" data-id="${esc(id)}">HC discrepancy</button>${my.sections[id]?`<span class="ed"><button data-a="es" data-id="${esc(id)}">Edit custom section</button></span>`:''}</div><div id="ix"></div>`)}
-function testSection(id){viewSection(id);$('#ix').textContent='Running…';setTimeout(()=>{try{const s=SEC[id],ids=s.units.filter(i=>U[i]),ks=Object.keys(C);
+function testSection(id){viewCorpus(id);$('#ix').textContent='Running…';setTimeout(()=>{try{const s=C[id],ids=s.units.filter(i=>U[i]),ks=gk();
  const R=ids.map(i=>ks.map(k=>{const r=Stylo.testVs(U[i],C[k].units,U);return r?r.p:null}));
  const sh=shortName,cls=pb;
  const col=c=>R.map(r=>r[c]).filter(p=>p!==null),med=a=>{if(!a.length)return null;const t=[...a].sort((x,y)=>x-y),m=t.length>>1;return t.length%2?t[m]:(t[m-1]+t[m])/2};
@@ -256,10 +250,10 @@ function testSection(id){viewSection(id);$('#ix').textContent='Running…';setTi
  const top=R.map(best),votes=ks.map((k,c)=>top.filter(t=>t===c).length);
  const sm=(l,f)=>`<tr class="sm"><td colspan="2"><b>${l}</b></td>${ks.map((k,c)=>`<td>${f(c)}</td>`).join('')}</tr>`;
  $('#ix').innerHTML=`<div class="t"><table><tr><th>Unit</th><th>Tokens</th>${ks.map(k=>`<th title="${esc(C[k].name)}">${esc(sh(k))}</th>`).join('')}</tr>${ids.map((i,r)=>`<tr><td>${esc(U[i].name)}</td><td>${fx(tok(i))}</td>${R[r].map((p,c)=>`<td class="${cls(p)}${top[r]===c?' top':''}"${p===null?'':wk(i,ks[c])}>${p===null?'n/a':fp(p)}</td>`).join('')}</tr>`).join('')}
- <tr class="whole"><td>Whole section, as one unit</td><td>${fx(wt)}</td>${WR.map((p,c)=>`<td class="${cls(p)}${wtop===c?' top':''}"${p===null?'':wks(id,ks[c])}>${p===null?'n/a':fp(p)}</td>`).join('')}</tr>
+ <tr class="whole"><td>Whole corpus, as one unit</td><td>${fx(wt)}</td>${WR.map((p,c)=>`<td class="${cls(p)}${wtop===c?' top':''}"${p===null?'':wks(id,ks[c])}>${p===null?'n/a':fp(p)}</td>`).join('')}</tr>
  ${sm('Rejected at 0.05',c=>col(c).filter(p=>p<=.05).length+'/'+col(c).length)}${sm('Rejected at 0.10',c=>col(c).filter(p=>p<=.10).length+'/'+col(c).length)}${sm('Median p',c=>{const m=med(col(c));return m===null?'n/a':fp(m)})}${sm('Best match (highest p)',c=>votes[c]+' unit'+(votes[c]===1?'':'s'))}</table></div>${LEGEND}
- <p class="m">Each unit row is tested on its own, exactly like a single unit; nothing is pooled in those rows. Reds and orange are rejections (p ≤ 0.10); green shading above 0.30 only helps compare units and corpora with each other, since a larger p is not stronger evidence of a match. Green box: the corpus with the highest p for that unit. Even for a homogeneous text about 1 unit in 20 is expected to be rejected at 0.05, so read the pattern across units rather than any single cell. Corpus units that share verses with a tested unit are left out for that test.${wt>1200?` The "whole section" row is one long test (${fx(wt)} tokens); the method is calibrated on chapter-sized texts, so its p-values tend to be too low. It is not included in the summary rows.`:' The "whole section" row is not included in the summary rows.'}</p>`}catch(e){$('#ix').innerHTML='<span class="bad">'+esc(e.message)+'</span>'}},30)}
-function testUnit(id){viewUnit(id);if(U[id].ref)return;$('#ix').textContent='Running…';setTimeout(()=>{try{const rs=Object.keys(C).map(k=>({k,r:Stylo.testVs(U[id],C[k].units,U)}));
+ <p class="m">Each unit row is tested on its own, exactly like a single unit; nothing is pooled in those rows. Reds and orange are rejections (p ≤ 0.10); green shading above 0.30 only helps compare units and corpora with each other, since a larger p is not stronger evidence of a match. Green box: the corpus with the highest p for that unit. Even for a homogeneous text about 1 unit in 20 is expected to be rejected at 0.05, so read the pattern across units rather than any single cell. Corpus units that share verses with a tested unit are left out for that test.${wt>1200?` The "whole corpus" row is one long test (${fx(wt)} tokens); the method is calibrated on chapter-sized texts, so its p-values tend to be too low. It is not included in the summary rows.`:' The "whole corpus" row is not included in the summary rows.'}</p>`}catch(e){$('#ix').innerHTML='<span class="bad">'+esc(e.message)+'</span>'}},30)}
+function testUnit(id){viewUnit(id);if(U[id].ref)return;$('#ix').textContent='Running…';setTimeout(()=>{try{const rs=gk().map(k=>({k,r:Stylo.testVs(U[id],C[k].units,U)}));
  const best=rs.filter(x=>x.r).sort((a,b)=>b.r.p-a.r.p)[0];
  $('#ix').innerHTML=`<table><tr><th>Corpus</th><th>p</th><th>Result at 0.05</th><th>Result at 0.10</th></tr>${rs.map(x=>`<tr><td>${esc(C[x.k].name)}</td><td class="${x.r?pb(x.r.p):''}${best&&best.k===x.k?' top':''}"${x.r?` data-wu="${esc(id)}" data-wk="${esc(x.k)}"`+WT:''}>${x.r?fp(x.r.p):'n/a'}</td>${x.r?rc(x.r.p,.05)+rc(x.r.p,.10):'<td colspan="2">too few units</td>'}</tr>`).join('')}</table>${LEGEND}
  <p class="m">Green box: highest p. Reds and orange are rejections (p ≤ 0.10); green shading above 0.30 only helps compare corpora with each other. "Rejected" means same-author is unlikely; "not rejected" only means the evidence is insufficient to rule it out, not that this corpus's author wrote it. In each corpus, units sharing verses with this text are left out (reference text is trimmed by the shared verses).</p>`}catch(e){$('#ix').innerHTML='<span class="bad">'+esc(e.message)+'</span>'}},30)}
@@ -296,28 +290,24 @@ function pickLines(){const by={};for(const s of pick){const m=/^(\w+) (\d+):(\d+
 function wholeChapter(vs){if(!vs.length)return null;const [b,c]=vs[0];if(vs.some(x=>x[0]!==b||x[1]!==c))return null;const id=b+'.'+c;return CHU[id]&&vs.length===Stylo.S.chap[b][c].length?id:null}
 
 /* ---------- events ---------- */
-function tab(n){for(const k of ['home','unit','corp','sec']){$('#p-'+k).hidden=k!==n}document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===n))}
-let editId=null,editC=null,editS=null;
-function endSEdit(){editS=null;$('#sh').innerHTML='Section builder <span class="m">(a set of units, each tested separately)</span>';$('#sk').hidden=true;$('#sb').textContent='Save section'}
-function endCEdit(){editC=null;$('#ch').innerHTML='Corpus builder <span class="m">(a group of units)</span>';$('#cx').hidden=true;$('#cb').textContent='Save corpus'}
+function tab(n){for(const k of ['home','unit','corp']){$('#p-'+k).hidden=k!==n}document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===n))}
+let editId=null,editC=null;
+function endCEdit(){editC=null;$('#ch').innerHTML='Corpus builder <span class="m">(a group of units)</span>';$('#cx').hidden=true;$('#cb').textContent='Save corpus';$('#cgtc').checked=false}
 function endEdit(){editId=null;$('#uh').innerHTML='Unit builder <span class="m">(a text made of verse ranges)</span>';$('#uc').hidden=true;$('#us').textContent='Save unit'}
 async function onAct(a,t){const i=t.dataset.id;
  if(a==='tab')return tab(t.dataset.t);
  if(a==='eu'){const u=my.units[i];editId=i;$('#un').value=u.name;$('#ur').value=u.ranges.join('\n');$('#uref').checked=!!u.ref;$('#unote').value=u.notes||'';$('#upv').innerHTML='';$('#um').textContent='';
   $('#uh').innerHTML='Editing unit <span class="m">(changes apply everywhere this unit is used)</span>';$('#uc').hidden=false;$('#us').textContent='Save changes';tab('unit');return}
- if(a==='ec'){const c=my.corpora[i];editC=i;$('#cn').value=c.name;$('#cs').value=c.short||'';$('#cnote').value=c.notes||'';selC.clear();c.units.forEach(x=>selC.add(x));$('#cm').textContent='';$('#ch').innerHTML='Editing corpus <span class="m">(changes are saved over the original)</span>';$('#cx').hidden=false;$('#cb').textContent='Save changes';drawTree($('#ct'),'pick',$('#cf').value);selCount();tab('corp');return}
+ if(a==='ec'){const c=my.corpora[i];editC=i;$('#cn').value=c.name;$('#cs').value=c.short||'';$('#cnote').value=c.notes||'';selC.clear();c.units.forEach(x=>selC.add(x));$('#cm').textContent='';$('#ch').innerHTML='Editing corpus <span class="m">(changes are saved over the original)</span>';$('#cx').hidden=false;$('#cb').textContent='Save changes';$('#cgtc').checked=isG(i);drawTree($('#ct'),'pick',$('#cf').value);selCount();tab('corp');return}
  if(a==='ccancel'){endCEdit();selC.clear();$('#cn').value='';$('#cs').value='';$('#cnote').value='';$('#cm').textContent='';drawTree($('#ct'),'pick',$('#cf').value);selCount();return}
- if(a==='es'){const x=my.sections[i];editS=i;$('#sn').value=x.name;$('#snote').value=x.notes||'';selS.clear();x.units.forEach(u=>selS.add(u));$('#sm').textContent='';$('#sh').innerHTML='Editing section <span class="m">(changes are saved over the original)</span>';$('#sk').hidden=false;$('#sb').textContent='Save changes';drawTree($('#sxt'),'picks',$('#sf').value);selSCount();tab('sec');return}
- if(a==='scancel'){endSEdit();selS.clear();$('#sn').value='';$('#snote').value='';$('#sm').textContent='';drawTree($('#sxt'),'picks',$('#sf').value);selSCount();return}
  if(a==='ucancel'){endEdit();$('#un').value='';$('#ur').value='';$('#unote').value='';$('#uref').checked=false;$('#um').textContent='';return}
- if(a==='vc')viewCorpus(i);else if(a==='ic')runInternal(i);else if(a==='xc')compareCorpus(i);else if(a==='hc')hcDisc(i);else if(a==='hs')hcDiscSec(i);else if(a==='vu')viewUnit(i);else if(a==='tu')testUnit(i);else if(a==='vs')viewSection(i);else if(a==='ts')testSection(i);
- else if(a==='ds'){if(confirm('Delete the section "'+SEC[i].name+'"?')){delete my.sections[i];if(editS===i){endSEdit();selS.clear();$('#sn').value=''}save();render();$('#out').innerHTML=''}}
+ if(a==='vc')viewCorpus(i);else if(a==='ic')runInternal(i);else if(a==='xc')compareCorpus(i);else if(a==='hc')hcDisc(i);else if(a==='hs')hcDiscSec(i);else if(a==='vu')viewUnit(i);else if(a==='tu')testUnit(i);else if(a==='ts')testSection(i);
  else if(a==='hb'){$('#ix').innerHTML='';await hebrewInto($('#ix'),U[i].ranges)}
- else if(a==='du'){const users=Object.keys(my.corpora).filter(k=>my.corpora[k].units.includes(i)).map(k=>my.corpora[k].name).concat(Object.keys(my.sections).filter(k=>my.sections[k].units.includes(i)).map(k=>my.sections[k].name));
+else if(a==='du'){const users=Object.keys(my.corpora).filter(k=>my.corpora[k].units.includes(i)).map(k=>my.corpora[k].name);
   if(users.length)return show(`<span class="bad">Cannot delete "${esc(U[i].name)}": it is part of ${users.map(esc).join(', ')}. Remove it from those first.</span>`);
-  if(confirm('Delete the unit "'+U[i].name+'"?')){delete my.units[i];selC.delete(i);selS.delete(i);if(editId===i){endEdit();$('#un').value='';$('#ur').value=''}save();render()}}
+  if(confirm('Delete the unit "'+U[i].name+'"?')){delete my.units[i];selC.delete(i);if(editId===i){endEdit();$('#un').value='';$('#ur').value=''}save();render()}}
  else if(a==='dc'){if(confirm('Delete the corpus "'+C[i].name+'"?')){delete my.corpora[i];if(editC===i){endCEdit();selC.clear();$('#cn').value='';$('#cs').value=''}save();render();$('#out').innerHTML=''}}
- else if(a==='gall'||a==='gnone'){const d=t.closest('details'),st=selOf(d._mode);d._ids.forEach(x=>a==='gall'?st.add(x):st.delete(x));d.querySelectorAll('input[data-u]').forEach(x=>x.checked=a==='gall');updSel(d);d._mode==='picks'?selSCount():selCount()}
+ else if(a==='gall'||a==='gnone'){const d=t.closest('details'),st=selC;d._ids.forEach(x=>a==='gall'?st.add(x):st.delete(x));d.querySelectorAll('input[data-u]').forEach(x=>x.checked=a==='gall');updSel(d);selCount()}
  else if(a==='mode'){const p=t.dataset.m==='pick';$('#pw').hidden=!p;$('#m1').classList.toggle('on',!p);$('#m2').classList.toggle('on',p)}
  else if(a==='pall'||a==='pnone')setChapter(t.dataset.b,+t.dataset.c,a==='pall');
  else if(a==='pclr'){pick.clear();document.querySelectorAll('#pk input[data-v]').forEach(x=>x.checked=false);updPick()}
@@ -350,14 +340,13 @@ function whyDraw(){const {e,k,label,all}=WX,r=e.r,t=(r.x-r.mean)/(r.sd*Math.sqrt
  ${e.k>25?`<p><button data-a="wxall">${all?'Show top 25':'Show all '+e.k}</button></p>`:''}
  <p class="m" id="wxl">Glosses: ${LEX?'':'loading… · '}Strong's Hebrew Dictionary via the Open Scriptures Hebrew Lexicon (CC BY). Prefix letters, pronoun suffixes, proper names and gentilics are the app's own feature codes. "Expected" is the count this text would have if the word were spread between text and corpus in proportion to their sizes (the binomial model). Word p is that word's exact binomial test. Corpus units sharing verses with this text are left out, as in the test.</p>`}
 function whyClose(){$('#wx').hidden=true;WX=null}
-document.addEventListener('click',e=>{const td=e.target.closest('td[data-wk]');if(td){const k=td.dataset.wk;let u,l;if(td.dataset.ws){const s=SEC[td.dataset.ws];u={name:s.name,ranges:s.units.filter(i=>U[i]).flatMap(i=>U[i].ranges)};l=s.name+' (whole section)'}else{u=U[td.dataset.wu];l=u.name}whyOpen(u,k,l);return}
+document.addEventListener('click',e=>{const td=e.target.closest('td[data-wk]');if(td){const k=td.dataset.wk;let u,l;if(td.dataset.ws){const s=C[td.dataset.ws];u={name:s.name,ranges:s.units.filter(i=>U[i]).flatMap(i=>U[i].ranges)};l=s.name+' (whole corpus)'}else{u=U[td.dataset.wu];l=u.name}whyOpen(u,k,l);return}
  if(e.target.id==='wx'||e.target.closest('[data-a="wxclose"]')){whyClose();return}
  if(e.target.closest('[data-a="wxall"]')&&WX){WX.all=!WX.all;whyDraw()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#wx').hidden)whyClose()});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;onAct(t.dataset.a,t).catch(err=>show('<span class="bad">'+esc(err.message)+'</span>'))});
 $('#uf').oninput=()=>drawTree($('#ut'),'browse',$('#uf').value);
 $('#cf').oninput=()=>drawTree($('#ct'),'pick',$('#cf').value);
-$('#sf').oninput=()=>drawTree($('#sxt'),'picks',$('#sf').value);
 $('#up').onclick=()=>{const r=parseRanges($('#ur').value),el=$('#upv');if(!r.length){el.innerHTML='<span class="bad">Add some verses or ranges first.</span>';return}
  try{Stylo.verses(r)}catch(e){el.innerHTML='<span class="bad">'+esc(e.message)+'</span>';return}hebrewInto(el,r)};
 $('#us').onclick=()=>{try{const n=$('#un').value.trim(),r=parseRanges($('#ur').value),ref=$('#uref').checked;if(!n)throw new Error('Give the unit a name.');
@@ -365,13 +354,12 @@ $('#us').onclick=()=>{try{const n=$('#un').value.trim(),r=parseRanges($('#ur').v
  const vs=Stylo.verses(r);if(!vs.length)throw new Error('Those ranges contain no text.');
  const wc=wholeChapter(vs);if(wc&&!ref&&!editId)throw new Error('That is the complete chapter '+U[wc].name+', which is already in the unit list under '+bname(U[wc].book)+'. Use that unit, or tick Reference-only if you need a separate copy.');
  const was=editId;my.units[was||'u'+Date.now()]={name:n,ranges:r,ref,notes:$('#unote').value.trim()||undefined};endEdit();save();render();$('#um').textContent=was?'Changes saved.':'Saved to the Custom group.';$('#un').value='';$('#ur').value='';$('#unote').value='';$('#upv').innerHTML=''}catch(e){$('#um').textContent=e.message}};
-$('#cb').onclick=()=>{try{const n=$('#cn').value.trim(),ids=[...selC];if(!n)throw new Error('Give the corpus a name.');if(!ids.length)throw new Error('Select some units first.');
- const er=Stylo.validate(ids,U);if(er.length)throw new Error(er.join(' '));const was=editC;my.corpora[was||'c'+Date.now()]={name:n,short:$('#cs').value.trim()||undefined,notes:$('#cnote').value.trim()||undefined,units:ids};endCEdit();save();selC.clear();$('#cn').value='';$('#cs').value='';$('#cnote').value='';render();$('#cm').textContent=was?'Changes saved.':'Saved.'}catch(e){$('#cm').textContent=e.message}};
-$('#sb').onclick=()=>{try{const n=$('#sn').value.trim(),ids=Object.keys(U).filter(i=>selS.has(i));if(!n)throw new Error('Give the section a name.');if(ids.length<2)throw new Error('Select at least 2 units.');
- const was=editS;my.sections[was||'s'+Date.now()]={name:n,notes:$('#snote').value.trim()||undefined,units:ids};endSEdit();save();selS.clear();$('#sn').value='';$('#snote').value='';render();$('#sm').textContent=was?'Changes saved.':'Saved.'}catch(e){$('#sm').textContent=e.message}};
+$('#cb').onclick=()=>{try{const n=$('#cn').value.trim(),ids=Object.keys(U).filter(i=>selC.has(i)),gtc=$('#cgtc').checked&&!$('#cgtc').disabled;if(!n)throw new Error('Give the corpus a name.');if(ids.length<2)throw new Error('Select at least 2 units.');
+ if(gtc){const er=Stylo.validate(ids,U);if(er.length)throw new Error(er.join(' '))}
+ const was=editC;my.corpora[was||'c'+Date.now()]={name:n,short:$('#cs').value.trim()||undefined,notes:$('#cnote').value.trim()||undefined,units:ids,gtc};endCEdit();save();selC.clear();$('#cn').value='';$('#cs').value='';$('#cnote').value='';render();$('#cm').textContent=was?'Changes saved.':'Saved.'}catch(e){$('#cm').textContent=e.message}};
 $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(my,null,1)],{type:'application/json'}));a.download='my-stylometry-definitions.json';a.click()};
-$('#im').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());Object.assign(my.units,j.units||{});Object.assign(my.corpora,j.corpora||{});Object.assign(my.sections,j.sections||{});save();render()}catch(x){alert('Import failed: '+x.message)}};
-$('#mask').onchange=e=>{MASKED=e.target.checked;try{LS&&LS.setItem('stylo-mask',MASKED?'1':'0')}catch(x){}initIdx();HCR=null;render();$('#out').innerHTML='<p class="m">'+(MASKED?'Names, gentilics and pronoun suffixes are now excluded.':'All features are included again (the paper\'s setup).')+' Open a unit, section or corpus to run its tests with this setting.</p>'};
+$('#im').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());const a=adopt(j);Object.assign(my.units,a.units);Object.assign(my.corpora,a.corpora);save();render()}catch(x){alert('Import failed: '+x.message)}};
+$('#mask').onchange=e=>{MASKED=e.target.checked;try{LS&&LS.setItem('stylo-mask',MASKED?'1':'0')}catch(x){}initIdx();HCR=null;render();$('#out').innerHTML='<p class="m">'+(MASKED?'Names, gentilics and pronoun suffixes are now excluded.':'All features are included again (the paper\'s setup).')+' Open a unit or corpus to run its tests with this setting.</p>'};
 (async()=>{try{const [ix,cp]=await Promise.all([fetch('data/index.json').then(r=>r.json()),fetch('data/corpora.json').then(r=>r.json())]);
  RAW=ix;MASKED=!!(LS&&LS.getItem('stylo-mask')==='1');$('#mask').checked=MASKED;initIdx();base=cp;CHU=Stylo.chapterUnits();load();render();drawPicker();$('#st').textContent='Ready.'}catch(e){$('#st').textContent='Failed to load data: '+e.message}})();
 </script></body></html>
