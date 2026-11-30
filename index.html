@@ -151,7 +151,11 @@ function viewCorpus(id){const c=C[id],ids=c.units.filter(i=>U[i]),F=new Set(),g=
 const INTC={};
 const SZ=1.47; // HC points per 1,000 tokens per unit, measured in validation note 2 (consistency.html)
 function intStats(k){return intStatsU(k,C[k].units)}
+/* precomputed summaries (data/stats.json, built by tools/build-stats.js), keyed by a hash of the units' verse ranges */
+let PRE={};const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(36)};
+const statKey=ids=>fnv(JSON.stringify(ids.map(i=>[U[i].ranges,!!U[i].ref])));
 function intStatsU(k,ids){const key=MASKED+'|'+k+'|'+ids.join(','),h=INTC[key];if(h)return h;
+ const pre=ids.every(i=>U[i])&&PRE[(MASKED?1:0)+'|'+statKey(ids)];if(pre)return INTC[key]=pre;
  const res=Stylo.internal(ids,U).filter(x=>x.r),xs=res.map(x=>x.r.x),ps=res.map(x=>x.r.p),tk=res.map(x=>Stylo.ucount(U[x.id]).tokens),adj=xs.map((x,i)=>x-SZ*(tk[i]-600)/1000);
  const mean=a=>a.reduce((q,v)=>q+v,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((q,v)=>q+(v-m)**2,0)/(a.length-1))};
  return INTC[key]=res.length>1?{n:res.length,tok:mean(tk),mean:mean(xs),adj:res.length?mean(adj):0,sd:sd(xs),max:Math.max(...xs),r5:ps.filter(p=>p<=.05).length,r10:ps.filter(p=>p<=.10).length}:{n:res.length}}
@@ -360,6 +364,6 @@ $('#cb').onclick=()=>{try{const n=$('#cn').value.trim(),ids=Object.keys(U).filte
 $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(my,null,1)],{type:'application/json'}));a.download='my-stylometry-definitions.json';a.click()};
 $('#im').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());const a=adopt(j);Object.assign(my.units,a.units);Object.assign(my.corpora,a.corpora);save();render()}catch(x){alert('Import failed: '+x.message)}};
 $('#mask').onchange=e=>{MASKED=e.target.checked;try{LS&&LS.setItem('stylo-mask',MASKED?'1':'0')}catch(x){}initIdx();HCR=null;render();$('#out').innerHTML='<p class="m">'+(MASKED?'Names, gentilics and pronoun suffixes are now excluded.':'All features are included again (the paper\'s setup).')+' Open a unit or corpus to run its tests with this setting.</p>'};
-(async()=>{try{const [ix,cp]=await Promise.all([fetch('data/index.json').then(r=>r.json()),fetch('data/corpora.json').then(r=>r.json())]);
+(async()=>{try{const [ix,cp,st]=await Promise.all([fetch('data/index.json').then(r=>r.json()),fetch('data/corpora.json').then(r=>r.json()),fetch('data/stats.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]);if(st&&st.SZ===SZ)PRE=st.entries||{};
  RAW=ix;MASKED=!!(LS&&LS.getItem('stylo-mask')==='1');$('#mask').checked=MASKED;initIdx();base=cp;CHU=Stylo.chapterUnits();load();render();drawPicker();$('#st').textContent='Ready.'}catch(e){$('#st').textContent='Failed to load data: '+e.message}})();
 </script></body></html>
