@@ -262,6 +262,103 @@
    ],
    "ref": false,
    "notes": "Second half of Deut 28 (see the first half). Built for D**."
+  },
+  "ExNar.01": {
+   "name": "Exod story 01 (Exod 1:6–2:14)",
+   "ranges": [
+    "Exod 1:6,8-12,15-22",
+    "Exod 2:1-14"
+   ],
+   "ref": false
+  },
+  "ExNar.02": {
+   "name": "Exod story 02 (Exod 2:15–3:16)",
+   "ranges": [
+    "Exod 2:15-22",
+    "Exod 3:1-16"
+   ],
+   "ref": false
+  },
+  "ExNar.03": {
+   "name": "Exod story 03 (Exod 3:17–4:17)",
+   "ranges": [
+    "Exod 3:17-22",
+    "Exod 4:1-17"
+   ],
+   "ref": false
+  },
+  "ExNar.04": {
+   "name": "Exod story 04 (Exod 4:18–5:14)",
+   "ranges": [
+    "Exod 4:18-31",
+    "Exod 5:1-14"
+   ],
+   "ref": false
+  },
+  "ExNar.05": {
+   "name": "Exod story 05 (Exod 5:15–8:9)",
+   "ranges": [
+    "Exod 5:15-23",
+    "Exod 7:14-18,23-29",
+    "Exod 8:4-9"
+   ],
+   "ref": false
+  },
+  "ExNar.06": {
+   "name": "Exod story 06 (Exod 8:10–9:18)",
+   "ranges": [
+    "Exod 8:10,16-28",
+    "Exod 9:1-7,13-18"
+   ],
+   "ref": false
+  },
+  "ExNar.07": {
+   "name": "Exod story 07 (Exod 9:19–10:6)",
+   "ranges": [
+    "Exod 9:19-35",
+    "Exod 10:1-6"
+   ],
+   "ref": false
+  },
+  "ExNar.08": {
+   "name": "Exod story 08 (Exod 10:7–11:1)",
+   "ranges": [
+    "Exod 10:7-29",
+    "Exod 11:1"
+   ],
+   "ref": false
+  },
+  "ExNar.09": {
+   "name": "Exod story 09 (Exod 11:2–12:39)",
+   "ranges": [
+    "Exod 11:2-8",
+    "Exod 12:21-27,29-39"
+   ],
+   "ref": false
+  },
+  "ExNar.10": {
+   "name": "Exod story 10 (Exod 13:3–14:12)",
+   "ranges": [
+    "Exod 13:3-19,21-22",
+    "Exod 14:5-7,11-12"
+   ],
+   "ref": false
+  },
+  "ExNar.11": {
+   "name": "Exod story 11 (Exod 14:13–18:1)",
+   "ranges": [
+    "Exod 14:13-14,19-20,24-25,30-31",
+    "Exod 17:1-16",
+    "Exod 18:1"
+   ],
+   "ref": false
+  },
+  "ExNar.12": {
+   "name": "Exod story 12 (Exod 18:2–18:27)",
+   "ranges": [
+    "Exod 18:2-27"
+   ],
+   "ref": false
   }
  },
  "corpora": {
@@ -412,24 +509,22 @@
    ]
   },
   "ExNar": {
-   "name": "Exodus story (Exod 1–18, without 6, 12, 15, 16)",
+   "name": "Exodus story (Exod 1–18, non-P verses)",
    "short": "Exodus story",
-   "notes": "Exodus 1–18 without chapters 6, 12, 15 and 16. Chapters 6 and 16 are P* chapters; chapter 12 has substantial priestly material; chapter 15 is ancient poetry (the Song of the Sea).",
+   "notes": "Non-priestly narrative of Exodus 1–18, cut into 12 units of about 600 tokens at verse boundaries (584–620), in story order. Left out: the P verses listed in the paper's own P auxiliary text (Exod 1:1-4, 7, 13-14; 2:23-25; 7:1-13, 19-22; 8:1-3, 11-15; 9:8-12; 11:9-10; 12:40-42; 13:20; 14:1-4, 8-10, 15-18, 21-23, 27-29), plus standard P verses that list leaves out because they are law rather than narration or are minor: 1:5; 12:1-20, 28, 43-51; 13:1-2; 14:26. Whole chapters left out: 6 and 16 (P* chapters) and 15 (ancient poetry, the Song of the Sea; 15:22-27 goes with it). Verse numbers follow the Hebrew text (Exod 8:1 Hebrew = 8:5 English). Kept although debated: 12:24-27a (a catechetical passage often read as late or Deuteronomistic-style, not P) and verses that are only partly P (17:1).",
    "units": [
-    "Exod.1",
-    "Exod.2",
-    "Exod.3",
-    "Exod.4",
-    "Exod.5",
-    "Exod.7",
-    "Exod.8",
-    "Exod.9",
-    "Exod.10",
-    "Exod.11",
-    "Exod.13",
-    "Exod.14",
-    "Exod.17",
-    "Exod.18"
+    "ExNar.01",
+    "ExNar.02",
+    "ExNar.03",
+    "ExNar.04",
+    "ExNar.05",
+    "ExNar.06",
+    "ExNar.07",
+    "ExNar.08",
+    "ExNar.09",
+    "ExNar.10",
+    "ExNar.11",
+    "ExNar.12"
    ]
   }
  }
