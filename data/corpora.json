@@ -57,7 +57,7 @@
    "ref": true
   },
   "GenJ.01": {
-   "name": "Gen J 01 (Gen 2:6–4:13)",
+   "name": "Gen J01 (2:6–4:13)",
    "ranges": [
     "Gen 2:6,10-14,17,20,23-25",
     "Gen 3:2-7,10-12,15-20,24",
@@ -66,7 +66,7 @@
    "ref": false
   },
   "GenJ.02": {
-   "name": "Gen J 02 (Gen 4:14–7:23)",
+   "name": "Gen J02 (4:14–7:23)",
    "ranges": [
     "Gen 4:14-26",
     "Gen 5:29",
@@ -76,7 +76,7 @@
    "ref": false
   },
   "GenJ.03": {
-   "name": "Gen J 03 (Gen 8:8–11:30)",
+   "name": "Gen J03 (8:8–11:30)",
    "ranges": [
     "Gen 8:8-12,20-22",
     "Gen 9:20-21,23-27",
@@ -86,7 +86,7 @@
    "ref": false
   },
   "GenJ.04": {
-   "name": "Gen J 04 (Gen 12:1–13:18)",
+   "name": "Gen J04 (12:1–13:18)",
    "ranges": [
     "Gen 12:1-3,6-20",
     "Gen 13:1-5,7-10,13-18"
@@ -94,7 +94,7 @@
    "ref": false
   },
   "GenJ.05": {
-   "name": "Gen J 05 (Gen 14:1–16:14)",
+   "name": "Gen J05 (14:1–16:14)",
    "ranges": [
     "Gen 14:1-17,21,23-24",
     "Gen 16:2,4-8,10-14"
@@ -102,21 +102,21 @@
    "ref": false
   },
   "GenJ.06": {
-   "name": "Gen J 06 (Gen 18:1–33)",
+   "name": "Gen J06 (18:1–33)",
    "ranges": [
     "Gen 18:1-33"
    ],
    "ref": false
   },
   "GenJ.07": {
-   "name": "Gen J 07 (Gen 19:1–34)",
+   "name": "Gen J07 (19:1–34)",
    "ranges": [
     "Gen 19:1-28,30-34"
    ],
    "ref": false
   },
   "GenJ.08": {
-   "name": "Gen J 08 (Gen 19:35–24:21)",
+   "name": "Gen J08 (19:35–24:21)",
    "ranges": [
     "Gen 19:35-38",
     "Gen 21:1,7,22-24,27,31-33",
@@ -126,14 +126,14 @@
    "ref": false
   },
   "GenJ.09": {
-   "name": "Gen J 09 (Gen 24:22–58)",
+   "name": "Gen J09 (24:22–58)",
    "ranges": [
     "Gen 24:22-58"
    ],
    "ref": false
   },
   "GenJ.10": {
-   "name": "Gen J 10 (Gen 24:59–26:21)",
+   "name": "Gen J10 (24:59–26:21)",
    "ranges": [
     "Gen 24:59-66",
     "Gen 25:1-6,21-25,27-34",
@@ -142,7 +142,7 @@
    "ref": false
   },
   "GenJ.11": {
-   "name": "Gen J 11 (Gen 26:22–27:28)",
+   "name": "Gen J11 (26:22–27:28)",
    "ranges": [
     "Gen 26:22-33",
     "Gen 27:1-28"
@@ -150,7 +150,7 @@
    "ref": false
   },
   "GenJ.12": {
-   "name": "Gen J 12 (Gen 27:29–29:12)",
+   "name": "Gen J12 (27:29–29:12)",
    "ranges": [
     "Gen 27:29-45",
     "Gen 28:10,13-15",
@@ -159,7 +159,7 @@
    "ref": false
   },
   "GenJ.13": {
-   "name": "Gen J 13 (Gen 29:13–30:31)",
+   "name": "Gen J13 (29:13–30:31)",
    "ranges": [
     "Gen 29:13-23,25-28,30-35",
     "Gen 30:1-2,5-16,25-31"
@@ -167,7 +167,7 @@
    "ref": false
   },
   "GenJ.14": {
-   "name": "Gen J 14 (Gen 30:32–32:26)",
+   "name": "Gen J14 (30:32–32:26)",
    "ranges": [
     "Gen 30:32-42",
     "Gen 31:3",
@@ -176,7 +176,7 @@
    "ref": false
   },
   "GenJ.15": {
-   "name": "Gen J 15 (Gen 32:32–35:21)",
+   "name": "Gen J15 (32:32–35:21)",
    "ranges": [
     "Gen 32:32",
     "Gen 33:1-17",
@@ -186,7 +186,7 @@
    "ref": false
   },
   "GenJ.16": {
-   "name": "Gen J 16 (Gen 37:3–38:19)",
+   "name": "Gen J16 (37:3–38:19)",
    "ranges": [
     "Gen 37:3-10,19-20,23,26-27,31-35",
     "Gen 38:1-19"
@@ -194,7 +194,7 @@
    "ref": false
   },
   "GenJ.17": {
-   "name": "Gen J 17 (Gen 38:20–39:23)",
+   "name": "Gen J17 (38:20–39:23)",
    "ranges": [
     "Gen 38:20-30",
     "Gen 39:2-23"
@@ -202,7 +202,7 @@
    "ref": false
   },
   "GenJ.18": {
-   "name": "Gen J 18 (Gen 41:41–42:36)",
+   "name": "Gen J18 (41:41–42:36)",
    "ranges": [
     "Gen 41:41-43",
     "Gen 42:1-36"
@@ -210,7 +210,7 @@
    "ref": false
   },
   "GenJ.19": {
-   "name": "Gen J 19 (Gen 42:37–43:33)",
+   "name": "Gen J19 (42:37–43:33)",
    "ranges": [
     "Gen 42:37-38",
     "Gen 43:1-33"
@@ -218,7 +218,7 @@
    "ref": false
   },
   "GenJ.20": {
-   "name": "Gen J 20 (Gen 43:34–44:34)",
+   "name": "Gen J20 (43:34–44:34)",
    "ranges": [
     "Gen 43:34",
     "Gen 44:1-34"
@@ -226,14 +226,14 @@
    "ref": false
   },
   "GenJ.21": {
-   "name": "Gen J 21 (Gen 45:1–28)",
+   "name": "Gen J21 (45:1–28)",
    "ranges": [
     "Gen 45:1-28"
    ],
    "ref": false
   },
   "GenJ.22": {
-   "name": "Gen J 22 (Gen 46:28–47:31)",
+   "name": "Gen J22 (46:28–47:31)",
    "ranges": [
     "Gen 46:28-34",
     "Gen 47:1-4,12-26,29-31"
@@ -241,14 +241,14 @@
    "ref": false
   },
   "GenJ.23": {
-   "name": "Gen J 23 (Gen 50:1–22)",
+   "name": "Gen J23 (50:1–22)",
    "ranges": [
     "Gen 50:1-11,14-22"
    ],
    "ref": false
   },
   "Deut.28a": {
-   "name": "Deuteronomy 28:1-37 (first half)",
+   "name": "Deut 28a (28:1-37)",
    "ranges": [
     "Deut 28:1-37"
    ],
@@ -256,7 +256,7 @@
    "notes": "Deut 28 split near the token midpoint (841 + 832 of 1,673 tokens) so each half is a normal unit size; the whole chapter is about twice the usual unit and its HC is inflated by length. Built for D**."
   },
   "Deut.28b": {
-   "name": "Deuteronomy 28:38-69 (second half)",
+   "name": "Deut 28b (28:38-69)",
    "ranges": [
     "Deut 28:38-69"
    ],
@@ -264,7 +264,7 @@
    "notes": "Second half of Deut 28 (see the first half). Built for D**."
   },
   "ExNar.01": {
-   "name": "Exod story 01 (Exod 1:6–2:14)",
+   "name": "Exod NP01 (1:6–2:14)",
    "ranges": [
     "Exod 1:6,8-12,15-22",
     "Exod 2:1-14"
@@ -272,7 +272,7 @@
    "ref": false
   },
   "ExNar.02": {
-   "name": "Exod story 02 (Exod 2:15–3:16)",
+   "name": "Exod NP02 (2:15–3:16)",
    "ranges": [
     "Exod 2:15-22",
     "Exod 3:1-16"
@@ -280,7 +280,7 @@
    "ref": false
   },
   "ExNar.03": {
-   "name": "Exod story 03 (Exod 3:17–4:17)",
+   "name": "Exod NP03 (3:17–4:17)",
    "ranges": [
     "Exod 3:17-22",
     "Exod 4:1-17"
@@ -288,7 +288,7 @@
    "ref": false
   },
   "ExNar.04": {
-   "name": "Exod story 04 (Exod 4:18–5:14)",
+   "name": "Exod NP04 (4:18–5:14)",
    "ranges": [
     "Exod 4:18-31",
     "Exod 5:1-14"
@@ -296,7 +296,7 @@
    "ref": false
   },
   "ExNar.05": {
-   "name": "Exod story 05 (Exod 5:15–8:9)",
+   "name": "Exod NP05 (5:15–8:9)",
    "ranges": [
     "Exod 5:15-23",
     "Exod 7:14-18,23-29",
@@ -305,7 +305,7 @@
    "ref": false
   },
   "ExNar.06": {
-   "name": "Exod story 06 (Exod 8:10–9:18)",
+   "name": "Exod NP06 (8:10–9:18)",
    "ranges": [
     "Exod 8:10,16-28",
     "Exod 9:1-7,13-18"
@@ -313,7 +313,7 @@
    "ref": false
   },
   "ExNar.07": {
-   "name": "Exod story 07 (Exod 9:19–10:6)",
+   "name": "Exod NP07 (9:19–10:6)",
    "ranges": [
     "Exod 9:19-35",
     "Exod 10:1-6"
@@ -321,7 +321,7 @@
    "ref": false
   },
   "ExNar.08": {
-   "name": "Exod story 08 (Exod 10:7–11:1)",
+   "name": "Exod NP08 (10:7–11:1)",
    "ranges": [
     "Exod 10:7-29",
     "Exod 11:1"
@@ -329,7 +329,7 @@
    "ref": false
   },
   "ExNar.09": {
-   "name": "Exod story 09 (Exod 11:2–12:39)",
+   "name": "Exod NP09 (11:2–12:39)",
    "ranges": [
     "Exod 11:2-8",
     "Exod 12:21-27,29-39"
@@ -337,7 +337,7 @@
    "ref": false
   },
   "ExNar.10": {
-   "name": "Exod story 10 (Exod 13:3–14:12)",
+   "name": "Exod NP10 (13:3–14:12)",
    "ranges": [
     "Exod 13:3-19,21-22",
     "Exod 14:5-7,11-12"
@@ -345,7 +345,7 @@
    "ref": false
   },
   "ExNar.11": {
-   "name": "Exod story 11 (Exod 14:13–18:1)",
+   "name": "Exod NP11 (14:13–18:1)",
    "ranges": [
     "Exod 14:13-14,19-20,24-25,30-31",
     "Exod 17:1-16",
@@ -354,7 +354,7 @@
    "ref": false
   },
   "ExNar.12": {
-   "name": "Exod story 12 (Exod 18:2–18:27)",
+   "name": "Exod NP12 (18:2–27)",
    "ranges": [
     "Exod 18:2-27"
    ],
@@ -510,7 +510,7 @@
   },
   "ExNar": {
    "name": "Exodus story (Exod 1–18, non-P verses)",
-   "short": "Exodus story",
+   "short": "Exod(NP)",
    "notes": "Non-priestly narrative of Exodus 1–18, cut into 12 units of about 600 tokens at verse boundaries (584–620), in story order. Left out: the P verses listed in the paper's own P auxiliary text (Exod 1:1-4, 7, 13-14; 2:23-25; 7:1-13, 19-22; 8:1-3, 11-15; 9:8-12; 11:9-10; 12:40-42; 13:20; 14:1-4, 8-10, 15-18, 21-23, 27-29), plus standard P verses that list leaves out because they are law rather than narration or are minor: 1:5; 12:1-20, 28, 43-51; 13:1-2; 14:26. Whole chapters left out: 6 and 16 (P* chapters) and 15 (ancient poetry, the Song of the Sea; 15:22-27 goes with it). Verse numbers follow the Hebrew text (Exod 8:1 Hebrew = 8:5 English). Kept although debated: 12:24-27a (a catechetical passage often read as late or Deuteronomistic-style, not P) and verses that are only partly P (17:1).",
    "units": [
     "ExNar.01",
