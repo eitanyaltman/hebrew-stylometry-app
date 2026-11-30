@@ -343,7 +343,7 @@
    "name": "D** rejected chapters",
    "short": "D** rej.",
    "gtc": false,
-   "notes": "The DtrH* chapters left out of D**, kept together so the exclusions are visible and can be tested. Not a GTC (4 units, under the 5-unit minimum). Josh 6: Joshua is widely seen as containing priestly or post-P material. Judg 6: probably redacted from an older Gideon source. 1 Kgs 8: DtrH classification not a consensus; rejected by every corpus. 2 Kgs 25: exilic or later DtrH material. (Deut 28 was also left out until 2026-11-30; it is back in D** as two halves.)",
+   "notes": "The DtrH* chapters left out of D**, kept together so the exclusions are visible and can be tested. Not a GTC (4 units, under the 5-unit minimum). Josh 6: Joshua is widely seen as containing priestly or post-P material. Judg 6: probably redacted from an older Gideon source; not rejected by D* or DtrH*, but it is the only DtrH* chapter that fits Gen-J(B) better than its own corpus (p 0.41 vs 0.26), consistent with mixed rather than pure DtrH material. 1 Kgs 8: DtrH classification not a consensus; rejected by every corpus. 2 Kgs 25: exilic or later DtrH material. (Deut 28 was also left out until 2026-11-30; it is back in D** as two halves.)",
    "units": [
     "Josh.6",
     "Judg.6",
