@@ -412,9 +412,9 @@
    ]
   },
   "ExNar": {
-   "name": "Exodus story (Exod 1–18, without 6 and 12)",
+   "name": "Exodus story (Exod 1–18, without 6, 12, 15, 16)",
    "short": "Exodus story",
-   "notes": "Exodus 1–18 without chapters 6 and 12. Chapter 6 is a P* chapter; chapter 12 is left out because it has substantial priestly material.",
+   "notes": "Exodus 1–18 without chapters 6, 12, 15 and 16. Chapter 6 is a P* chapter; chapter 12 has substantial priestly material; chapter 15 is ancient poetry (the Song of the Sea); chapter 16 is mostly P.",
    "units": [
     "Exod.1",
     "Exod.2",
