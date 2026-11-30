@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FAQ and validation notes</title>
+<style>
+:root{color-scheme:light dark;--bg:#fcfcfb;--fg:#0b0b0b;--mut:#52514e;--bd:#d6d5d0;--ac:#1f5fbf;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--fl:#fde7e0}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1a19;--fg:#f0efec;--mut:#c3c2b7;--bd:#444;--ac:#6ea8ff;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--fl:#4a2a20}}
+body{margin:0 auto;padding:12px 14px 40px;max-width:1040px;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif}
+h1{font-size:20px}h2{font-size:16px;margin-top:28px}a{color:var(--ac)}.m{color:var(--mut);font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--bd);padding:3px 6px;text-align:left}th{font-weight:600}.n{text-align:right;font-variant-numeric:tabular-nums}.pp{color:var(--mut)}td.fl{background:var(--fl)}.t{overflow-x:auto}
+.pl{display:flex;flex-wrap:wrap;gap:8px}figure{margin:0;flex:1 1 300px}svg{width:100%;height:auto;display:block}
+.gr{stroke:var(--bd);stroke-width:1}.dg{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:4 3}.th{stroke:var(--mut);stroke-width:1;opacity:.5}.tk,.ax{fill:var(--mut);font-size:10px}.ax{font-size:11px}
+.pt{stroke:var(--bg);stroke-width:2;paint-order:stroke;opacity:.92}.pt:hover,.pt:focus{opacity:1;stroke:var(--fg);stroke-width:1.5;outline:none}.pt.D{fill:var(--s1)}.pt.DtrH{fill:var(--s2)}.pt.P{fill:var(--s3)}
+.lg{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0}.lg svg{width:14px;height:14px;display:inline;vertical-align:-2px}.lg .D{fill:var(--s1)}.lg .DtrH{fill:var(--s2)}.lg .P{fill:var(--s3)}
+
+dt{font-weight:600;margin-top:16px}dd{margin:4px 0 0 0}ol{padding-left:20px}li{margin:6px 0}
+</style></head><body>
+<p><a href="index.html">&larr; Back to the app</a></p>
+<h1>FAQ and validation notes</h1>
+<p class="m">How the app works, what its numbers mean, and how we have checked it. The method is from Faigenbaum-Golovin et al., "Critical biblical studies via word frequency analysis: unveiling text authorship", PLOS ONE 2025. Where these notes go beyond the paper, they say so.</p>
+
+<h2>Validation notes</h2>
+<ol>
+<li><a href="validation.html"><b>How closely does this app reproduce the paper?</b></a> Token counts, dictionary sizes and the paper's Table 1, chapter by chapter, with the differences we can and cannot explain.</li>
+<li><a href="consistency.html"><b>What makes a good corpus?</b></a> What mean HC, SD and internal rejections say (and don't say) about whether a corpus hangs together; the internal rejection paradox; why the paper's P* is distinctive but loose.</li>
+</ol>
+
+<h2>Questions</h2>
+<dl>
+<dt>What does the app do?</dt>
+<dd>It compares the word frequencies of a text (a <b>unit</b>, any set of verses) with a group of texts (a <b>corpus</b>) and asks whether the text could plausibly come from the same writer. Words are counted as lemmas, so different spellings and inflections of a word count together.</dd>
+
+<dt>What is HC?</dt>
+<dd>Higher Criticism, the statistic the paper uses. For every word in the two texts, an exact binomial test asks whether the word is used more or less often than expected. HC then summarises the many small differences into one score: the higher it is, the more the two word patterns differ. A text is never compared to a corpus by HC alone; its HC is compared with the HC of the corpus's own members (next question).</dd>
+
+<dt>What does "rejected" mean, and does "not rejected" mean the same author?</dt>
+<dd>Each member of a corpus is scored against the rest of the corpus, which gives the range of HC that is normal for that corpus. A text is "rejected" at 0.05 or 0.10 when its HC is unusually high for that range: same-author is then unlikely. "Not rejected" only means the text is not unusual; it is not proof of authorship. Attribution picks the corpus with the highest p-value.</dd>
+
+<dt>What is a Ground Truth Corpus (GTC)?</dt>
+<dd>The paper's term for a reference corpus whose authorship is taken as known. In the app, any corpus can be ticked as a GTC once it has at least 5 testable units, 5,000 tokens and 250 tokens per unit. Only GTCs are used as references: they are the columns in the comparison tables and the rows in the unit test. Every corpus, GTC or not, gets the internal consistency, compare and HC discrepancy tests.</dd>
+
+<dt>How do I tell whether my corpus is consistent enough to be a GTC?</dt>
+<dd>Run internal consistency and read the "This corpus beside the GTCs" table: compare mean HC with the other GTCs, reading it beside mean tokens per unit, because HC rises with unit size. Don't judge by how many of its own units it rejects. <a href="consistency.html">Validation note 2</a> explains why and gives a rough benchmark.</dd>
+
+<dt>Why does a very mixed corpus hardly reject any of its own units?</dt>
+<dd>Because each unit is measured against that corpus's own spread. In a mixed corpus every unit is unusual, so being unusual is normal there. A mixed corpus also makes a lenient reference: outside texts need a very high HC to be rejected by it. See the internal rejection paradox in <a href="consistency.html">note 2</a>.</dd>
+
+<dt>Why are the "internal" column and "wins" shown only for GTCs?</dt>
+<dd>A loose corpus would "win" most comparisons simply because almost nothing fails against it. Limiting these columns to GTCs keeps the comparison between references that meet the minimums.</dd>
+
+<dt>Why shouldn't I test a long text as one unit?</dt>
+<dd>HC grows with text size. A text much longer than the corpus's units gets an inflated HC and a p-value that is too low. Cut long texts into chapter-sized units (about 400–1,000 tokens), group them in a corpus and test that; the app warns about units over 1,200 tokens.</dd>
+
+<dt>Why do my p-values differ from the paper's?</dt>
+<dd>We match the paper's token counts exactly but not every p-value; most differences are small, some are unexplained. <a href="validation.html">Validation note 1</a> has the details.</dd>
+
+<dt>What does "Exclude proper names, gentilic nouns and pronoun suffixes" do?</dt>
+<dd>It drops those tokens (about 17% of the text) from every test, because they track the story and the characters more than the writer. The paper includes them, so leave it off when comparing with the paper.</dd>
+
+<dt>Where does the Hebrew text come from, and where are my units saved?</dt>
+<dd>The text and lemmas come from the Open Scriptures Hebrew Bible (morphhb, CC BY); the Hebrew shown in the app is fetched from Open Scriptures when you view it and is not stored here. Units and corpora you make are saved only in your browser; use Export to keep a copy or move them to another browser.</dd>
+</dl>
+<p class="m" style="margin-top:28px">Hebrew text: Open Scriptures Hebrew Bible, CC BY.</p>
+</body></html>
