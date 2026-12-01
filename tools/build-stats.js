@@ -20,7 +20,7 @@ for (const m of [0, 1]) { S.init(m ? masked() : RAW); const U = { ...S.chapterUn
   const sets = Object.entries(C).map(([k, c]) => [k, c.units]).concat(HETREF.map(([l, ks]) => [l, [...new Set(ks.flatMap(k => C[k].units))]]));
   for (const [k, ids] of sets) { const res = S.internal(ids, U).filter(x => x.r); if (res.length < 2) continue;
     const xs = res.map(x => x.r.x), ps = res.map(x => x.r.p), tk = res.map(x => S.ucount(U[x.id]).tokens), adj = xs.map((x, i) => x - SZ * (tk[i] - 600) / 1000);
-    out.entries[m + '|' + statKey(ids, U)] = { label: k, n: res.length, tok: r6(mean(tk)), mean: r6(mean(xs)), adj: r6(mean(adj)), sd: r6(sd(xs)), max: r6(Math.max(...xs)), r5: ps.filter(p => p <= .05).length, r10: ps.filter(p => p <= .10).length };
+    out.entries[m + '|' + statKey(ids, U)] = { label: k, n: res.length, tok: r6(mean(tk)), mean: r6(mean(xs)), adj: r6(mean(adj)), sd: r6(sd(xs)), asd: r6(sd(adj)), max: r6(Math.max(...xs)), r5: ps.filter(p => p <= .05).length, r10: ps.filter(p => p <= .10).length };
     console.error(m ? 'filtered' : 'all     ', k.padEnd(14), res.length, mean(xs).toFixed(2), mean(adj).toFixed(2)); } }
 fs.writeFileSync('data/stats.json', JSON.stringify(out, null, 1) + '\n');
 console.error('wrote data/stats.json,', Object.keys(out.entries).length, 'entries');
