@@ -53,6 +53,40 @@ const keys = Object.keys(D), by = c => keys.filter(k => D[k].coh === c);
 const homAdj = [...by('hom'), 'D*', 'DtrH*'].map(k => D[k].adj), hetAdj = by('het').map(k => D[k].adj);
 const homMax = Math.max(...homAdj), hetMin = Math.min(...hetAdj), homSD = [...by('hom'), 'D*', 'DtrH*'].map(k => D[k].sd), hetSD = by('het').map(k => D[k].sd);
 
+// ---------- adjusted SD: same per-unit correction as the adjusted mean, then the SD ----------
+for (const k in D) D[k].asd = sd(D[k].r.map(q => q.adj));
+const homK = [...by('hom'), 'D*', 'DtrH*'], homASD = homK.map(k => D[k].asd), hetASD = by('het').map(k => D[k].asd);
+
+// ---------- chop test: split every unit over 1,000 tokens in half and re-run ----------
+const CHOP = [];
+for (const k of ['D*', 'DtrH*', 'Numbers', 'Lev 17-26']) { const ids = CO.find(c => c[0] === k)[2], UU = { ...U }, L = [], big = [];
+  for (const id of ids) { const u = U[id]; if (u.ref || S.ucount(u).tokens <= 1000) { L.push(id); continue; }
+    const vs = S.verses(u.ranges), t = vs.map(vt), tot = t.reduce((a, b) => a + b, 0); let acc = 0, j = 0;
+    for (; j < vs.length; j++) { if (acc + t[j] / 2 >= tot / 2) break; acc += t[j]; } j = Math.max(1, Math.min(vs.length - 1, j));
+    const mk = (a, z, sfx) => { const nid = id + sfx; UU[nid] = { name: short(u.name) + sfx, ranges: vs.slice(a, z).map(v => v[0] + ' ' + v[1] + ':' + v[2]), ref: false }; L.push(nid); };
+    mk(0, j, 'a'); mk(j, vs.length, 'b'); big.push(short(u.name)); }
+  const r = run(L, UU), xs = r.map(q => q.x), adj = r.map(q => q.x - B * (q.tok - REF)), d = D[k];
+  CHOP.push({ k, coh: d.coh, big, n0: d.n, n1: r.length, tsd0: sd(d.r.map(q => q.tok)), tsd1: sd(r.map(q => q.tok)), sd0: d.sd, asd0: d.asd, sd1: sd(xs), asd1: sd(adj), adj0: d.adj, adj1: mean(adj), r50: d.r5, r51: r.filter(q => q.p <= .05).length }); }
+const gapRaw = CHOP.map(c => Math.abs(c.sd0 - c.sd1)), gapAdj = CHOP.map(c => Math.abs(c.asd0 - c.sd1)), adjShift = Math.max(...CHOP.map(c => Math.abs(c.adj1 - c.adj0)));
+
+// ---------- slope sensitivity: re-cut the homogeneous controls at 1,200 and 1,500 tokens too ----------
+const RCX = [];
+for (const k of ['Gen-J(B)', '2 Sam 9-20', 'Deut 12-26']) { const ids = CO.find(c => c[0] === k)[2], vs = [];
+  for (const id of ids) if (!U[id].ref) for (const v of S.verses(U[id].ranges)) vs.push(v);
+  const t = vs.map(vt), tot = t.reduce((a, b) => a + b, 0);
+  for (const tgt of [1200, 1500]) { const pts = [];
+    for (const off of [0, .5]) { const n = Math.round(tot / tgt), sz = tot / n; let rot = 0, acc = 0; while (off && acc < sz * off) { acc += t[rot]; rot++; }
+      const ord = [...vs.keys()].slice(rot).concat([...vs.keys()].slice(0, rot)), UU = { ...U }, cid = []; let cur = [], ct = 0;
+      const push = () => { const id = 'RX' + cid.length; UU[id] = { name: id, ranges: cur.map(j => vs[j][0] + ' ' + vs[j][1] + ':' + vs[j][2]), ref: false }; cid.push(id); cur = []; ct = 0; };
+      for (const j of ord) { cur.push(j); ct += t[j]; if (ct >= sz && cid.length < n - 1) push(); } if (cur.length) push();
+      const r = run(cid, UU); pts.push({ tok: mean(r.map(q => q.tok)), mean: mean(r.map(q => q.x)) }); }
+    RCX.push({ k, tgt, tok: mean(pts.map(p => p.tok)), mean: mean(pts.map(p => p.mean)) }); } }
+const fitB = rows => { let a = 0, b = 0; for (const k of ['Gen-J(B)', '2 Sam 9-20', 'Deut 12-26']) { const p = rows.filter(r => r.k === k), mx = mean(p.map(r => r.tok)), my = mean(p.map(r => r.mean)); p.forEach(r => { a += (r.tok - mx) * (r.mean - my); b += (r.tok - mx) ** 2; }); } return a / b; };
+const SLOPES = [['400–1,000 (used)', B], ['400–1,200', fitB(RC.concat(RCX.filter(r => r.tgt === 1200)))], ['400–1,500', fitB(RC.concat(RCX))]];
+const asdAt = (k, b) => sd(D[k].r.map(q => q.x - b * (q.tok - REF))), adjAt = (k, b) => mean(D[k].r.map(q => q.x - b * (q.tok - REF)));
+const slopeSD = Math.max(...keys.flatMap(k => SLOPES.map(([, b]) => Math.abs(asdAt(k, b) - D[k].asd)))), slopeAdj = Math.max(...keys.flatMap(k => SLOPES.map(([, b]) => Math.abs(adjAt(k, b) - D[k].adj))));
+console.error({ chop: CHOP.map(c => [c.k, c.sd0.toFixed(2), c.asd0.toFixed(2), c.sd1.toFixed(2)]), slopes: SLOPES.map(x => (x[1] * 1000).toFixed(2)), slopeSD, slopeAdj });
+
 // ---------- P* detail ----------
 const P = D['P*'], homUnitMax = Math.max(...by('hom').flatMap(k => D[k].r.map(q => q.adj)));
 const pAbove = P.r.filter(q => q.adj > homUnitMax).length, pSorted = [...P.r].sort((a, b) => b.adj - a.adj), pTop = pSorted.slice(0, 5).map(q => short(U[q.id].name));
@@ -110,12 +144,25 @@ function fig4() { const W = 640, H = 300, M = { l: 44, r: 110, t: 12, b: 40 }, x
   g += `<text class="ax" x="${(M.l + W - M.r) / 2}" y="${H - 6}" text-anchor="middle">Mean tokens per unit</text><text class="ax" transform="translate(12 ${(M.t + H - M.b) / 2}) rotate(-90)" text-anchor="middle">Mean HC</text>`;
   return `<figure><figcaption><b>Figure 4. The same text, cut into bigger units, scores higher.</b> Each line is one homogeneous control re-cut into equal-token chunks (average of two cut positions).</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of mean HC against unit size for three re-cut texts. Values are in Table 1.">${g}</svg></figure>`; }
 
+// Fig 5: chop test, per corpus: raw SD before (hollow), adjusted SD before (diamond), raw SD after chopping (filled)
+function fig5() { const W = 640, L = 96, R = 30, rh = 40, T = 14, H = T + CHOP.length * rh + 42, x0 = .5, x1 = 1.4, sx = v => L + (v - x0) / (x1 - x0) * (W - L - R);
+  let g = ''; for (let v = .6; v <= 1.401; v += .2) g += `<line class="gr" x1="${sx(v)}" x2="${sx(v)}" y1="${T}" y2="${H - 38}"/><text class="tk" x="${sx(v)}" y="${H - 24}" text-anchor="middle">${v.toFixed(1)}</text>`;
+  CHOP.forEach((c, i) => { const y = T + i * rh + 16;
+    g += `<text class="ax" x="${L - 8}" y="${y + 4}" text-anchor="end">${esc(c.k)}</text><line x1="${sx(c.sd0)}" x2="${sx(c.sd1)}" y1="${y}" y2="${y}" stroke="var(--mut)" stroke-width="2"/>`;
+    g += `<circle cx="${sx(c.sd0)}" cy="${y}" r="6" fill="var(--bg)" stroke="var(--mut)" stroke-width="2"><title>${esc(c.k)}: raw SD with original units ${f2(c.sd0)}</title></circle>`;
+    g += `<circle cx="${sx(c.sd1)}" cy="${y}" r="6" fill="${COL[c.coh]}" stroke="var(--bg)" stroke-width="2"><title>${esc(c.k)}: raw SD after splitting ${esc(c.big.join(', '))} ${f2(c.sd1)}</title></circle>`;
+    const dx = sx(c.asd0); g += `<path d="M${dx} ${y - 8}L${dx + 7} ${y}L${dx} ${y + 8}L${dx - 7} ${y}Z" fill="none" stroke="var(--fg)" stroke-width="2"><title>${esc(c.k)}: size-adjusted SD with original units ${f2(c.asd0)}</title></path>`; });
+  g += `<text class="ax" x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">SD of the units' HC</text>`;
+  const lg = `<div class="lg"><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="none" stroke="var(--mut)" stroke-width="2"/></svg> Raw SD, original units</span><span><svg viewBox="0 0 14 14"><path d="M7 1L13 7L7 13L1 7Z" fill="none" stroke="var(--fg)" stroke-width="2"/></svg> Size-adjusted SD, original units</span><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="var(--s3)"/></svg> Raw SD after splitting long units (cohort colour)</span></div>`;
+  return `<figure><figcaption><b>Figure 5. The chop test.</b> Splitting the long units moves the raw SD (circle to dot) to about where the size adjustment had predicted (diamond).</figcaption>${lg}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dot plot comparing raw SD, size-adjusted SD and SD after splitting long units for four corpora. Values are in Table 5.">${g}</svg></figure>`; }
 // ---------- tables ----------
 const tr = (cells, cls = '') => `<tr${cls}>${cells.join('')}</tr>`, td = (v, n) => `<td${n ? ' class="n"' : ''}>${v}</td>`;
 const order = [...by('gtc'), ...by('hom'), ...by('het')];
 const t0 = `<table><tr><th>Corpus</th><th>Cohort</th><th class="n">Units tested</th><th class="n">Tokens</th><th class="n">Mean tokens per unit</th><th>Why it is here</th></tr>${order.map(k => { const d = D[k]; return tr([td(`<b>${esc(k)}</b>`), td(COH[d.coh]), td(d.n, 1), td(fx(d.total), 1), td(fx(d.tok), 1), td(esc(d.why))]); }).join('')}</table>`;
 const t1 = `<table><tr><th>Text</th><th class="n">Target size</th><th class="n">Units</th><th class="n">Mean tokens per unit</th><th class="n">Mean HC (cut A / cut B)</th><th class="n">SD (cut A / cut B)</th><th class="n">Rejected at 0.05 (A / B)</th></tr>${RC.map(r => tr([td(esc(r.k)), td('~' + r.tgt, 1), td(r.cuts[0].n, 1), td(fx(r.tok), 1), td(r.cuts.map(c => f2(c.mean)).join(' / '), 1), td(r.cuts.map(c => f2(c.sd)).join(' / '), 1), td(r.cuts.map(c => c.r5).join(' / '), 1)])).join('')}</table>`;
-const t2 = `<table><tr><th>Corpus</th><th>Cohort</th><th class="n">Mean tokens per unit</th><th class="n">Mean HC (raw)</th><th class="n">Mean HC adjusted to ${REF} tokens</th><th class="n">SD of HC</th><th class="n">Highest unit HC</th></tr>${[...keys].sort((a, b) => D[a].adj - D[b].adj).map(k => { const d = D[k]; return tr([td(`<b>${esc(k)}</b>`), td(COH[d.coh]), td(fx(d.tok), 1), td(f2(d.mean), 1), td(`<b>${f2(d.adj)}</b>`, 1), td(f2(d.sd), 1), td(f2(d.max), 1)]); }).join('')}</table>`;
+const t2 = `<table><tr><th>Corpus</th><th>Cohort</th><th class="n">Mean tokens per unit</th><th class="n">Mean HC (raw)</th><th class="n">Mean HC adjusted to ${REF} tokens</th><th class="n">SD of HC</th><th class="n">SD adjusted to ${REF} tokens</th><th class="n">Highest unit HC</th></tr>${[...keys].sort((a, b) => D[a].adj - D[b].adj).map(k => { const d = D[k]; return tr([td(`<b>${esc(k)}</b>`), td(COH[d.coh]), td(fx(d.tok), 1), td(f2(d.mean), 1), td(`<b>${f2(d.adj)}</b>`, 1), td(f2(d.sd), 1), td(`<b>${f2(d.asd)}</b>`, 1), td(f2(d.max), 1)]); }).join('')}</table>`;
+const t5 = `<table><tr><th>Corpus</th><th>Units split (over 1,000 tokens)</th><th class="n">Units</th><th class="n">SD of unit size, tokens</th><th class="n">Raw SD</th><th class="n">Adjusted SD</th><th class="n">Raw SD after split</th><th class="n">Adjusted mean HC (before → after)</th><th class="n">Rejected at 0.05 (before → after)</th></tr>${CHOP.map(c => tr([td(`<b>${esc(c.k)}</b>`), td(esc(c.big.join(', '))), td(c.n0 + ' → ' + c.n1, 1), td(fx(c.tsd0) + ' → ' + fx(c.tsd1), 1), td(f2(c.sd0), 1), td(`<b>${f2(c.asd0)}</b>`, 1), td(`<b>${f2(c.sd1)}</b>`, 1), td(f2(c.adj0) + ' → ' + f2(c.adj1), 1), td(c.r50 + ' → ' + c.r51, 1)])).join('')}</table>`;
+const t6 = `<table><tr><th>Corpus</th><th class="n">Raw SD</th>${SLOPES.map(([l, b]) => `<th class="n">Adjusted SD, slope ${(b * 1000).toFixed(2)}<br><span class="m">fitted ${l}</span></th>`).join('')}</tr>${[...keys].sort((a, b) => D[a].asd - D[b].asd).map(k => tr([td(`<b>${esc(k)}</b>`), td(f2(D[k].sd), 1), ...SLOPES.map(([, b]) => td(f2(asdAt(k, b)), 1))])).join('')}</table>`;
 const t3 = `<table><tr><th>Corpus</th><th>Cohort</th><th class="n">Mean HC</th><th class="n">SD</th><th class="n">HC needed to reject at 0.05 (approx.)</th><th class="n">Rejected at 0.05</th><th class="n">Rejected at 0.10</th></tr>${order.map(k => { const d = D[k]; return tr([td(`<b>${esc(k)}</b>`), td(COH[d.coh]), td(f2(d.mean), 1), td(f2(d.sd), 1), td(f2(d.bar), 1), td(d.r5 + '/' + d.n, 1), td(d.r10 + '/' + d.n, 1)]); }).join('')}</table>`;
 const cr = (a, b) => { const c = cross[a + '|' + b]; return `${c.r5}/${c.n}`; };
 const t4 = `<table><tr><th>Reference corpus →<br>units tested ↓</th><th class="n">D*</th><th class="n">DtrH*</th><th class="n">P*</th></tr>${tr([td('<b>D*</b> units'), td('—', 1), td(cr('DtrH', 'D'), 1), td(cr('P', 'D'), 1)])}${tr([td('<b>DtrH*</b> units'), td(cr('D', 'DtrH'), 1), td('—', 1), td(cr('P', 'DtrH'), 1)])}${tr([td('<b>P*</b> units'), td(cr('D', 'P'), 1), td(cr('DtrH', 'P'), 1), td('—', 1)])}</table>`;
@@ -133,7 +180,8 @@ ul{padding-left:20px}li{margin:3px 0}.call{border-left:3px solid var(--ac);paddi
 <h2>In short</h2>
 <ul>
 <li><b>Mean HC is the useful number, but only once you correct it for unit size.</b> Cut the same text into bigger pieces and its mean HC goes up by about ${(B * 1000).toFixed(1)} points per 1,000 tokens per unit. Adjusted to ${REF} tokens per unit, every homogeneous corpus we tried scores ${f2(Math.min(...homAdj))}–${f2(homMax)} and every heterogeneous one ${f2(hetMin)}–${f2(Math.max(...hetAdj))}, with nothing in between.</li>
-<li><b>SD (spread) is not reliable on its own.</b> Homogeneous corpora run ${f2(Math.min(...homSD))}–${f2(Math.max(...homSD))}, heterogeneous ${f2(Math.min(...hetSD))}–${f2(Math.max(...hetSD))}. The groups line up the same way, but the margin is far smaller than the noise in an SD (re-cutting one text moves it by up to about 0.4).</li>
+<li><b>SD (spread) is not reliable on its own.</b> Homogeneous corpora run ${f2(Math.min(...homSD))}–${f2(Math.max(...homSD))}, heterogeneous ${f2(Math.min(...hetSD))}–${f2(Math.max(...hetSD))}. The groups line up the same way, but the margin is far smaller than the noise in an SD (re-cutting one text moves it by up to about 0.4). Corrected for unit size the same way as the mean, homogeneous corpora run ${f2(Math.min(...homASD))}–${f2(Math.max(...homASD))} and heterogeneous ${f2(Math.min(...hetASD))}–${f2(Math.max(...hetASD))}: slightly cleaner, still a thin margin.</li>
+<li><b>The size correction is good enough for SD too.</b> Physically splitting the long units of four corpora moved their raw SD to within ${f2(Math.max(...gapAdj))} of what the correction had predicted (Finding 4).</li>
 <li><b>Internal rejections tell you almost nothing about consistency.</b> A mixed corpus rejects about as few of its own units as a clean one (the internal rejection paradox, below).</li>
 <li><b>The paper's P* is distinctive but loose.</b> D* and DtrH* reject most P* chapters, so P* is clearly a different voice. Internally, though, its size-adjusted mean HC (${f2(P.adj)}) sits with the heterogeneous corpora, and its SD (${f2(P.sd)}) sits between the two groups.</li>
 </ul>
@@ -171,10 +219,21 @@ ${fig1()}
 
 <h2>Finding 3. SD points the same way, but too weakly to use alone</h2>
 ${fig2()}
-<p>On SD the groups only just separate: D* (${f2(D['D*'].sd)}) and DtrH* (${f2(D['DtrH*'].sd)}) are almost as wide as Numbers (${f2(D['Numbers'].sd)}), while Gen-J(B) and Deut 12-26 are the tightest. The gap between the groups is ${f2(Math.min(...hetSD)-Math.max(...homSD))}, against cut-to-cut noise of up to about 0.4 in Table 1, so SD could not tell a new corpus's group reliably. Mixing does widen the spread, but less than you might expect. A mixed corpus is mostly <i>uniformly</i> loose: almost every unit is some distance from every other, so the scores rise together rather than splitting into two clumps. That shifts the mean more than it widens the SD.</p>
+<p>On SD the groups only just separate: D* (${f2(D['D*'].sd)}) and DtrH* (${f2(D['DtrH*'].sd)}) are almost as wide as Numbers (${f2(D['Numbers'].sd)}), while Gen-J(B) and Deut 12-26 are the tightest. The gap between the groups is ${f2(Math.min(...hetSD)-Math.max(...homSD))}, against cut-to-cut noise of up to about 0.4 in Table 1, so SD could not tell a new corpus's group reliably. (These are raw SDs; Finding 4 corrects them for unit size.) Mixing does widen the spread, but less than you might expect. A mixed corpus is mostly <i>uniformly</i> loose: almost every unit is some distance from every other, so the scores rise together rather than splitting into two clumps. That shifts the mean more than it widens the SD.</p>
 <p><b>Higher mean with lower SD, or the reverse, between two similar homogeneous corpora</b> (say Gen-J(B) and D**) usually means little. The mean gap is mostly unit size, and an SD from about 20 units carries roughly ±15% sampling noise. Re-cut to about ${REF} tokens, Gen-J(B) scores ${f2(RC.find(r => r.k === 'Gen-J(B)' && r.tgt === 600).mean)}, the same as D** (2.95 at 594 tokens per unit).</p>
 
-<h2>Finding 4. The internal rejection paradox</h2>
+<h2>Finding 4. SD needs the same size correction, and the correction holds up</h2>
+<p>Because HC rises with unit size, a corpus that mixes short and long units gets extra spread from size alone: its long units score high because they are long. So raw SD is only fair between corpora whose units are similarly even. The fix is the same as for the mean: correct each unit's HC by ${(B * 1000).toFixed(1)} × (its tokens − ${REF}) / 1,000, then take the SD of the corrected scores. It is one adjustment with two summaries, so the adjusted mean and adjusted SD (Table 2, and the app's internal consistency table) are directly comparable.</p>
+<p>Corpora with even units barely change: Gen-J(B) ${f2(D['Gen-J(B)'].sd)} → ${f2(D['Gen-J(B)'].asd)}, Deut 12-26 ${f2(D['Deut 12-26'].sd)} → ${f2(D['Deut 12-26'].asd)}. Their low SD is therefore not an artifact of even unit sizes; Deut 12-26 has natural chapters of uneven length and is still the tightest. Corpora with a few very long units drop more: DtrH* ${f2(D['DtrH*'].sd)} → ${f2(D['DtrH*'].asd)}, Lev 17-26 ${f2(D['Lev 17-26'].sd)} → ${f2(D['Lev 17-26'].asd)}.</p>
+<p><b>The chop test.</b> The correction is a straight line fitted on re-cuts of three other texts, so we checked it against the real thing. In four corpora with long units we split every unit over 1,000 tokens in half at the verse nearest its token midpoint, changed nothing else, and re-ran the internal test. If the correction is sound, the raw SD after splitting should land near the adjusted SD before splitting.</p>
+${fig5()}
+<p class="m"><b>Table 5.</b> Chop test: each corpus before and after splitting its units over 1,000 tokens in half (all features).</p><div class="t">${t5}</div>
+<p>Before correction, raw SD was off from the after-split value by ${CHOP.map((c, i) => f2(gapRaw[i])).join(', ')} (${CHOP.map(c => esc(c.k)).join(', ')}). The corrected SD was off by ${CHOP.map((c, i) => f2(gapAdj[i])).join(', ')}. The errors go in both directions, so the correction is not biased one way. Adjusted mean HC moved by at most ${f2(adjShift)}, so the corpora keep their places in Figure 1. Numbers barely moved on splitting because splitting four of its 36 chapters hardly evened its sizes (SD of unit size ${fx(CHOP.find(c => c.k === 'Numbers').tsd0)} → ${fx(CHOP.find(c => c.k === 'Numbers').tsd1)} tokens); that is a size effect, not by itself evidence of how mixed it is.</p>
+<p><b>Is the slope right?</b> We also re-cut the three homogeneous texts at about 1,200 and 1,500 tokens. HC keeps rising but flattens, so a line fitted over a wider range is shallower (Table 6). Using it changes any corpus's adjusted SD by at most ${f2(slopeSD)} and adjusted mean by at most ${f2(slopeAdj)}, and the order of the corpora does not change. We keep ${(B * 1000).toFixed(2)}, fitted over the 400–1,000 range most units fall in; units well above 1,200 tokens are where the correction is least reliable.</p>
+<p class="m"><b>Table 6.</b> Adjusted SD under the size slope fitted over three ranges of unit size.</p><div class="t">${t6}</div>
+<div class="call"><b>Verdict: good enough.</b> The size-adjusted SD predicts a physical re-cut to within ${f2(Math.max(...gapAdj))}, with no bias in direction, well inside the roughly 0.4 that SD moves between two cuts of the same text. Neither the correction nor the chop is exact (the chop uses one arbitrary cut point, and each half stays in the corpus while its twin is tested), so differences in adjusted SD of 0.1–0.2 between corpora should not be over-read. Adjusted SD is the fairer figure whenever unit sizes differ; it is what the app now shows beside the adjusted mean. On it, homogeneous corpora run ${f2(Math.min(...homASD))}–${f2(Math.max(...homASD))} and heterogeneous ${f2(Math.min(...hetASD))}–${f2(Math.max(...hetASD))}, P* ${f2(P.asd)}. The app's green "tighter corpus" flag below 0.90 sits in that gap; like the adjusted mean HC flag below 3.0, it is a rule of thumb read off these ten corpora.</div>
+
+<h2>Finding 5. The internal rejection paradox</h2>
 <p>It seems natural to judge a corpus by how many of its own units it rejects. That does not work, and Figure 3 shows why.</p>
 ${fig3()}
 <div class="t">${t3}</div>
@@ -199,7 +258,7 @@ ${fig3()}
 <ul>
 <li><b>Enough of it:</b> at least 5 testable units and 5,000 tokens (the app's GTC minimum); 15–25 units is more comfortable, because the mean and SD are steadier.</li>
 <li><b>Even units of a sensible size:</b> about 400–1,000 tokens each, and similar to each other. Mixing short and long units adds size noise; very long units inflate HC (the app warns above 1,200).</li>
-<li><b>A low size-adjusted mean HC:</b> near the homogeneous band in Figure 1. Compare it with the other GTCs in the app's "This corpus beside the GTCs" table, reading mean HC beside mean tokens per unit.</li>
+<li><b>A low size-adjusted mean HC:</b> near the homogeneous band in Figure 1. Compare it with the other GTCs in the app's "This corpus beside the GTCs" table, reading the adjusted rows (the app flags adjusted mean HC below 3.0 and adjusted SD below 0.90 in green).</li>
 <li><b>No near-duplicates:</b> parallel or repeated passages make a corpus look tighter than it is and make it reject outsiders too easily.</li>
 <li><b>Don't judge by internal rejections</b>, and don't tune a corpus by dropping whichever units reject: that improves its numbers by construction. Look at what the change does to the other units.</li>
 <li><b>Mind genre:</b> HC cannot tell genre from authorship, so a corpus of one genre may well reject another genre by the same author. A clean result inside one genre is the stronger evidence.</li>
@@ -208,7 +267,8 @@ ${fig3()}
 <h2>Limits</h2>
 <ul>
 <li>Ten corpora, three homogeneous and four heterogeneous controls. The gap between the groups is clear here but has not been tested on other texts.</li>
-<li>The size adjustment is a straight line fitted on three texts between about 400 and 1,000 tokens per unit; outside that range it is an extrapolation.</li>
+<li>The size adjustment is a straight line fitted on three texts between about 400 and 1,000 tokens per unit; outside that range it is an extrapolation. The curve flattens past about 1,000 tokens (Table 6), so very long units are over-corrected a little.</li>
+<li>The chop test covers four corpora with one cut point each; each half stays in the corpus while its twin is tested, which may make the halves fit slightly better.</li>
 <li>"Homogeneous" and "heterogeneous" are our labels from standard scholarship, not something the method proves.</li>
 <li>The verbs-only and weighted runs used scratch scripts and a slightly different size adjustment; they are summarised, not regenerated here.</li>
 <li>Nothing here changes the paper's method. The rejection bars in Table 3 are approximate: each real test adds the tested text to the corpus, and a member is tested against the corpus without itself.</li>
