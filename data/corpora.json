@@ -526,6 +526,27 @@
     "ExNar.11",
     "ExNar.12"
    ]
+  },
+  "SucNar": {
+   "name": "Succession narrative (2 Sam 9–20 + 1 Kgs 1–2)",
+   "short": "2Sam9-1K2",
+   "notes": "The Court History or Succession Narrative: 2 Sam 9–20 plus the first two chapters of 1 Kings, which complete the story (Adonijah, Solomon's accession, David's death). Fourteen whole chapters, 12,297 tokens. Widely read as one block by a single court narrator, and a standard non-controversial reference for Jerusalem-aligned narrative. Adding 1 Kgs 1–2 to 2 Sam 9–20 raises the mean HC slightly (2.65 to 2.88 raw) but lowers the SD and the highest unit HC. Tested unit by unit against the other GTCs (rejections at 0.05, all features): D** 7 of 14, P* 8 of 14, Exod(NP) 6 of 14, D* 3 of 14, DtrH* 2 of 14, and Gen-J(B) only 1 of 14. Internal: 0 of 14 rejected, adjusted mean HC 2.56, adjusted SD 0.63. Verse numbers follow the Hebrew text.",
+   "units": [
+    "2Sam.9",
+    "2Sam.10",
+    "2Sam.11",
+    "2Sam.12",
+    "2Sam.13",
+    "2Sam.14",
+    "2Sam.15",
+    "2Sam.16",
+    "2Sam.17",
+    "2Sam.18",
+    "2Sam.19",
+    "2Sam.20",
+    "1Kgs.1",
+    "1Kgs.2"
+   ]
   }
  }
 }
