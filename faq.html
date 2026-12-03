@@ -42,6 +42,12 @@ dt{font-weight:600;margin-top:16px}dd{margin:4px 0 0 0}ol{padding-left:20px}li{m
 <dt>Why does a very mixed corpus hardly reject any of its own units?</dt>
 <dd>Because each unit is measured against that corpus's own spread. In a mixed corpus every unit is unusual, so being unusual is normal there. A mixed corpus also makes a lenient reference: outside texts need a very high HC to be rejected by it. See the internal rejection paradox in <a href="consistency.html">note 2</a>.</dd>
 
+<dt>Why does corpus A reject most of corpus B when B hardly rejects A?</dt>
+<dd>Rejection is one-way by design: each reference judges by its own spread. A very tight corpus sets a low bar and rejects almost any outside text, even closely related material; a looser corpus accepts it. So one-way rejection counts mostly describe the reference corpus, not how far apart two corpora are. For a two-way answer, use HC discrepancy: plot both corpora as clouds on two or three GTC axes and read the distance D in the table under the plot, which is the same in both directions.</dd>
+
+<dt>How do I read the HC discrepancy plot with other axes or a third axis?</dt>
+<dd>Choose any two or three GTCs as axes (the default, D** and P*, is the paper's view), and tick other corpora under "Also plot" to show them as clouds. Each point is one unit, placed by its score against each axis corpus. The table under the plot gives each cloud's centre and spread, and for each pair a distance D (gap between centres in units of their pooled spread). Compare D with the "random halves" value, which shows what D looks like inside a single corpus. Two cautions: a corpus that is also an axis is scored against itself leave-one-out and sits closer to that axis, so compare two corpora on axes that are neither of them; and genre-different axes separate genre, so use narrative axes for questions inside narrative.</dd>
+
 <dt>Why are the "internal" column and "wins" shown only for GTCs?</dt>
 <dd>A loose corpus would "win" most comparisons simply because almost nothing fails against it. Limiting these columns to GTCs keeps the comparison between references that meet the minimums.</dd>
 

@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hebrew Stylometry (Higher Criticism)</title>
 <style>
-:root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--mut:#666;--bd:#ccc;--ac:#1f5fbf;--ok:#1a7f37;--bad:#b3261e;--card:#f6f6f6;--on:#dce8fb;--wn:#a15c00;--s1:#257de0;--s2:#f47230;--s3:#00b894}
-@media(prefers-color-scheme:dark){:root{--bg:#161616;--fg:#e8e8e8;--mut:#9a9a9a;--bd:#444;--ac:#6ea8ff;--ok:#56d364;--bad:#ff7b72;--card:#202020;--on:#25344d;--wn:#e3a008;--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+:root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--mut:#666;--bd:#ccc;--ac:#1f5fbf;--ok:#1a7f37;--bad:#b3261e;--card:#f6f6f6;--on:#dce8fb;--wn:#a15c00;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647}
+@media(prefers-color-scheme:dark){:root{--bg:#161616;--fg:#e8e8e8;--mut:#9a9a9a;--bd:#444;--ac:#6ea8ff;--ok:#56d364;--bad:#ff7b72;--card:#202020;--on:#25344d;--wn:#e3a008;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}}
 body{margin:0 auto;padding:12px;max-width:1248px;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif}
 h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:0 0 6px}.m{color:var(--mut);font-size:12px}a{color:var(--ac)}
 .g{display:flex;gap:12px;flex-wrap:wrap}.g>*{flex:1 1 0;min-width:340px;box-sizing:border-box}.g .col>section:first-child{margin-top:0}#ut.tall,#cl.tall{max-height:52vh}.g .col{display:flex;flex-direction:column}.g .col>section{flex:1 1 auto}
@@ -16,6 +16,8 @@ button{background:var(--bg);color:var(--ac);border:1px solid var(--bd);border-ra
 button.on{background:var(--on);font-weight:600}
 input,textarea{background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:4px;font:inherit;width:100%;box-sizing:border-box;margin:2px 0}
 input[type=checkbox],input[type=file]{width:auto}
+select{background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:4px;font:inherit;padding:1px 4px}
+details.dd{position:relative}details.dd>summary{cursor:pointer;border:1px solid var(--bd);border-radius:4px;padding:1px 8px;background:var(--bg);color:var(--ac);list-style:none}details.dd>summary::-webkit-details-marker{display:none}details.dd>summary::after{content:' ▾'}details.dd[open]>summary::after{content:' ▴'}.ddp{position:absolute;z-index:20;top:100%;left:0;margin-top:2px;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px 8px;min-width:300px;max-width:min(560px,90vw);max-height:340px;overflow:auto;box-shadow:0 4px 12px rgba(0,0,0,.25)}.ddp .r{gap:6px;font-size:13px}@media(max-width:600px){.ddp{position:fixed;left:8px;right:8px;top:auto;min-width:0;max-width:none}}
 .tg{display:inline-flex;gap:0;margin:4px 0}.tg button{border-radius:0}.tg button:first-child{border-radius:4px 0 0 4px}.tg button:last-child{border-radius:0 4px 4px 0}
 .t{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--bd);padding:3px 6px;text-align:left}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--wn)}td.b2{background:rgba(170,20,20,.62)}td.b3{background:rgba(225,60,50,.40)}td.b4{background:rgba(245,140,30,.38)}td.b6{background:rgba(40,160,90,.20)}td.b7{background:rgba(40,160,90,.42)}.lg2 span{display:inline-block;padding:1px 6px;margin:0 2px 2px 0;border-radius:3px;font-size:11px}td.hl,th.hl{background:var(--on);font-weight:600}td.hl.warn{color:var(--wn)}td.top{font-weight:700;box-shadow:inset 0 0 0 2px var(--ok)}tr.sm td{border-top:2px solid var(--bd)}tr.sm~tr.sm td{border-top:1px solid var(--bd)}
@@ -107,7 +109,7 @@ const parseRanges=t=>t.split(/[\n;]+/).map(s=>s.trim()).filter(Boolean);
 function adopt(j){const o={units:j.units||{},corpora:j.corpora||{}};for(const k in (j.sections||{}))o.corpora[k]={...j.sections[k],gtc:false};return o}
 function load(){try{const j=JSON.parse((LS&&LS.getItem('stylo'))||'{}'),a=adopt(j);my.units=a.units;my.corpora=a.corpora;if(j.sections)save()}catch(e){}}
 function save(){try{LS&&LS.setItem('stylo',JSON.stringify(my))}catch(e){}}
-function merge(){U={...CHU,...base.units,...my.units};C={...base.corpora,...my.corpora};mem={};for(const k in base.corpora)for(const id of base.corpora[k].units)(mem[id]=mem[id]||[]).push(k)}
+function merge(){TVC={};U={...CHU,...base.units,...my.units};C={...base.corpora,...my.corpora};mem={};for(const k in base.corpora)for(const id of base.corpora[k].units)(mem[id]=mem[id]||[]).push(k)}
 
 /* ---------- grouped unit trees (browse list and corpus picker) ---------- */
 function groups(){const pre=id=>id in base.units&&!(id in my.units),ids=Object.keys(U).filter(id=>!U[id].auto);
@@ -216,71 +218,189 @@ function runStrip(id){$('#ix').innerHTML='<h3 style="font-size:14px;margin:8px 0
 function runInternal(id){$('#ix').textContent='Running…';setTimeout(()=>{try{const res=Stylo.internal(C[id].units,U);let rej=0;
  const rows=res.map(x=>{const p=x.r?x.r.p:null;if(p!==null&&p<=.05)rej++;return `<tr><td>${esc(U[x.id].name)}</td><td>${fx(Stylo.ucount(U[x.id]).tokens)}</td><td class="${pb(p)}"${p===null?'':wk(x.id,id)}>${p===null?'n/a':fp(p)}</td>${rc(p,.05)}${rc(p,.10)}</tr>`}).join('');
  $('#ix').innerHTML=`${intChart(id)}<p>Each testable unit against the rest of its own corpus (leave-one-out). Rejections: <b>${rej}</b> of ${res.length} (about 5% expected for a homogeneous corpus).</p><table><tr><th>Unit</th><th>Tokens</th><th>p</th><th>Result at 0.05</th><th>Result at 0.10</th></tr>${rows}</table>${LEGEND}`;setTimeout(()=>{try{hetChart(id)}catch(e){const h=$('#hcx');if(h)h.innerHTML='<span class="bad">'+esc(e.message)+'</span>'}},20)}catch(e){$('#ix').innerHTML='<span class="bad">'+esc(e.message)+'</span>'}},30)}
-function compareCorpus(id){$('#ix').textContent='Running…';setTimeout(()=>{try{
- const g=isG(id),ids=C[id].units.filter(i=>!U[i].ref),ks=(g?[id]:[]).concat(gk().filter(k=>k!==id)),sh=shortName,cls=pb;
- const R=ids.map(i=>ks.map(k=>{const r=Stylo.testVs(U[i],C[k].units,U);return r?r.p:null}));
- const top=R.map(r=>{let b=-1;r.forEach((p,c)=>{if(p!==null&&(b<0||p>r[b]))b=c});return b});
- const col=c=>R.map(r=>r[c]).filter(p=>p!==null);
- const sm=(l,f)=>`<tr class="sm"><td colspan="2"><b>${l}</b></td>${ks.map((k,c)=>`<td>${f(c)}</td>`).join('')}</tr>`;
- $('#ix').innerHTML=`<div class="t"><table><tr><th>Unit</th><th>Tokens</th>${ks.map((k,c)=>`<th title="${esc(C[k].name)}">${esc(sh(k))}${g&&!c?' (internal)':''}</th>`).join('')}</tr>${ids.map((i,r)=>`<tr><td>${esc(U[i].name)}</td><td>${fx(tok(i))}</td>${R[r].map((p,c)=>`<td class="${cls(p)}${top[r]===c?' top':''}"${p===null?'':wk(i,ks[c])}>${p===null?'n/a':fp(p)}</td>`).join('')}</tr>`).join('')}
- ${sm('Rejected at 0.05',c=>col(c).filter(p=>p<=.05).length+'/'+col(c).length)}${sm('Rejected at 0.10',c=>col(c).filter(p=>p<=.10).length+'/'+col(c).length)}${sm('Highest in row',c=>top.filter(t=>t===c).length+' unit'+(top.filter(t=>t===c).length===1?'':'s'))}</table></div>${LEGEND}
- <p class="m">Every unit of this corpus tested against each GTC; ${g?'the first column is the leave-one-out internal test (only GTCs get one, because a very mixed corpus has such a wide spread that it rarely rejects its own units and would win too often).':'a corpus that is not a GTC has no internal column.'} Reds and orange are rejections (p ≤ 0.10); green shading above 0.30 only helps compare corpora with each other, since a larger p is not stronger evidence of a match. Green box: the highest p in the row. Corpus units that share verses with the tested unit are left out for that test, and "n/a" means too few units remained. A unit that belongs to several corpora (for example the Deuteronomy chapters) will legitimately score well in more than one column.</p>`}catch(e){$('#ix').innerHTML='<span class="bad">'+esc(e.message)+'</span>'}},30)}
-let HCR=null;
 const hcAb=n=>{const b=Stylo.BOOKS.find(x=>n.startsWith(x[1]+' '));return b?b[0]+n.slice(b[1].length):n};
 const tv=r=>r?(r.x-r.mean)/(r.sd*Math.sqrt(1+1/r.m)):null;
 const tcrit=(df,a)=>{let lo=0,hi=20;for(let k=0;k<60;k++){const mid=(lo+hi)/2;if(Stylo.tsf(mid,df)>a)lo=mid;else hi=mid}return (lo+hi)/2};
 const ft=t=>(t>=0?'+':'−')+Math.abs(t).toFixed(2);
-function hcRefs(){if(HCR)return HCR;const pts=[];
- for(const [k,g] of [['DD','d'],['P','p']])for(const i of C[k].units){if(U[i].ref)continue;const a=Stylo.testVs(U[i],C.DD.units,U),c=Stylo.testVs(U[i],C.P.units,U);if(a&&c)pts.push({g,k:g==='d'?'D** unit':'P* unit',n:U[i].name,x:tv(a),y:tv(c),a,c})}
- const nD=C.DD.units.filter(i=>!U[i].ref).length,nP=C.P.units.filter(i=>!U[i].ref).length;
- return HCR={pts,cx:tcrit(nD-1,.05),cy:tcrit(nP-1,.05)}}
-function hcPlot(cur,name){const R=hcRefs(),refs=R.pts,all=refs.concat(cur),W=640,H=460,M={l:50,r:14,t:12,b:42};
- const lo=v=>Math.min(-2,Math.floor(Math.min(...v)-.3)),hi=v=>Math.max(4,Math.ceil(Math.max(...v)+.3));
- const x0=lo(all.map(p=>p.x)),x1=hi(all.map(p=>p.x)),y0=lo(all.map(p=>p.y)),y1=hi(all.map(p=>p.y));
- const sx=v=>M.l+(v-x0)/(x1-x0)*(W-M.l-M.r),sy=v=>H-M.b-(v-y0)/(y1-y0)*(H-M.t-M.b);
- const ticks=(a,b)=>{const s=b-a>14?2:1,o=[];for(let v=Math.ceil(a/s)*s;v<=b;v+=s)o.push(v);return o};
- const grid=ticks(x0,x1).map(v=>`<line x1="${sx(v)}" x2="${sx(v)}" y1="${M.t}" y2="${H-M.b}" stroke="var(--bd)" opacity="${v?.5:1}"/><text x="${sx(v)}" y="${H-M.b+14}" text-anchor="middle" font-size="10" fill="var(--mut)">${v}</text>`).join('')+ticks(y0,y1).map(v=>`<line y1="${sy(v)}" y2="${sy(v)}" x1="${M.l}" x2="${W-M.r}" stroke="var(--bd)" opacity="${v?.5:1}"/><text x="${M.l-6}" y="${sy(v)+3}" text-anchor="end" font-size="10" fill="var(--mut)">${v}</text>`).join('');
- const cl=`<line x1="${sx(R.cx)}" x2="${sx(R.cx)}" y1="${M.t}" y2="${H-M.b}" stroke="var(--bad)" stroke-dasharray="5 4"/><line y1="${sy(R.cy)}" y2="${sy(R.cy)}" x1="${M.l}" x2="${W-M.r}" stroke="var(--bad)" stroke-dasharray="5 4"/>`;
- const q=(x,y,a,t)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="11" fill="var(--mut)" font-style="italic">${t}</text>`;
- const quads=q(M.l+6,M.t+14,'start','fits D**, rejected by P*')+q(W-M.r-6,M.t+14,'end','rejected by both')+q(W-M.r-6,H-M.b-8,'end','fits P*, rejected by D**')+q(M.l+6,H-M.b-8,'start','fits both');
- const sq=(x,y,r,f)=>`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="${f}" fill-opacity=".35" stroke="${f}"/>`;
- const rp=refs.map(p=>p.g==='d'?`<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="3.5" fill="var(--s1)" fill-opacity=".35" stroke="var(--s1)"/>`:sq(sx(p.x),sy(p.y),3.2,'var(--s2)')).join('');
- const dia=(x,y,r)=>`<path d="M${x} ${y-r}L${x+r} ${y}L${x} ${y+r}L${x-r} ${y}Z" fill="var(--s3)" stroke="var(--bg)" stroke-width="2"/>`;
- const cp=cur.map(p=>dia(sx(p.x),sy(p.y),7)).join(''),placed=[],lab=[];
- if(cur.length<=30)cur.forEach(p=>{const t=hcAb(p.n),w=t.length*5.6,x=sx(p.x),y=sy(p.y);
-  for(const [dx,dy,an] of [[9,-7,'start'],[9,13,'start'],[-9,-7,'end'],[-9,13,'end']]){const xa=an==='start'?x+dx:x+dx-w,b={x0:xa,x1:xa+w,y0:y+dy-9,y1:y+dy+2};
-   if(!placed.some(o=>b.x0<o.x1&&b.x1>o.x0&&b.y0<o.y1&&b.y1>o.y0)||(an==='end'&&dy===13)){placed.push(b);lab.push(`<text x="${x+dx}" y="${y+dy}" text-anchor="${an}" font-size="10" fill="var(--fg)">${esc(t)}</text>`);return}}});
- const svg=`<svg id="hcs" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Scatter of t against D** versus t against P*; the table above lists every value">${grid}${cl}${quads}${rp}${cp}${lab.join('')}<text x="${(M.l+W-M.r)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--fg)">t vs D** (0 = typical D** unit; right of red line = rejected)</text><text transform="translate(13 ${(M.t+H-M.b)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--fg)">t vs P* (0 = typical P* unit; above red line = rejected)</text></svg>`;
- const key=`<div class="lgk"><span><svg width="14" height="14"><circle cx="7" cy="7" r="4" fill="var(--s1)" fill-opacity=".35" stroke="var(--s1)"/></svg>D** units</span><span><svg width="14" height="14"><rect x="3" y="3" width="8" height="8" fill="var(--s2)" fill-opacity=".35" stroke="var(--s2)"/></svg>P* units</span><span><svg width="16" height="16"><path d="M8 1L15 8L8 15L1 8Z" fill="var(--s3)" stroke="var(--bg)" stroke-width="1.5"/></svg>${esc(name)}</span><span><svg width="18" height="14"><line x1="1" y1="7" x2="17" y2="7" stroke="var(--bad)" stroke-dasharray="4 3"/></svg>rejection line, p = 0.05</span></div>`;
- return {html:key+'<div class="pw">'+svg+'<div class="tip" id="hct" hidden></div></div>',all,sx,sy,W}}
-function hcTip(P){const s=$('#hcs'),t=$('#hct');if(!s)return;
- s.onpointermove=e=>{const r=s.getBoundingClientRect(),k=r.width/P.W,mx=(e.clientX-r.left)/k,my=(e.clientY-r.top)/k;let b=null,bd=1e9;
-  for(const p of P.all){const d=Math.hypot(P.sx(p.x)-mx,P.sy(p.y)-my)-(p.k.startsWith('This')?4:0);if(d<bd){bd=d;b=p}}
-  if(!b||bd>20){t.hidden=true;return}
-  t.textContent='';const h=document.createElement('b');h.textContent=b.n;t.append(h);
-  for(const l of [b.k,'vs D**: t '+ft(b.x)+' · p '+fp(b.a.p)+' · HC '+b.a.x.toFixed(2),'vs P*: t '+ft(b.y)+' · p '+fp(b.c.p)+' · HC '+b.c.x.toFixed(2)]){t.append(document.createElement('br'),document.createTextNode(l))}
-  t.hidden=false;const tw=t.offsetWidth,px=P.sx(b.x)*k,l=px+12;t.style.left=(l+tw>r.width?px-tw-12:l)+'px';t.style.top=Math.max(0,P.sy(b.y)*k-30)+'px'};
- s.onpointerleave=()=>{t.hidden=true}}
-function hcDisc(id){$('#ix').textContent='Running…';setTimeout(()=>{try{
- if(!C.DD||!C.P)throw new Error('The D** and P* corpora are needed for this test.');
- const g=isG(id),ids=C[id].units.filter(i=>!U[i].ref),isD=id==='DD',isP=id==='P';
- const R=ids.map(i=>{const o=g?Stylo.testVs(U[i],C[id].units,U):null,a=isD?o:Stylo.testVs(U[i],C.DD.units,U),c=isP?o:Stylo.testVs(U[i],C.P.units,U);
-  const win=!!(g&&o&&(isD||a)&&(isP||c)&&(isD||o.p>a.p)&&(isP||o.p>c.p));
-  const ps=[o,isD?null:a,isP?null:c].map(r=>r?r.p:null);let top=-1;ps.forEach((p,j)=>{if(p!==null&&(top<0||p>ps[top]))top=j});
-  return{i,o,a,c,win,top}});
- const ok=R.filter(r=>(!g||r.o)&&r.a&&r.c),n=ok.length,cnt=(f,t)=>ok.filter(r=>r[f].p<=t).length,mt=f=>n?ok.reduce((s,r)=>s+tv(r[f]),0)/n:null;
+/* single unit-vs-corpus tests, cached (cleared in merge(); the key carries the feature filter) */
+let TVC={};
+const tvKey=(u,k)=>MASKED+'|'+u+'|'+k;
+function tvs(u,k){const key=tvKey(u,k);if(key in TVC)return TVC[key];return TVC[key]=Stylo.testVs(U[u],C[k].units,U)}
+/* run a list of uncached tests in slices so the page stays responsive; a newer run cancels an older one */
+let RUNID=0;
+function runJobs(jobs,el,done){const run=++RUNID;let i=0;
+ const tick=()=>{if(run!==RUNID)return;const t0=performance.now();try{while(i<jobs.length&&performance.now()-t0<80){jobs[i]();i++}}catch(e){done(e);return}
+  if(i<jobs.length){if(el)el.textContent='Running… '+i+' of '+jobs.length+' tests';setTimeout(tick,0)}else done(null)};
+ if(el&&jobs.length)el.textContent='Running… 0 of '+jobs.length+' tests';setTimeout(tick,20)}
+const testable=k=>C[k].units.filter(i=>U[i]&&!U[i].ref);
+
+/* ---------- HC discrepancy: this corpus against 2 or 3 chosen GTCs, with other corpora as clouds ---------- */
+const HX={axes:['DD','P',''],also:null,scale:'t',ell:true,rot:{y:-0.62,x:0.38},open:false};
+const CCOL=['var(--s1)','var(--s2)','var(--s4)','var(--s5)','var(--s6)','var(--s7)','var(--s8)'],SHP=['c','s','t','v','x'];
+function cloudStyle(k,me){if(me)return{col:'var(--s3)',shp:'d'};const ord=['DD','P'].filter(x=>C[x]).concat(Object.keys(C).filter(x=>x!=='DD'&&x!=='P')),i=Math.max(0,ord.indexOf(k));return{col:CCOL[i%CCOL.length],shp:SHP[i%SHP.length]}}
+function mark(shp,x,y,r,col,me,op){x=+x.toFixed(1);y=+y.toFixed(1);const f=me?`fill="${col}" stroke="var(--bg)" stroke-width="1.6"`:`fill="${col}" fill-opacity="${op===undefined?.35:op}" stroke="${col}"`;
+ if(shp==='d'){r*=1.35;return `<path d="M${x} ${y-r}L${x+r} ${y}L${x} ${y+r}L${x-r} ${y}Z" ${f}/>`}
+ if(shp==='s'){r*=.9;return `<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" ${f}/>`}
+ if(shp==='t'){r*=1.15;return `<path d="M${x} ${y-r}L${x+r*.95} ${y+r*.7}L${x-r*.95} ${y+r*.7}Z" ${f}/>`}
+ if(shp==='v'){r*=1.15;return `<path d="M${x} ${y+r}L${x+r*.95} ${y-r*.7}L${x-r*.95} ${y-r*.7}Z" ${f}/>`}
+ if(shp==='x'){r*=1.1;const a=r*.38;return `<path d="M${x-a} ${y-r}H${x+a}V${y-a}H${x+r}V${y+a}H${x+a}V${y+r}H${x-a}V${y+a}H${x-r}V${y-a}H${x-a}Z" ${f}/>`}
+ return `<circle cx="${x}" cy="${y}" r="${r}" ${f}/>`}
+const SCL={t:'t',hc:'HC',adj:'HC adj. to 600 tokens'};
+const hxVal=(r,tok)=>HX.scale==='t'?tv(r):HX.scale==='hc'?r.x:adjHC(r.x,tok);
+/* the 0.05 rejection bar of a GTC on the current scale (exact for t; for HC, from the corpus's own leave-one-out scores, as in the strip plot) */
+function hxBar(k){const n=testable(k).length;if(HX.scale==='t')return tcrit(n-1,.05);const o=intStats(k);if(!o.u||o.u.length<3)return null;
+ const v=o.u.map(q=>HX.scale==='adj'?adjHC(q[1],q[3]):q[1]),m=v.reduce((a,b)=>a+b,0)/v.length,s=Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/(v.length-1));return m+tcrit(v.length-1,.05)*s*Math.sqrt(1+1/v.length)}
+/* small linear algebra for 2x2 and 3x3 */
+function minv(A){const n=A.length,M=A.map((r,i)=>r.concat(A.map((_,j)=>i===j?1:0)));
+ for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;if(Math.abs(M[p][c])<1e-12)return null;[M[c],M[p]]=[M[p],M[c]];
+  const d=M[c][c];for(let j=0;j<2*n;j++)M[c][j]/=d;for(let r=0;r<n;r++)if(r!==c){const f=M[r][c];for(let j=0;j<2*n;j++)M[r][j]-=f*M[c][j]}}
+ return M.map(r=>r.slice(n))}
+const vmean=P=>P[0].map((_,j)=>P.reduce((s,p)=>s+p[j],0)/P.length);
+function vcov(P,m){const k=m.length,S=m.map(()=>Array(k).fill(0));for(const p of P)for(let a=0;a<k;a++)for(let b=0;b<k;b++)S[a][b]+=(p[a]-m[a])*(p[b]-m[b]);return S.map(r=>r.map(v=>v/(P.length-1)))}
+const mah=(x,m,Si)=>{const d=x.map((v,i)=>v-m[i]);let s=0;for(let a=0;a<d.length;a++)for(let b=0;b<d.length;b++)s+=d[a]*Si[a][b]*d[b];return s};
+const erf=x=>{const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
+const Phi=x=>.5*(1+erf(x/Math.SQRT2));
+/* Mahalanobis distance between two clouds with the pooled spread; small-sample corrected D (Hotelling-type bias correction) */
+function sep(P1,P2){const k=P1[0].length,n1=P1.length,n2=P2.length,N=n1+n2;if(n1<k+2||n2<k+2||N-k-3<=0)return null;
+ const m1=vmean(P1),m2=vmean(P2),S1=vcov(P1,m1),S2=vcov(P2,m2),Sp=S1.map((r,a)=>r.map((v,b)=>((n1-1)*v+(n2-1)*S2[a][b])/(N-2))),Si=minv(Sp);if(!Si)return null;
+ const D2=mah(m1,m2,Si),Du=Math.sqrt(Math.max(0,(N-k-3)/(N-2)*D2-k*(1/n1+1/n2)));
+ const mis=P1.filter(p=>mah(p,m2,Si)<mah(p,m1,Si)).length+P2.filter(p=>mah(p,m1,Si)<mah(p,m2,Si)).length;
+ return {D:Math.sqrt(D2),Du,ovl:2*Phi(-Du/2),mis,N}}
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function halves(P){const k=P[0].length;if(P.length<2*(k+2))return null;const R=rng(7),out=[];
+ for(let it=0;it<200;it++){const a=P.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}const h=Math.floor(a.length/2),s=sep(a.slice(0,h),a.slice(h));if(s)out.push(s.Du)}
+ if(!out.length)return null;out.sort((x,y)=>x-y);return{med:out[Math.floor(out.length/2)],p90:out[Math.floor(out.length*.9)]}}
+
+function hxAxes(){return HX.axes.filter((k,i,a)=>k&&C[k]&&isG(k)&&a.indexOf(k)===i)}
+function hxControls(id){const G=gk(),ax=HX.axes;
+ const sel=i=>`<select data-hxa="${i}" data-id="${esc(id)}" aria-label="Axis ${i+1}">${i===2?`<option value=""${ax[2]?'':' selected'}>none (2D)</option>`:''}${G.map(k=>`<option value="${esc(k)}"${ax[i]===k?' selected':''}>${esc(shortName(k))}</option>`).join('')}</select>`;
+ const others=Object.keys(C).filter(k=>k!==id).sort((a,b)=>isG(b)-isG(a)),ns=others.filter(k=>HX.also.has(k)).length;
+ const sw=k=>{const s=cloudStyle(k);return `<svg width="14" height="14" style="vertical-align:-2px">${mark(s.shp,7,7,4.2,s.col)}</svg>`};
+ const list=others.map(k=>`<label class="r" style="justify-content:flex-start"><input type="checkbox" data-hxc="${esc(k)}" data-id="${esc(id)}"${HX.also.has(k)?' checked':''}> ${sw(k)} ${esc(shortName(k))} <span class="m">${esc(C[k].name)}</span>${isG(k)?' <span class="tag gt">GTC</span>':''}</label>`).join('');
+ return `<div class="bar hxc"><span>Axes:</span>${sel(0)}${sel(1)}${sel(2)}
+ <details class="dd" id="hxd"${HX.open?' open':''}><summary>Also plot: ${ns} corpor${ns===1?'us':'a'}</summary><div class="ddp">${list}</div></details>
+ <span class="tg">${['t','hc','adj'].map(m=>`<button data-a="hxs" data-m="${m}" data-id="${esc(id)}"${HX.scale===m?' class="on"':''}>${m==='t'?'t (normalized)':m==='hc'?'Raw HC':'HC adjusted to 600 tokens'}</button>`).join('')}</span>
+ <label class="m"><input type="checkbox" data-hxe data-id="${esc(id)}"${HX.ell?' checked':''}> Centres and ellipses</label></div>`}
+function hcDisc(id){if(!HX.also)HX.also=new Set(hxAxes());
+ $('#ix').innerHTML=hxControls(id)+'<div id="hxb">Running…</div>';const axes=hxAxes();
+ if(axes.length<2){$('#hxb').innerHTML='<p class="bad">Choose two different GTCs for the first two axes.</p>';return}
+ const g=isG(id),clouds=[id].concat([...HX.also].filter(k=>C[k]&&k!==id)),jobs=[],need=(u,k)=>{if(!(tvKey(u,k) in TVC))jobs.push(()=>tvs(u,k))};
+ for(const u of testable(id)){if(g)need(u,id);for(const a of axes)need(u,a)}
+ for(const k of clouds.slice(1))for(const u of testable(k))for(const a of axes)need(u,a);
+ runJobs(jobs,$('#hxb'),err=>{const el=$('#hxb');if(!el)return;if(err){el.innerHTML='<span class="bad">'+esc(err.message)+'</span>';return}
+  try{hxDraw(id,axes,clouds)}catch(e){el.innerHTML='<span class="bad">'+esc(e.message)+'</span>'}})}
+function hxDraw(id,axes,clouds){const g=isG(id),ids=testable(id),na=axes.length,sn=k=>esc(shortName(k));
+ /* table: this corpus's units against its own corpus and each axis */
+ const R=ids.map(i=>{const o=g?tvs(i,id):null,rs=axes.map(a=>a===id?o:tvs(i,a)),oth=rs.filter((r,j)=>axes[j]!==id);
+  const win=!!(g&&o&&oth.length&&oth.every(r=>r&&o.p>r.p));
+  const ps=[o].concat(rs.map((r,j)=>axes[j]===id?null:r)).map(r=>r?r.p:null);let top=-1;ps.forEach((p,j)=>{if(p!==null&&(top<0||p>ps[top]))top=j});
+  return{i,o,rs,win,top}});
+ const ok=R.filter(r=>(!g||r.o)&&r.rs.every(Boolean)),n=ok.length,cnt=(j,t)=>ok.filter(r=>r.rs[j].p<=t).length,mt=j=>n?ok.reduce((s,r)=>s+tv(r.rs[j]),0)/n:null;
  const cell=(r,j,top,u,k)=>r?`<td class="${pb(r.p)}${j===top?' top':''}"${wk(u,k)}>${fp(r.p)}</td>`:'<td>n/a</td>',tc=r=>r?`<td title="raw HC ${r.x.toFixed(2)}">${ft(tv(r))}</td>`:'<td>n/a</td>';
- const rows=R.map(r=>`<tr><td>${esc(U[r.i].name)}</td><td>${fx(tok(r.i))}</td>${g?cell(r.o,0,r.top,r.i,id):''}${cell(r.a,isD?0:1,r.top,r.i,'DD')}${cell(r.c,isP?0:2,r.top,r.i,'P')}${g?`<td class="${r.win?'ok':'m'}">${r.win?'win':'—'}</td>`:''}${tc(r.a)}${tc(r.c)}</tr>`).join('');
- const sm=(l,b,c,e)=>`<tr class="sm"><td colspan="2"><b>${l}</b></td>${g?'<td></td>':''}<td>${b}</td><td>${c}</td>${g?'<td></td>':''}<td>${e[0]}</td><td>${e[1]}</td></tr>`;
- const wins=R.filter(r=>r.win).length,H=hcRefs();
- const cur=ok.map(r=>({k:'This corpus',n:U[r.i].name,x:tv(r.a),y:tv(r.c),a:r.a,c:r.c}));
- $('#ix').innerHTML=`<p>Each testable unit ${g?'against its own corpus (leave-one-out) and ':'against '}the two reference corpora, D** and P*. ${g?`<b>Win</b>: the unit's internal p is higher than its p against ${isD?'P*':isP?'D**':'both D** and P*'}. `:'A corpus that is not a GTC has no internal column and no win. '}Green box: the highest p in the row. <b>t</b> is the unit's HC discrepancy measured in units of the reference corpus's own spread (0 = like a typical member; the test rejects at t ≥ ${H.cx.toFixed(2)} for D** and ${H.cy.toFixed(2)} for P*), so the two columns can be compared directly. Hover a t value for the raw HC.</p>
- <p>${g?`<b>${wins}</b> of ${R.length} units win · `:''}rejected by D**: <b>${cnt('a',.05)}</b>/${n} at 0.05, <b>${cnt('a',.10)}</b>/${n} at 0.10 · rejected by P*: <b>${cnt('c',.05)}</b>/${n} at 0.05, <b>${cnt('c',.10)}</b>/${n} at 0.10</p>
- <div class="t"><table><tr><th>Unit</th><th>Tokens</th>${g?'<th>p internal</th>':''}<th>p vs D**${isD?' (internal)':''}</th><th>p vs P*${isP?' (internal)':''}</th>${g?'<th>Win</th>':''}<th>t vs D**</th><th>t vs P*</th></tr>${rows}
- ${sm('Rejected at 0.05',cnt('a',.05)+'/'+n,cnt('c',.05)+'/'+n,['',''])}${sm('Rejected at 0.10',cnt('a',.10)+'/'+n,cnt('c',.10)+'/'+n,['',''])}${sm('Mean t','','',[mt('a')===null?'':ft(mt('a')),mt('c')===null?'':ft(mt('c'))])}</table></div>${LEGEND}
- <h3 style="font-size:14px;margin:10px 0 2px">HC discrepancy plot (normalized)</h3><div id="hcp">Plotting…</div>
- <p class="m">D** is D* and DtrH* combined without Deut 28, Josh 6, 1 Kgs 8, Judg 6 and 2 Kgs 25 (a judgement that those chapters are not clean examples of the source); P* is the paper's priestly corpus. Each reference unit is plotted leave-one-out against its own corpus. The t values are the same numbers the p-values come from, on a linear scale. P*'s units vary more among themselves than D**'s do, so P* needs a larger raw HC to reject a text: that is why it rejects less, and t shows it on a common scale. Longer units still score higher on both axes. Winning and not being rejected do not show a text is free of other sources.</p>`;
- setTimeout(()=>{try{const P=hcPlot(cur,C[id].short||C[id].name.split(/ [—(]/)[0]);$('#hcp').innerHTML=P.html;hcTip(P)}catch(e){$('#hcp').innerHTML='<span class="bad">'+esc(e.message)+'</span>'}},20)}catch(e){$('#ix').innerHTML='<span class="bad">'+esc(e.message)+'</span>'}},30)}
+ const rows=R.map(r=>`<tr><td>${esc(U[r.i].name)}</td><td>${fx(tok(r.i))}</td>${g?cell(r.o,0,r.top,r.i,id):''}${r.rs.map((x,j)=>cell(x,axes[j]===id?0:j+1,r.top,r.i,axes[j])).join('')}${g?`<td class="${r.win?'ok':'m'}">${r.win?'win':'—'}</td>`:''}${r.rs.map(tc).join('')}</tr>`).join('');
+ const sm=(l,a,b)=>`<tr class="sm"><td colspan="2"><b>${l}</b></td>${g?'<td></td>':''}${a.map(x=>`<td>${x}</td>`).join('')}${g?'<td></td>':''}${b.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+ const wins=R.filter(r=>r.win).length,crit=axes.map(a=>tcrit(testable(a).length-1,.05)),E=axes.map(()=>'');
+ const others=axes.filter(a=>a!==id).map(sn),olist=others.length>1?others.slice(0,-1).join(', ')+' and '+others[others.length-1]:others[0];
+ let h=`<p>Each testable unit ${g?'against its own corpus (leave-one-out) and ':'against '}the reference corpora on the axes, ${axes.map(sn).join(', ')}. ${g?`<b>Win</b>: the unit's internal p is higher than its p against ${olist||'the others'}. `:'A corpus that is not a GTC has no internal column and no win. '}Green box: the highest p in the row. <b>t</b> is the unit's HC discrepancy measured in units of the reference corpus's own spread (0 = like a typical member; the test rejects at t ≥ ${axes.map((a,j)=>crit[j].toFixed(2)+' for '+sn(a)).join(', ')}), so the columns can be compared directly. Hover a t value for the raw HC.</p>
+ <p>${g?`<b>${wins}</b> of ${R.length} units win · `:''}${axes.map((a,j)=>`rejected by ${sn(a)}: <b>${cnt(j,.05)}</b>/${n} at 0.05, <b>${cnt(j,.10)}</b>/${n} at 0.10`).join(' · ')}</p>
+ <div class="t"><table><tr><th>Unit</th><th>Tokens</th>${g?'<th>p internal</th>':''}${axes.map(a=>`<th>p vs ${sn(a)}${a===id?' (internal)':''}</th>`).join('')}${g?'<th>Win</th>':''}${axes.map(a=>`<th>t vs ${sn(a)}</th>`).join('')}</tr>${rows}
+ ${sm('Rejected at 0.05',axes.map((a,j)=>cnt(j,.05)+'/'+n),E)}${sm('Rejected at 0.10',axes.map((a,j)=>cnt(j,.10)+'/'+n),E)}${sm('Mean t',E,axes.map((a,j)=>mt(j)===null?'':ft(mt(j))))}</table></div>${LEGEND}`;
+ /* clouds: every testable unit of each plotted corpus, scored against each axis */
+ const groups=clouds.map((k,ci)=>{const me=ci===0,st=cloudStyle(k,me),pts=[];let skip=0;
+  for(const u of testable(k)){const rs=axes.map(a=>k===id&&g&&a===id?tvs(u,id):tvs(u,a));if(rs.some(r=>!r)){skip++;continue}const t=tok(u);pts.push({u,n:U[u].name,rs,tok:t,v:rs.map(r=>hxVal(r,t)),own:axes.map(a=>C[a].units.includes(u))})}
+  return{k,me,name:shortName(k),full:C[k].name,...st,pts,skip}}).filter(G=>G.pts.length);
+ const lines=axes.map(hxBar);
+ h+=`<h3 style="font-size:14px;margin:12px 0 2px">HC discrepancy ${na===3?'3D plot':'plot'} (${SCL[HX.scale]})</h3>${hxKey(groups)}`;
+ if(na===3)h+=`<div class="pw"><svg id="hx3" viewBox="0 0 640 500" width="100%" style="touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;display:block;max-width:760px" role="img" aria-label="Rotatable 3D scatter of each unit's score against three reference corpora; the tables list the values"></svg><div class="tip" id="hxt3" hidden></div></div><div class="bar"><button data-a="hxr" data-id="${esc(id)}">Reset view</button><span class="m">Drag to rotate. The flat views below show each pair of axes.</span></div><div class="g">${[[0,1],[0,2],[1,2]].map((p,q)=>`<div class="pw" style="min-width:300px"><div id="hxp${q}"></div><div class="tip" id="hxt${q}" hidden></div></div>`).join('')}</div>`;
+ else h+=`<div class="pw"><div id="hxp0"></div><div class="tip" id="hxt0" hidden></div></div>`;
+ h+=hxSepHtml(groups,na)+hxNote(id,axes,na);
+ $('#hxb').innerHTML=h;
+ const pairs=na===3?[[0,1],[0,2],[1,2]]:[[0,1]];
+ pairs.forEach(([a,b],q)=>{const P=hxPlot2(groups,a,b,axes,lines,{big:na===2});$('#hxp'+q).innerHTML=P.html;hxTip($('#hxp'+q+' svg'),$('#hxt'+q),P,axes)});
+ if(na===3)hx3(groups,axes,lines)}
+function hxKey(groups){const it=groups.map(G=>`<span><svg width="16" height="16">${mark(G.shp,8,8,G.me?4.6:4.6,G.col,G.me)}</svg>${esc(G.name)}${G.me?' (this corpus)':''} <span class="m">${G.pts.length}</span></span>`);
+ return `<div class="lgk">${it.join('')}<span><svg width="18" height="14"><line x1="1" y1="7" x2="17" y2="7" stroke="var(--bad)" stroke-dasharray="4 3"/></svg>rejection line, p = 0.05${HX.scale==='t'?'':' (approx.)'}</span>${HX.ell?`<span><svg width="16" height="16"><path d="M3 8H13M8 3V13" stroke="var(--fg)" stroke-width="2"/></svg>centre</span>`:''}</div>`}
+function hxTipLines(p,G,axes){return [G.full+(G.me?' (this corpus)':'')+' · '+fx(p.tok)+' tokens'].concat(axes.map((a,j)=>'vs '+shortName(a)+': t '+ft(tv(p.rs[j]))+' · p '+fp(p.rs[j].p)+' · HC '+p.rs[j].x.toFixed(2)+(HX.scale==='adj'?' (adj. '+p.v[j].toFixed(2)+')':'')+(p.own[j]?' · own corpus, leave-one-out':'')))}
+function hxPlot2(groups,a,b,axes,lines,opt){const big=opt.big,W=big?640:420,H=big?460:360,M=big?{l:50,r:14,t:12,b:42}:{l:40,r:10,t:10,b:36};
+ const all=groups.flatMap(G=>G.pts.map(p=>({G,p,x:p.v[a],y:p.v[b]}))),xs=all.map(q=>q.x).concat(lines[a]===null?[]:[lines[a]]),ys=all.map(q=>q.y).concat(lines[b]===null?[]:[lines[b]]);
+ const t=HX.scale==='t',lo=v=>t?Math.min(-2,Math.floor(Math.min(...v)-.3)):Math.floor(Math.min(...v)-.3),hi=v=>t?Math.max(4,Math.ceil(Math.max(...v)+.3)):Math.ceil(Math.max(...v)+.3);
+ const x0=lo(xs),x1=hi(xs),y0=lo(ys),y1=hi(ys),sx=v=>M.l+(v-x0)/(x1-x0)*(W-M.l-M.r),sy=v=>H-M.b-(v-y0)/(y1-y0)*(H-M.t-M.b);
+ const ticks=(p,q)=>{const s=q-p>14?2:1,o=[];for(let v=Math.ceil(p/s)*s;v<=q;v+=s)o.push(v);return o};
+ let g=ticks(x0,x1).map(v=>`<line x1="${sx(v)}" x2="${sx(v)}" y1="${M.t}" y2="${H-M.b}" stroke="var(--bd)" opacity="${v||!t?.5:1}"/><text x="${sx(v)}" y="${H-M.b+14}" text-anchor="middle" font-size="10" fill="var(--mut)">${v}</text>`).join('')+ticks(y0,y1).map(v=>`<line y1="${sy(v)}" y2="${sy(v)}" x1="${M.l}" x2="${W-M.r}" stroke="var(--bd)" opacity="${v||!t?.5:1}"/><text x="${M.l-6}" y="${sy(v)+3}" text-anchor="end" font-size="10" fill="var(--mut)">${v}</text>`).join('');
+ if(lines[a]!==null)g+=`<line x1="${sx(lines[a])}" x2="${sx(lines[a])}" y1="${M.t}" y2="${H-M.b}" stroke="var(--bad)" stroke-dasharray="5 4"/>`;
+ if(lines[b]!==null)g+=`<line y1="${sy(lines[b])}" y2="${sy(lines[b])}" x1="${M.l}" x2="${W-M.r}" stroke="var(--bad)" stroke-dasharray="5 4"/>`;
+ const A=esc(shortName(axes[a])),B=esc(shortName(axes[b]));
+ if(big&&lines[a]!==null&&lines[b]!==null){const q=(x,y,an,s)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-size="11" fill="var(--mut)" font-style="italic">${s}</text>`;
+  g+=q(M.l+6,M.t+14,'start',`fits ${A}, rejected by ${B}`)+q(W-M.r-6,M.t+14,'end','rejected by both')+q(W-M.r-6,H-M.b-8,'end',`fits ${B}, rejected by ${A}`)+q(M.l+6,H-M.b-8,'start','fits both')}
+ const cid='hxk'+a+b+(big?'b':'s');g+=`<clipPath id="${cid}"><rect x="${M.l}" y="${M.t}" width="${W-M.l-M.r}" height="${H-M.t-M.b}"/></clipPath><g clip-path="url(#${cid})">`;
+ if(HX.ell)for(const G of groups){const P=G.pts.map(p=>[p.v[a],p.v[b]]);if(P.length<4)continue;const m=vmean(P),S=vcov(P,m),tr=S[0][0]+S[1][1],de=S[0][0]*S[1][1]-S[0][1]**2,l1=tr/2+Math.sqrt(Math.max(0,tr*tr/4-de)),l2=Math.max(0,tr-l1),ang=Math.atan2(l1-S[0][0],S[0][1]||1e-12),c=Math.sqrt(5.991);
+  const pts=[];for(let i=0;i<=48;i++){const th=i/48*2*Math.PI,u=c*Math.sqrt(l1)*Math.cos(th),w=c*Math.sqrt(l2)*Math.sin(th);pts.push(sx(m[0]+u*Math.cos(ang)-w*Math.sin(ang)).toFixed(1)+','+sy(m[1]+u*Math.sin(ang)+w*Math.cos(ang)).toFixed(1))}
+  g+=`<polygon points="${pts.join(' ')}" fill="none" stroke="${G.col}" stroke-width="${G.me?2:1.5}" opacity=".7"${G.me?'':' stroke-dasharray="6 3"'}/>`}
+ g+='</g>';
+ const order=groups.filter(G=>!G.me).concat(groups.filter(G=>G.me));
+ for(const G of order)for(const p of G.pts)g+=mark(G.shp,sx(p.v[a]),sy(p.v[b]),G.me?(big?5.2:4.6):(big?3.6:3.4),G.col,G.me);
+ if(HX.ell)for(const G of order){if(G.pts.length<2)continue;const m=vmean(G.pts.map(p=>[p.v[a],p.v[b]])),x=sx(m[0]),y=sy(m[1]);g+=`<path d="M${x-7} ${y}H${x+7}M${x} ${y-7}V${y+7}" stroke="var(--bg)" stroke-width="4"/><path d="M${x-7} ${y}H${x+7}M${x} ${y-7}V${y+7}" stroke="${G.col}" stroke-width="2.2"/>`}
+ if(big){const me=groups.find(G=>G.me),placed=[];if(me&&me.pts.length<=30)me.pts.forEach(p=>{const s=hcAb(p.n),w=s.length*5.6,x=sx(p.v[a]),y=sy(p.v[b]);
+  for(const [dx,dy,an] of [[9,-7,'start'],[9,13,'start'],[-9,-7,'end'],[-9,13,'end']]){const xa=an==='start'?x+dx:x+dx-w,bx={x0:xa,x1:xa+w,y0:y+dy-9,y1:y+dy+2};
+   if(!placed.some(o=>bx.x0<o.x1&&bx.x1>o.x0&&bx.y0<o.y1&&bx.y1>o.y0)||(an==='end'&&dy===13)){placed.push(bx);g+=`<text x="${x+dx}" y="${y+dy}" text-anchor="${an}" font-size="10" fill="var(--fg)">${esc(s)}</text>`;return}}})}
+ const lab=(k)=>`${SCL[HX.scale]} vs ${esc(shortName(k))}`;
+ g+=`<text x="${(M.l+W-M.r)/2}" y="${H-6}" text-anchor="middle" font-size="${big?12:11}" fill="var(--fg)">${lab(axes[a])}${big&&t?' (0 = typical member; right of red line = rejected)':''}</text><text transform="translate(${big?13:11} ${(M.t+H-M.b)/2}) rotate(-90)" text-anchor="middle" font-size="${big?12:11}" fill="var(--fg)">${lab(axes[b])}${big&&t?' (above red line = rejected)':''}</text>`;
+ return {html:`<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block" role="img" aria-label="Scatter of each unit's ${SCL[HX.scale]} against ${esc(shortName(axes[a]))} and ${esc(shortName(axes[b]))}; the tables list the values">${g}</svg>`,W,hit:all.map(q=>({x:sx(q.x),y:sy(q.y),q}))}}
+function hxTip(svg,tip,P,axes){if(!svg)return;
+ svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),k=r.width/P.W,mx=(e.clientX-r.left)/k,my=(e.clientY-r.top)/k;let b=null,bd=1e9;
+  for(const h of P.hit){const d=Math.hypot(h.x-mx,h.y-my)-(h.q.G.me?4:0);if(d<bd){bd=d;b=h}}
+  if(!b||bd>18){tip.hidden=true;return}hxShowTip(tip,b.q.p,b.q.G,axes,b.x*k,b.y*k,r.width)};
+ svg.onpointerleave=()=>{tip.hidden=true}}
+function hxShowTip(tip,p,G,axes,px,py,w){tip.textContent='';const h=document.createElement('b');h.textContent=p.n;tip.append(h);
+ for(const l of hxTipLines(p,G,axes))tip.append(document.createElement('br'),document.createTextNode(l));
+ tip.hidden=false;const tw=tip.offsetWidth;tip.style.left=Math.max(0,px+12+tw>w?px-tw-12:px+12)+'px';tip.style.top=Math.max(0,py-30)+'px'}
+/* rotatable 3D scatter (orthographic projection; axis 1 across, axis 2 into the page, axis 3 up) */
+function hx3(groups,axes,lines){const svg=$('#hx3'),tip=$('#hxt3');if(!svg)return;const W=640,H=500,S=Math.min(W,H)/2/1.9,rg=[0,1,2].map(j=>{const v=groups.flatMap(G=>G.pts.map(p=>p.v[j])).concat(lines[j]===null?[]:[lines[j]]),lo=Math.min(...v),hi=Math.max(...v),pad=(hi-lo)*.06||1;return[lo-pad,hi+pad]});
+ const nz=(v,j)=>2*(v-rg[j][0])/(rg[j][1]-rg[j][0])-1;
+ const pr=(X,Z,Y)=>{const R=HX.rot,cy=Math.cos(R.y),sy=Math.sin(R.y),cx=Math.cos(R.x),sx=Math.sin(R.x),x1=X*cy+Z*sy,z1=-X*sy+Z*cy,y2=Y*cx-z1*sx,z2=Y*sx+z1*cx;return{x:W/2+S*x1,y:H/2-S*y2,z:z2}};
+ let hit=[];
+ const draw=()=>{let g='';const C8=[];for(const a of [-1,1])for(const b of [-1,1])for(const c of [-1,1])C8.push([a,b,c]);
+  for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){const d=C8[i].reduce((s,v,q)=>s+(v!==C8[j][q]),0);if(d!==1)continue;const p=pr(...C8[i]),q=pr(...C8[j]);g+=`<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${q.x.toFixed(1)}" y2="${q.y.toFixed(1)}" stroke="var(--bd)"/>`}
+  const ends=[[[-1,-1,-1],[1,-1,-1]],[[-1,-1,-1],[-1,1,-1]],[[-1,-1,-1],[-1,-1,1]]];
+  ends.forEach(([s,e],j)=>{const p=pr(...s),q=pr(...e);g+=`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="var(--mut)" stroke-width="1.6"/>`;
+   const lab=pr(...e.map((v,i)=>i===j?1.25:v*1.04));g+=`<text x="${lab.x}" y="${lab.y}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">${esc(shortName(axes[j]))}<tspan x="${lab.x}" dy="15" font-size="12" font-weight="400" fill="var(--mut)">${rg[j][0].toFixed(1)} to ${rg[j][1].toFixed(1)}</tspan></text>`;
+   if(lines[j]!==null){const c=s.map((v,i)=>i===j?nz(lines[j],j):v),a1=pr(...c.map((v,i)=>i===j?v:v*1.07)),a2=pr(...c.map((v,i)=>i===j?v:v*.93));g+=`<line x1="${a1.x}" y1="${a1.y}" x2="${a2.x}" y2="${a2.y}" stroke="var(--bad)" stroke-width="3"><title>0.05 rejection point on ${esc(shortName(axes[j]))}</title></line>`}});
+  const P=[];for(const G of groups)for(const p of G.pts){const q=pr(nz(p.v[0],0),nz(p.v[1],1),nz(p.v[2],2));P.push({G,p,...q})}
+  P.sort((a,b)=>a.z-b.z);hit=P;
+  for(const q of P){const r=(q.G.me?4.8:3.4)*(1+.18*q.z);g+=mark(q.G.shp,q.x,q.y,r,q.G.col,q.G.me,.25+.2*(q.z+1.5)/3)}
+  if(HX.ell)for(const G of groups){if(G.pts.length<2)continue;const m=vmean(G.pts.map(p=>p.v)),q=pr(nz(m[0],0),nz(m[1],1),nz(m[2],2));g+=`<path d="M${q.x-7} ${q.y}H${q.x+7}M${q.x} ${q.y-7}V${q.y+7}" stroke="var(--bg)" stroke-width="4"/><path d="M${q.x-7} ${q.y}H${q.x+7}M${q.x} ${q.y-7}V${q.y+7}" stroke="${G.col}" stroke-width="2.2"/>`}
+  svg.innerHTML=g};
+ draw();let drag=null;
+ svg.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY};svg.setPointerCapture(e.pointerId);svg.style.cursor='grabbing';tip.hidden=true};
+ svg.onpointerup=svg.onpointercancel=e=>{drag=null;svg.style.cursor='grab'};
+ svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),k=r.width/W;
+  if(drag){HX.rot.y+=(e.clientX-drag.x)*.01;HX.rot.x=Math.max(-1.5,Math.min(1.5,HX.rot.x+(e.clientY-drag.y)*.01));drag={x:e.clientX,y:e.clientY};draw();return}
+  const mx=(e.clientX-r.left)/k,my=(e.clientY-r.top)/k;let b=null,bd=1e9;for(const h of hit){const d=Math.hypot(h.x-mx,h.y-my)-(h.G.me?4:0);if(d<=bd){bd=d;b=h}}
+  if(!b||bd>16){tip.hidden=true;return}hxShowTip(tip,b.p,b.G,axes,b.x*k,b.y*k,r.width)};
+ svg.onpointerleave=()=>{if(!drag)tip.hidden=true}}
+function hxSepHtml(groups,k){const f2=x=>x.toFixed(2),cl=groups.map(G=>{const P=G.pts.map(p=>p.v),ok=P.length>=2,m=ok?vmean(P):null,S=P.length>=3?vcov(P,m):null,hv=halves(P);
+  return `<tr><td>${esc(G.name)}${G.me?' <span class="m">(this corpus)</span>':''}</td><td>${P.length}${G.skip?` <span class="m">(${G.skip} n/a)</span>`:''}</td><td>${m?m.map(f2).join(' / '):''}</td><td>${S?f2(Math.sqrt(S.reduce((s,r,i)=>s+r[i],0)/k)):''}</td><td>${hv?f2(hv.p90):'<span class="m">too few</span>'}</td></tr>`}).join('');
+ const pr=[];for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++){const s=sep(groups[i].pts.map(p=>p.v),groups[j].pts.map(p=>p.v));
+  pr.push(`<tr><td>${esc(groups[i].name)} vs ${esc(groups[j].name)}</td>${s?`<td><b>${f2(s.Du)}</b></td><td>${Math.round(100*s.ovl)}%</td><td>${s.mis}/${s.N}</td>`:'<td colspan="3" class="m">too few units</td>'}</tr>`)}
+ return `<h3 style="font-size:14px;margin:14px 0 2px">How tight and how far apart the clouds are</h3><div class="t"><table><tr><th>Cloud</th><th>Units</th><th>Centre (${k===3?'axis 1 / 2 / 3':'axis 1 / 2'})</th><th>Spread (SD)</th><th title="Distance D between random halves of this one corpus: 90% of 200 random splits come out below this value">Random halves: 90% of D below</th></tr>${cl}</table></div>
+ ${pr.length?`<div class="t" style="margin-top:6px"><table><tr><th>Pair</th><th title="Mahalanobis distance between the two centres, in units of the pooled spread, corrected for small samples">Distance D</th><th title="Share of two normal clouds with this D that overlaps, 2Φ(−D/2)">Expected overlap</th><th title="Units that sit nearer the other cloud's centre than their own (pooled spread)">Nearer the other centre</th></tr>${pr.join('')}</table></div>`:''}`}
+function hxNote(id,axes,na){const dd=axes.includes('DD');
+ return `<p class="m"><b>Reading the plot.</b>${na===3?' In the 3D view, drag to rotate; nearer points are drawn larger and more solid, and the red marks on the three axes are the 0.05 rejection points. ':' '} Each point is one unit, placed by its score against each axis corpus; each plotted corpus is a cloud. A tight cloud is a uniform corpus; two clouds that sit apart are distinct on these axes. ${HX.ell?`The cross is each cloud's centre; in the flat views the ellipse would hold about 95% of a normal cloud with that spread (dashed for the other corpora). `:''}<b>Distance D</b> is the gap between two centres measured in units of their pooled spread (a multivariate Cohen's d, corrected for small samples), so it is the same whichever corpus comes first. As a rough guide from normal-distribution theory, D below about 1 means the clouds mostly overlap, 1 to 2 partly, and above 2 they are clearly apart (expected overlap under about 32%). <b>Random halves</b> splits one corpus in two at random 200 times and gives the value that 90% of those splits stay below: what D looks like when there is no real division (most random splits give a D near 0 after the small-sample correction). A D between two corpora should clearly exceed both corpora's random-halves values before it means much. "Nearer the other centre" uses the same data that set the centres, so it flatters the separation. D is the same on the t and raw HC scales (each is a linear rescaling of the other per axis); the size-adjusted scale changes it a little.</p>
+ <p class="m"><b>Cautions.</b> A unit that belongs to an axis corpus is scored against that corpus without itself (leave-one-out; marked in the tooltip), so a corpus sits closer to its own axis than an outside text would; for a fair comparison of two corpora, choose axes that are neither of them. Units sharing verses with an axis corpus are left out of that corpus for the test, the same rule as elsewhere. Axes that differ by genre (law and lists against narrative) separate genre: for questions inside narrative, use narrative axes such as Gen-J(B), 2Sam9-1K2 and Exod(NP). If you chose which units belong to which corpus by how they score against these axes, the clouds are partly separated by construction; check on other axes. Longer units still score higher on every axis${HX.scale==='adj'?' (the adjusted scale corrects for this, with sizes capped to 400–1,000 tokens)':''}.${HX.scale==='t'?'':' On the HC scales the red lines are approximate: they come from each corpus\'s own leave-one-out scores, as in the strip plot.'} ${dd?'D** is D* and DtrH* combined without Josh 6, 1 Kgs 8, Judg 6 and 2 Kgs 25, with Deut 28 as two halves (a judgement that those chapters are not clean examples of the source). ':''}${axes.includes('P')?'P*\'s units vary more among themselves than the D corpora\'s do, so P* needs a larger raw HC to reject a text; t puts every axis on a common scale. ':''}Winning and not being rejected do not show a text is free of other sources.</p>`}
+let HIDE=new Set(),CMPOPEN=false;try{HIDE=new Set(JSON.parse((LS&&LS.getItem('stylo-hide'))||'[]'))}catch(e){}
+function compareCorpus(id){const g=isG(id),all=gk().filter(k=>k!==id),vis=all.filter(k=>!HIDE.has(k)),ks=(g?[id]:[]).concat(vis),ids=testable(id);
+ const pick=`<div class="bar"><details class="dd" id="cmpd"${CMPOPEN?' open':''}><summary>Columns: ${vis.length} of ${all.length} other GTCs</summary><div class="ddp"><div class="ctl"><button data-a="cmpall" data-id="${esc(id)}">All</button> <button data-a="cmpnone" data-id="${esc(id)}">None</button></div>${all.map(k=>`<label class="r" style="justify-content:flex-start"><input type="checkbox" data-cmpk="${esc(k)}" data-id="${esc(id)}"${HIDE.has(k)?'':' checked'}> ${esc(shortName(k))} <span class="m">${esc(C[k].name)}</span></label>`).join('')}</div></details>${g?'<span class="m">The internal column is always shown.</span>':''}</div>`;
+ $('#ix').innerHTML=pick+'<div id="cmpb">Running…</div>';
+ if(!ks.length){$('#cmpb').innerHTML='<p class="m">No columns chosen. Tick at least one GTC above.</p>';return}
+ const jobs=[];for(const i of ids)for(const k of ks)if(!(tvKey(i,k) in TVC))jobs.push(()=>tvs(i,k));
+ runJobs(jobs,$('#cmpb'),err=>{const el=$('#cmpb');if(!el)return;if(err){el.innerHTML='<span class="bad">'+esc(err.message)+'</span>';return}try{
+ const sh=shortName,cls=pb,R=ids.map(i=>ks.map(k=>{const r=tvs(i,k);return r?r.p:null}));
+ const top=R.map(r=>{let b=-1;r.forEach((p,c)=>{if(p!==null&&(b<0||p>r[b]))b=c});return b});
+ const col=c=>R.map(r=>r[c]).filter(p=>p!==null);
+ const sm=(l,f)=>`<tr class="sm"><td colspan="2"><b>${l}</b></td>${ks.map((k,c)=>`<td>${f(c)}</td>`).join('')}</tr>`;
+ el.innerHTML=`<div class="t"><table><tr><th>Unit</th><th>Tokens</th>${ks.map((k,c)=>`<th title="${esc(C[k].name)}">${esc(sh(k))}${g&&!c?' (internal)':''}</th>`).join('')}</tr>${ids.map((i,r)=>`<tr><td>${esc(U[i].name)}</td><td>${fx(tok(i))}</td>${R[r].map((p,c)=>`<td class="${cls(p)}${top[r]===c?' top':''}"${p===null?'':wk(i,ks[c])}>${p===null?'n/a':fp(p)}</td>`).join('')}</tr>`).join('')}
+ ${sm('Rejected at 0.05',c=>col(c).filter(p=>p<=.05).length+'/'+col(c).length)}${sm('Rejected at 0.10',c=>col(c).filter(p=>p<=.10).length+'/'+col(c).length)}${sm('Highest in row',c=>top.filter(t=>t===c).length+' unit'+(top.filter(t=>t===c).length===1?'':'s'))}</table></div>${LEGEND}
+ <p class="m">Every unit of this corpus tested against each GTC; ${g?'the first column is the leave-one-out internal test (only GTCs get one, because a very mixed corpus has such a wide spread that it rarely rejects its own units and would win too often).':'a corpus that is not a GTC has no internal column.'} Reds and orange are rejections (p ≤ 0.10); green shading above 0.30 only helps compare corpora with each other, since a larger p is not stronger evidence of a match. Green box: the highest p in the row${vis.length<all.length?' among the columns shown (hiding a column can move it)':''}. Corpus units that share verses with the tested unit are left out for that test, and "n/a" means too few units remained. A unit that belongs to several corpora (for example the Deuteronomy chapters) will legitimately score well in more than one column. Use Columns to hide GTCs; the choice is remembered in this browser.</p>`}catch(e){el.innerHTML='<span class="bad">'+esc(e.message)+'</span>'}})}
 function viewUnit(id){const u=U[id],c=Stylo.ucount(u),w=[];if(c.tokens<250)w.push('Under 250 tokens: results may be unreliable.');if(c.tokens>1200)w.push('Long text ('+fx(c.tokens)+' tokens, about '+Math.round(c.tokens/600)+'× a typical chapter): the test is calibrated on chapter-sized texts, so p-values tend to come out too low. Consider cutting it into chapter-sized units and grouping them in a corpus that is not a GTC, so they are tested one by one.');if(c.vs.size<10)w.push('Under 10 verses: the paper reports poor accuracy for very short texts.');
  show(`<h2>${esc(u.name)}</h2><p class="m">${esc(u.ranges.join('; '))}</p>${note(u)}<p>${c.vs.size} verses · ${fx(c.tokens)} tokens · ${fx(c.distinct)} distinct features</p>${w.length?`<p class="bad">${w.join('<br>')}</p>`:''}${u.ref?'<p class="m">Reference-only unit: it adds to corpus counts but is never tested.</p>':''}<div class="bar">${u.ref?'':`<button data-a="tu" data-id="${esc(id)}">Test vs corpora</button>`}<button data-a="hb" data-id="${esc(id)}">Show Hebrew</button>${my.units[id]?`<span class="ed"><button data-a="eu" data-id="${esc(id)}">Edit custom unit</button></span>`:''}</div><div id="ix"></div>`)}
 function testUnit(id){viewUnit(id);if(U[id].ref)return;$('#ix').textContent='Running…';setTimeout(()=>{try{const rs=gk().map(k=>({k,r:Stylo.testVs(U[id],C[k].units,U)}));
@@ -306,6 +426,13 @@ $('#pk').addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'
  if(d.dataset.pc){const c=+d.dataset.pc;d.querySelector('.vb').innerHTML=`<div class="ctl"><button data-a="pall" data-b="${b}" data-c="${c}">All</button> <button data-a="pnone" data-b="${b}" data-c="${c}">None</button></div>`+Stylo.S.chap[b][c].map(v=>{const k=b+' '+c+':'+v;return `<label class="vc"><input type="checkbox" data-v="${k}"${pick.has(k)?' checked':''}> ${v}</label>`}).join('')}
  else d.querySelector('.gb').innerHTML=Stylo.chapters(b).map(c=>`<details data-pb="${b}" data-pc="${c}"><summary>Chapter ${c} <span class="m">${Stylo.S.chap[b][c].length} verses</span><span class="sc m"></span></summary><div class="vb"></div></details>`).join('');
  updPick()},true);
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+ if(d.hxa!==undefined){const j=+d.hxa,old=HX.axes[j],nw=t.value;HX.axes[j]=nw;if(HX.also&&old&&HX.also.has(old)&&!HX.axes.includes(old)){HX.also.delete(old);if(nw)HX.also.add(nw)}else if(HX.also&&nw)HX.also.add(nw);HX.open=false;hcDisc(d.id)}
+ else if(d.hxc!==undefined){t.checked?HX.also.add(d.hxc):HX.also.delete(d.hxc);HX.open=true;hcDisc(d.id)}
+ else if(d.hxe!==undefined){HX.ell=t.checked;HX.open=false;hcDisc(d.id)}
+ else if(d.cmpk!==undefined){t.checked?HIDE.delete(d.cmpk):HIDE.add(d.cmpk);try{LS&&LS.setItem('stylo-hide',JSON.stringify([...HIDE]))}catch(x){}CMPOPEN=true;compareCorpus(d.id)}});
+document.addEventListener('click',e=>{document.querySelectorAll('details.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+document.addEventListener('toggle',e=>{if(e.target.id==='hxd')HX.open=e.target.open;if(e.target.id==='cmpd')CMPOPEN=e.target.open},true);
 $('#pk').addEventListener('change',e=>{const k=e.target.dataset.v;if(!k)return;e.target.checked?pick.add(k):pick.delete(k);updPick()});
 function updPick(){const bc={},cc={};for(const s of pick){const m=/^(\w+) (\d+):/.exec(s);bc[m[1]]=(bc[m[1]]||0)+1;const k=m[1]+' '+m[2];cc[k]=(cc[k]||0)+1}
  document.querySelectorAll('#pk details').forEach(d=>{const b=d.dataset.pb,c=d.dataset.pc,n=c?cc[b+' '+c]||0:bc[b]||0,s=d.querySelector(':scope>summary .sc');if(s)s.textContent=n?` · ${n} checked`:''});
@@ -327,12 +454,15 @@ function endEdit(){editId=null;$('#uh').innerHTML='Unit builder <span class="m">
 async function onAct(a,t){const i=t.dataset.id;
  if(a==='tab')return tab(t.dataset.t);
  if(a==='spm'){STRIPMODE=t.dataset.m;return stripChart(t.dataset.id)}
+ if(a==='hxs'){HX.scale=t.dataset.m;HX.open=false;return hcDisc(i)}
+ if(a==='hxr'){HX.rot={y:-0.62,x:0.38};return hcDisc(i)}
+ if(a==='cmpall'||a==='cmpnone'){CMPOPEN=true;if(a==='cmpall')HIDE.clear();else gk().forEach(k=>HIDE.add(k));try{LS&&LS.setItem('stylo-hide',JSON.stringify([...HIDE]))}catch(e){}return compareCorpus(i)}
  if(a==='eu'){const u=my.units[i];editId=i;$('#un').value=u.name;$('#ur').value=u.ranges.join('\n');$('#uref').checked=!!u.ref;$('#unote').value=u.notes||'';$('#upv').innerHTML='';$('#um').textContent='';
   $('#uh').innerHTML='Editing unit <span class="m">(changes apply everywhere this unit is used)</span>';$('#uc').hidden=false;$('#us').textContent='Save changes';tab('unit');return}
  if(a==='ec'){const c=my.corpora[i];editC=i;$('#cn').value=c.name;$('#cs').value=c.short||'';$('#cnote').value=c.notes||'';selC.clear();c.units.forEach(x=>selC.add(x));$('#cm').textContent='';$('#ch').innerHTML='Editing corpus <span class="m">(changes are saved over the original)</span>';$('#cx').hidden=false;$('#cb').textContent='Save changes';$('#cgtc').checked=isG(i);drawTree($('#ct'),'pick',$('#cf').value);selCount();tab('corp');return}
  if(a==='ccancel'){endCEdit();selC.clear();$('#cn').value='';$('#cs').value='';$('#cnote').value='';$('#cm').textContent='';drawTree($('#ct'),'pick',$('#cf').value);selCount();return}
  if(a==='ucancel'){endEdit();$('#un').value='';$('#ur').value='';$('#unote').value='';$('#uref').checked=false;$('#um').textContent='';return}
- if(a==='vc')viewCorpus(i);else if(a==='ic')runInternal(i);else if(a==='sp')runStrip(i);else if(a==='xc')compareCorpus(i);else if(a==='hc')hcDisc(i);else if(a==='vu')viewUnit(i);else if(a==='tu')testUnit(i);
+ if(a==='vc')viewCorpus(i);else if(a==='ic')runInternal(i);else if(a==='sp')runStrip(i);else if(a==='xc'){CMPOPEN=false;compareCorpus(i)}else if(a==='hc'){HX.open=false;hcDisc(i)}else if(a==='vu')viewUnit(i);else if(a==='tu')testUnit(i);
  else if(a==='hb'){$('#ix').innerHTML='';await hebrewInto($('#ix'),U[i].ranges)}
 else if(a==='du'){const users=Object.keys(my.corpora).filter(k=>my.corpora[k].units.includes(i)).map(k=>my.corpora[k].name);
   if(users.length)return show(`<span class="bad">Cannot delete "${esc(U[i].name)}": it is part of ${users.map(esc).join(', ')}. Remove it from those first.</span>`);
@@ -390,7 +520,7 @@ $('#cb').onclick=()=>{try{const n=$('#cn').value.trim(),ids=Object.keys(U).filte
  const was=editC;my.corpora[was||'c'+Date.now()]={name:n,short:$('#cs').value.trim()||undefined,notes:$('#cnote').value.trim()||undefined,units:ids,gtc};endCEdit();save();selC.clear();$('#cn').value='';$('#cs').value='';$('#cnote').value='';render();$('#cm').textContent=was?'Changes saved.':'Saved.'}catch(e){$('#cm').textContent=e.message}};
 $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(my,null,1)],{type:'application/json'}));a.download='my-stylometry-definitions.json';a.click()};
 $('#im').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());const a=adopt(j);Object.assign(my.units,a.units);Object.assign(my.corpora,a.corpora);save();render()}catch(x){alert('Import failed: '+x.message)}};
-$('#mask').onchange=e=>{MASKED=e.target.checked;try{LS&&LS.setItem('stylo-mask',MASKED?'1':'0')}catch(x){}initIdx();HCR=null;render();$('#out').innerHTML='<p class="m">'+(MASKED?'Names, gentilics and pronoun suffixes are now excluded.':'All features are included again (the paper\'s setup).')+' Open a unit or corpus to run its tests with this setting.</p>'};
+$('#mask').onchange=e=>{MASKED=e.target.checked;try{LS&&LS.setItem('stylo-mask',MASKED?'1':'0')}catch(x){}initIdx();render();$('#out').innerHTML='<p class="m">'+(MASKED?'Names, gentilics and pronoun suffixes are now excluded.':'All features are included again (the paper\'s setup).')+' Open a unit or corpus to run its tests with this setting.</p>'};
 (async()=>{try{const [ix,cp,st]=await Promise.all([fetch('data/index.json').then(r=>r.json()),fetch('data/corpora.json').then(r=>r.json()),fetch('data/stats.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]);if(st&&st.SZ===SZ&&st.CAP===CAP.join('-'))PRE=st.entries||{};
  RAW=ix;MASKED=!!(LS&&LS.getItem('stylo-mask')==='1');$('#mask').checked=MASKED;initIdx();base=cp;CHU=Stylo.chapterUnits();load();render();drawPicker();$('#st').textContent='Ready.'}catch(e){$('#st').textContent='Failed to load data: '+e.message}})();
 </script></body></html>
