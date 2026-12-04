@@ -343,6 +343,85 @@
     "Exod 14:5-7,11-14,19-20,24-25,30-31"
    ],
    "ref": false
+  },
+  "GenE.01": {
+   "name": "Gen E01 (14:18–20:12)",
+   "ranges": [
+    "Gen 14:18-20",
+    "Gen 15:1,3-6,9-11,16-21",
+    "Gen 20:1-12"
+   ],
+   "ref": false
+  },
+  "GenE.02": {
+   "name": "Gen E02 (20:13–22:2)",
+   "ranges": [
+    "Gen 20:13-18",
+    "Gen 21:6,8-21,25-26,28-30,34",
+    "Gen 22:1-2"
+   ],
+   "ref": false
+  },
+  "GenE.03": {
+   "name": "Gen E03 (22:3–31:5)",
+   "ranges": [
+    "Gen 22:3-14,19",
+    "Gen 28:11-12,17-19",
+    "Gen 30:3,17-19,21-23",
+    "Gen 31:1-2,4-5"
+   ],
+   "ref": false
+  },
+  "GenE.04": {
+   "name": "Gen E04 (31:6–31:35)",
+   "ranges": [
+    "Gen 31:6-16,19-35"
+   ],
+   "ref": false
+  },
+  "GenE.05": {
+   "name": "Gen E05 (31:36–34:10)",
+   "ranges": [
+    "Gen 31:36-48,50-55",
+    "Gen 32:1,27,30",
+    "Gen 33:19-20",
+    "Gen 34:3-4,6,8-10"
+   ],
+   "ref": false
+  },
+  "GenE.06": {
+   "name": "Gen E06 (34:11–37:36)",
+   "ranges": [
+    "Gen 34:11-12,14-24,28-29",
+    "Gen 35:17-18,20",
+    "Gen 37:12-13,15-18,21-22,24,29-30,36"
+   ],
+   "ref": false
+  },
+  "GenE.07": {
+   "name": "Gen E07 (40:1–41:11)",
+   "ranges": [
+    "Gen 40:1-2,4,6-14,16-23",
+    "Gen 41:1-11"
+   ],
+   "ref": false
+  },
+  "GenE.08": {
+   "name": "Gen E08 (41:12–41:51)",
+   "ranges": [
+    "Gen 41:12-40,47-49,51"
+   ],
+   "ref": false
+  },
+  "GenE.09": {
+   "name": "Gen E09 (41:52–50:26)",
+   "ranges": [
+    "Gen 41:52-53,55",
+    "Gen 46:1-4",
+    "Gen 48:1-2,8-19,21-22",
+    "Gen 50:23-26"
+   ],
+   "ref": false
   }
  },
  "corpora": {
@@ -490,6 +569,22 @@
     "GenJ.21",
     "GenJ.22",
     "GenJ.23"
+   ]
+  },
+  "GenE": {
+   "name": "Genesis (E source - Baden)",
+   "short": "Gen-E(B)",
+   "notes": "Genesis E passages following Joel Baden's source divisions, as marked in teal on the Genesis page of the Wikiversity Documentary Hypothesis resource (Bible/King James/Documentary Hypothesis/Genesis), with the footnotes to Baden's explanations. Only verses coloured entirely as E are included; verses shared with J, P or R are left out, so chapters are only partly covered. Units are sized to about 600-650 tokens each.",
+   "units": [
+    "GenE.01",
+    "GenE.02",
+    "GenE.03",
+    "GenE.04",
+    "GenE.05",
+    "GenE.06",
+    "GenE.07",
+    "GenE.08",
+    "GenE.09"
    ]
   },
   "ExNar": {
