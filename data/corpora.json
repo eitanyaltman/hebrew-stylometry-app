@@ -272,91 +272,75 @@
    "ref": false
   },
   "ExNar.02": {
-   "name": "Exod NP02 (2:15–3:16)",
+   "name": "Exod NP02 (2:15–3:17)",
    "ranges": [
     "Exod 2:15-22",
-    "Exod 3:1-16"
+    "Exod 3:1-17"
    ],
    "ref": false
   },
   "ExNar.03": {
-   "name": "Exod NP03 (3:17–4:17)",
+   "name": "Exod NP03 (3:18–4:19)",
    "ranges": [
-    "Exod 3:17-22",
-    "Exod 4:1-17"
+    "Exod 3:18-22",
+    "Exod 4:1-19"
    ],
    "ref": false
   },
   "ExNar.04": {
-   "name": "Exod NP04 (4:18–5:14)",
+   "name": "Exod NP04 (4:20–5:18)",
    "ranges": [
-    "Exod 4:18-31",
-    "Exod 5:1-14"
+    "Exod 4:20-31",
+    "Exod 5:1-18"
    ],
    "ref": false
   },
   "ExNar.05": {
-   "name": "Exod NP05 (5:15–8:9)",
+   "name": "Exod NP05 (5:19–8:18)",
    "ranges": [
-    "Exod 5:15-23",
+    "Exod 5:19-23",
     "Exod 7:14-18,23-29",
-    "Exod 8:4-9"
+    "Exod 8:4-10,16-18"
    ],
    "ref": false
   },
   "ExNar.06": {
-   "name": "Exod NP06 (8:10–9:18)",
+   "name": "Exod NP06 (8:19–9:22)",
    "ranges": [
-    "Exod 8:10,16-28",
-    "Exod 9:1-7,13-18"
+    "Exod 8:19-28",
+    "Exod 9:1-7,13-22"
    ],
    "ref": false
   },
   "ExNar.07": {
-   "name": "Exod NP07 (9:19–10:6)",
+   "name": "Exod NP07 (9:23–10:11)",
    "ranges": [
-    "Exod 9:19-35",
-    "Exod 10:1-6"
+    "Exod 9:23-35",
+    "Exod 10:1-11"
    ],
    "ref": false
   },
   "ExNar.08": {
-   "name": "Exod NP08 (10:7–11:1)",
+   "name": "Exod NP08 (10:12–11:8)",
    "ranges": [
-    "Exod 10:7-29",
-    "Exod 11:1"
+    "Exod 10:12-29",
+    "Exod 11:1-8"
    ],
    "ref": false
   },
   "ExNar.09": {
-   "name": "Exod NP09 (11:2–12:39)",
+   "name": "Exod NP09 (12:21–13:9)",
    "ranges": [
-    "Exod 11:2-8",
-    "Exod 12:21-27,29-39"
+    "Exod 12:21-27,29-39",
+    "Exod 13:3-9"
    ],
    "ref": false
   },
   "ExNar.10": {
-   "name": "Exod NP10 (13:3–14:12)",
+   "name": "Exod NP10 (13:10–14:31)",
    "ranges": [
-    "Exod 13:3-19,21-22",
-    "Exod 14:5-7,11-12"
-   ],
-   "ref": false
-  },
-  "ExNar.11": {
-   "name": "Exod NP11 (14:13–18:1)",
-   "ranges": [
-    "Exod 14:13-14,19-20,24-25,30-31",
-    "Exod 17:1-16",
-    "Exod 18:1"
-   ],
-   "ref": false
-  },
-  "ExNar.12": {
-   "name": "Exod NP12 (18:2–27)",
-   "ranges": [
-    "Exod 18:2-27"
+    "Exod 13:10-19,21-22",
+    "Exod 14:5-7,11-14,19-20,24-25,30-31"
    ],
    "ref": false
   }
@@ -509,9 +493,9 @@
    ]
   },
   "ExNar": {
-   "name": "Exodus story (Exod 1–18, non-P verses)",
+   "name": "Exodus story (Exod 1–14, non-P verses)",
    "short": "Exod(NP)",
-   "notes": "Non-priestly narrative of Exodus 1–18, cut into 12 units of about 600 tokens at verse boundaries (584–620), in story order. Left out: the P verses listed in the paper's own P auxiliary text (Exod 1:1-4, 7, 13-14; 2:23-25; 7:1-13, 19-22; 8:1-3, 11-15; 9:8-12; 11:9-10; 12:40-42; 13:20; 14:1-4, 8-10, 15-18, 21-23, 27-29), plus standard P verses that list leaves out because they are law rather than narration or are minor: 1:5; 12:1-20, 28, 43-51; 13:1-2; 14:26. Whole chapters left out: 6 and 16 (P* chapters) and 15 (ancient poetry, the Song of the Sea; 15:22-27 goes with it). Verse numbers follow the Hebrew text (Exod 8:1 Hebrew = 8:5 English). Kept although debated: 12:24-27a (a catechetical passage often read as late or Deuteronomistic-style, not P) and verses that are only partly P (17:1).",
+   "notes": "Non-priestly narrative of Exodus 1–14, cut into 10 units of about 620 tokens at verse boundaries (608–630), in story order. Ends at the crossing of the sea (Exod 14), since Exod 1–15 is widely read as a complete unit with the Song of the Sea as its climax; the Song itself (Exod 15) is ancient poetry and is left out, and so is the wilderness material that follows (15:22–18:27; removed 2026-12-04 at the owner's request). Left out: the P verses listed in the paper's own P auxiliary text (Exod 1:1-4, 7, 13-14; 2:23-25; 7:1-13, 19-22; 8:1-3, 11-15; 9:8-12; 11:9-10; 12:40-42; 13:20; 14:1-4, 8-10, 15-18, 21-23, 27-29), plus standard P verses that list leaves out because they are law rather than narration or are minor: 1:5; 12:1-20, 28, 43-51; 13:1-2; 14:26. Whole chapter left out: 6 (a P* chapter). Verse numbers follow the Hebrew text (Exod 8:1 Hebrew = 8:5 English). Kept although debated: 12:24-27a (a catechetical passage often read as late or Deuteronomistic-style, not P).",
    "units": [
     "ExNar.01",
     "ExNar.02",
@@ -522,9 +506,7 @@
     "ExNar.07",
     "ExNar.08",
     "ExNar.09",
-    "ExNar.10",
-    "ExNar.11",
-    "ExNar.12"
+    "ExNar.10"
    ]
   },
   "SucNar": {
