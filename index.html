@@ -182,7 +182,7 @@ function hetChart(id){const el=$('#hcx');if(!el)return;
  const n=rows.length,W=Math.max(560,n*78+70),H=300,L=40,R=10,T=14,B=58,gw=(W-L-R)/n,bw=Math.min(18,gw/3.2),top=Math.max(5,Math.ceil(Math.max(...rows.map(r=>Math.max(r.o.mean,r.o.adj)))+.3)),sy=v=>H-B-v/top*(H-T-B);
  const col={me:'var(--s3)',gtc:'var(--s1)',het:'var(--s2)'};let g='';
  for(let v=0;v<=top;v++)g+=`<line x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--bd)"/><text x="${L-6}" y="${sy(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${v}</text>`;
- g+=`<rect x="${L}" y="${sy(3.96)}" width="${W-L-R}" height="${sy(3.03)-sy(3.96)}" fill="var(--bd)" opacity=".3"/><text x="${L+6}" y="${(sy(3.96)+sy(3.03))/2+4}" font-size="10" fill="var(--mut)">gap: uniform ≤3.03, mixed ≥3.96 (validation note 2)</text>`;
+ g+=`<rect x="${L}" y="${sy(3.96)}" width="${W-L-R}" height="${sy(3.01)-sy(3.96)}" fill="var(--bd)" opacity=".3"/><text x="${L+6}" y="${(sy(3.96)+sy(3.01))/2+4}" font-size="10" fill="var(--mut)">gap: uniform ≤3.01, mixed ≥3.96 (validation note 2)</text>`;
  rows.forEach((r,i)=>{const cx=L+gw*i+gw/2,o=r.o,tip=`${esc(r.full)}: mean HC ${o.mean.toFixed(2)} at ${fx(Math.round(o.tok))} tokens per unit; adjusted to 600 tokens ${o.adj.toFixed(2)}; ${o.n} units`;
   g+=`<g><title>${tip}</title><rect x="${cx-bw-1}" y="${sy(o.mean)}" width="${bw}" height="${sy(0)-sy(o.mean)}" rx="2" fill="var(--mut)" opacity=".45"/><rect x="${cx+1}" y="${sy(Math.max(0,o.adj))}" width="${bw}" height="${sy(0)-sy(Math.max(0,o.adj))}" rx="2" fill="${col[r.t]}"/></g>`;
   g+=`<text x="${cx+1+bw/2}" y="${sy(Math.max(0,o.adj))-4}" text-anchor="middle" font-size="10" fill="var(--fg)">${o.adj.toFixed(2)}</text>`;
