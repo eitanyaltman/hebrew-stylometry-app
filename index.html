@@ -75,7 +75,7 @@ details.dd{position:relative}details.dd>summary{cursor:pointer;border:1px solid 
 <input id="cn" placeholder="Name">
 <input id="cs" placeholder="Short label for table column headers (optional, e.g. Ark)" maxlength="20">
 <textarea id="cnote" rows="2" placeholder="Notes (optional)"></textarea>
-<div style="margin:4px 0"><label><b><input type="checkbox" id="cgtc" disabled> Ground Truth Corpus (GTC)</b></label> <span class="m">A GTC needs at least 5 testable units, 5,000 tokens, and 250 tokens per unit.</span><div id="cgw" class="warn m"></div><div id="csz" class="m"></div></div>
+<div style="margin:4px 0"><label><b><input type="checkbox" id="cgtc" disabled> Ground Truth Corpus (GTC)</b></label> <span class="m">A GTC needs at least 5 testable units, 5,000 tokens, and 250 tokens per unit.</span><div id="cgw" class="warn m"></div><div id="csz" class="m"></div><div id="cgz"></div></div>
 <input id="cf" placeholder="Filter units…">
 <div id="ct" class="tall tree"></div>
 <div class="m"><span id="cc">0 units selected</span></div>
@@ -135,7 +135,8 @@ function gtcCheck(){const cb=$('#cgtc'),w=$('#cgw');let e=selC.size?Stylo.valida
  if(e.length>3)e=e.slice(0,3).concat('and '+(e.length-3)+' more.');
  cb.disabled=none||e.length>0;if(cb.disabled)cb.checked=false;
  w.innerHTML=none?'':e.length?'Cannot be a GTC yet: '+e.map(esc).join(' '):'';
- const z=$('#csz');if(z){const l=[...selC].filter(i=>U[i]&&!U[i].ref),av=l.length?Math.round(l.reduce((q,i)=>q+tok(i),0)/l.length):0;z.innerHTML=!l.length?'':(av>=600&&av<=700)?'Average unit size: '+fx(av)+' tokens (inside the recommended 600–700).':'<b class="bad">Warning: average unit size is '+fx(av)+' tokens. Keep it between 600 and 700 tokens per unit: a corpus whose units are much larger or smaller makes its own p-values biased, and comparisons with other corpora are valid in both directions only when unit sizes are matched.</b>'}}
+ const z=$('#csz');if(z){const l=[...selC].filter(i=>U[i]&&!U[i].ref),av=l.length?Math.round(l.reduce((q,i)=>q+tok(i),0)/l.length):0;z.innerHTML=!l.length?'':(av>=600&&av<=700)?'Average unit size: '+fx(av)+' tokens (inside the recommended 600–700).':'<b class="bad">Warning: average unit size is '+fx(av)+' tokens. Keep it between 600 and 700 tokens per unit: a corpus whose units are much larger or smaller makes its own p-values biased, and comparisons with other corpora are valid in both directions only when unit sizes are matched.</b>'}
+ const gz=$('#cgz');if(gz){const l=[...selC].filter(i=>U[i]&&!U[i].ref),av=l.length?Math.round(l.reduce((q,i)=>q+tok(i),0)/l.length):0;gz.innerHTML=(cb.checked&&!cb.disabled&&av>700)?'<p class="bad"><b>Do not use this corpus as a GTC: its average unit size is '+fx(av)+' tokens (over 700). A reference of long units has a higher and wider HC spread, so it under-rejects ordinary-sized texts and is not an accurate reference in that direction. Cut the long units into pieces of about 600–700 tokens, or leave the GTC box unticked.</b></p>':''}}
 function render(){merge();
  const ks=Object.keys(C).sort((a,b)=>isG(b)-isG(a)),ct=k=>C[k].units.reduce((a,i)=>a+(U[i]?tok(i):0),0);
  $('#cl').innerHTML=ks.map(k=>{const g=isG(k),c=C[k],mine=!!my.corpora[k];return `<div class="r${g?' gtc':''}"><span>${g?`<b>${esc(c.name)}</b> <span class="tag gt">GTC</span>`:esc(c.name)} <span class="m">${c.units.length} units · ${fx(ct(k))} tokens${mine?' · mine':''}</span></span><span class="nw"><button data-a="vc" data-id="${esc(k)}">View</button>${mine?` <button data-a="dc" data-id="${esc(k)}" title="Delete this corpus">&#10005;</button>`:''}</span></div>`}).join('');
@@ -516,6 +517,7 @@ $('#us').onclick=()=>{try{const n=$('#un').value.trim(),r=parseRanges($('#ur').v
  const vs=Stylo.verses(r);if(!vs.length)throw new Error('Those ranges contain no text.');
  const wc=wholeChapter(vs);if(wc&&!ref&&!editId)throw new Error('That is the complete chapter '+U[wc].name+', which is already in the unit list under '+bname(U[wc].book)+'. Use that unit, or tick Reference-only if you need a separate copy.');
  const was=editId;my.units[was||'u'+Date.now()]={name:n,ranges:r,ref,notes:$('#unote').value.trim()||undefined};endEdit();save();render();$('#um').textContent=was?'Changes saved.':'Saved to the Custom group.';$('#un').value='';$('#ur').value='';$('#unote').value='';$('#upv').innerHTML=''}catch(e){$('#um').textContent=e.message}};
+$('#cgtc').addEventListener('change',gtcCheck);
 $('#cb').onclick=()=>{try{const n=$('#cn').value.trim(),ids=Object.keys(U).filter(i=>selC.has(i)),gtc=$('#cgtc').checked&&!$('#cgtc').disabled;if(!n)throw new Error('Give the corpus a name.');if(ids.length<2)throw new Error('Select at least 2 units.');
  if(gtc){const er=Stylo.validate(ids,U);if(er.length)throw new Error(er.join(' '))}
  const was=editC;my.corpora[was||'c'+Date.now()]={name:n,short:$('#cs').value.trim()||undefined,notes:$('#cnote').value.trim()||undefined,units:ids,gtc};endCEdit();save();selC.clear();$('#cn').value='';$('#cs').value='';$('#cnote').value='';render();$('#cm').textContent=was?'Changes saved.':'Saved.'}catch(e){$('#cm').textContent=e.message}};
