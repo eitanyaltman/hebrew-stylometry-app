@@ -458,6 +458,148 @@
     "Gen 50:1-11,14-22"
    ],
    "ref": false
+  },
+  "SucNar.01": {
+   "name": "Succ 01 (2Sam 9:1–10:11)",
+   "ranges": [
+    "2Sam 9:1-13",
+    "2Sam 10:1-11"
+   ],
+   "ref": false
+  },
+  "SucNar.02": {
+   "name": "Succ 02 (2Sam 10:12–11:18)",
+   "ranges": [
+    "2Sam 10:12-19",
+    "2Sam 11:1-18"
+   ],
+   "ref": false
+  },
+  "SucNar.03": {
+   "name": "Succ 03 (2Sam 11:19–12:14)",
+   "ranges": [
+    "2Sam 11:19-27",
+    "2Sam 12:1-14"
+   ],
+   "ref": false
+  },
+  "SucNar.04": {
+   "name": "Succ 04 (2Sam 12:15–13:6)",
+   "ranges": [
+    "2Sam 12:15-31",
+    "2Sam 13:1-6"
+   ],
+   "ref": false
+  },
+  "SucNar.05": {
+   "name": "Succ 05 (2Sam 13:7–13:30)",
+   "ranges": [
+    "2Sam 13:7-30"
+   ],
+   "ref": false
+  },
+  "SucNar.06": {
+   "name": "Succ 06 (2Sam 13:31–14:16)",
+   "ranges": [
+    "2Sam 13:31-39",
+    "2Sam 14:1-16"
+   ],
+   "ref": false
+  },
+  "SucNar.07": {
+   "name": "Succ 07 (2Sam 14:17–15:4)",
+   "ranges": [
+    "2Sam 14:17-33",
+    "2Sam 15:1-4"
+   ],
+   "ref": false
+  },
+  "SucNar.08": {
+   "name": "Succ 08 (2Sam 15:5–15:28)",
+   "ranges": [
+    "2Sam 15:5-28"
+   ],
+   "ref": false
+  },
+  "SucNar.09": {
+   "name": "Succ 09 (2Sam 15:29–16:14)",
+   "ranges": [
+    "2Sam 15:29-37",
+    "2Sam 16:1-14"
+   ],
+   "ref": false
+  },
+  "SucNar.10": {
+   "name": "Succ 10 (2Sam 16:15–17:16)",
+   "ranges": [
+    "2Sam 16:15-23",
+    "2Sam 17:1-16"
+   ],
+   "ref": false
+  },
+  "SucNar.11": {
+   "name": "Succ 11 (2Sam 17:17–18:9)",
+   "ranges": [
+    "2Sam 17:17-29",
+    "2Sam 18:1-9"
+   ],
+   "ref": false
+  },
+  "SucNar.12": {
+   "name": "Succ 12 (2Sam 18:10–18:32)",
+   "ranges": [
+    "2Sam 18:10-32"
+   ],
+   "ref": false
+  },
+  "SucNar.13": {
+   "name": "Succ 13 (2Sam 19:1–19:22)",
+   "ranges": [
+    "2Sam 19:1-22"
+   ],
+   "ref": false
+  },
+  "SucNar.14": {
+   "name": "Succ 14 (2Sam 19:23–19:44)",
+   "ranges": [
+    "2Sam 19:23-44"
+   ],
+   "ref": false
+  },
+  "SucNar.15": {
+   "name": "Succ 15 (2Sam 20:1–20:26)",
+   "ranges": [
+    "2Sam 20:1-26"
+   ],
+   "ref": false
+  },
+  "SucNar.16": {
+   "name": "Succ 16 (1Kgs 1:1–1:27)",
+   "ranges": [
+    "1Kgs 1:1-27"
+   ],
+   "ref": false
+  },
+  "SucNar.17": {
+   "name": "Succ 17 (1Kgs 1:28–1:53)",
+   "ranges": [
+    "1Kgs 1:28-53"
+   ],
+   "ref": false
+  },
+  "SucNar.18": {
+   "name": "Succ 18 (1Kgs 2:1–2:23)",
+   "ranges": [
+    "1Kgs 2:1-23"
+   ],
+   "ref": false
+  },
+  "SucNar.19": {
+   "name": "Succ 19 (1Kgs 2:24–2:46)",
+   "ranges": [
+    "1Kgs 2:24-46"
+   ],
+   "ref": false
   }
  },
  "corpora": {
@@ -647,22 +789,27 @@
   "SucNar": {
    "name": "Succession narrative (2 Sam 9–20 + 1 Kgs 1–2)",
    "short": "2Sam9-1K2",
-   "notes": "The Court History or Succession Narrative: 2 Sam 9–20 plus the first two chapters of 1 Kings, which complete the story (Adonijah, Solomon's accession, David's death). Fourteen whole chapters, 12,297 tokens. Widely read as one block by a single court narrator, and a standard non-controversial reference for Jerusalem-aligned narrative. Adding 1 Kgs 1–2 to 2 Sam 9–20 raises the mean HC slightly (2.65 to 2.88 raw) but lowers the SD and the highest unit HC. Tested unit by unit against the other GTCs (rejections at 0.05, all features): D** 7 of 14, P* 8 of 14, Exod(NP) 6 of 14, D* 3 of 14, DtrH* 2 of 14, and Gen-J(B) only 1 of 14. Internal: 0 of 14 rejected, adjusted mean HC 2.56, adjusted SD 0.63. Verse numbers follow the Hebrew text.",
+   "notes": "The Court History or Succession Narrative: 2 Sam 9–20 plus the first two chapters of 1 Kings, which complete the story (Adonijah, Solomon's accession, David's death). One continuous block of 12,297 tokens, cut in story order into 19 units of 620–688 tokens (mean 647) at verse boundaries; units cross chapter breaks (2026-12-05, owner's request). The earlier version used the 14 whole chapters (mean 878 tokens, chapters up to 1,323), which made it a lenient reference; validation note 3 (unit size) shows the effect. Widely read as one block by a single court narrator, and a standard non-controversial reference for Jerusalem-aligned narrative. Verse numbers follow the Hebrew text.",
    "units": [
-    "2Sam.9",
-    "2Sam.10",
-    "2Sam.11",
-    "2Sam.12",
-    "2Sam.13",
-    "2Sam.14",
-    "2Sam.15",
-    "2Sam.16",
-    "2Sam.17",
-    "2Sam.18",
-    "2Sam.19",
-    "2Sam.20",
-    "1Kgs.1",
-    "1Kgs.2"
+    "SucNar.01",
+    "SucNar.02",
+    "SucNar.03",
+    "SucNar.04",
+    "SucNar.05",
+    "SucNar.06",
+    "SucNar.07",
+    "SucNar.08",
+    "SucNar.09",
+    "SucNar.10",
+    "SucNar.11",
+    "SucNar.12",
+    "SucNar.13",
+    "SucNar.14",
+    "SucNar.15",
+    "SucNar.16",
+    "SucNar.17",
+    "SucNar.18",
+    "SucNar.19"
    ]
   }
  }

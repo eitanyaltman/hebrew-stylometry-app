@@ -22,6 +22,7 @@ td.cnt{text-align:center;font-variant-numeric:tabular-nums;font-weight:600}</sty
 <p><a href="faq.html">&larr; FAQ and validation notes</a> · <a href="index.html">the app</a></p>
 <h1>Validation note 3: how unit size changes the results</h1>
 <p class="m">Hand-written, 2026-12-05. All features, raw p-values (no size adjustment), the app's built-in corpora. Every number here except one marked table can be reproduced with <code>node tools/unit-size-notes.js</code>. The splitting of long chapters described below is an experiment for this note; the built-in D*, DtrH*, P* and succession narrative are unchanged.</p>
+<p class="m"><b>Update, evening of 2026-12-05.</b> The app's built-in succession narrative has since been re-cut into 19 continuous units of 620–688 tokens (mean 647) at verse boundaries, instead of 14 whole chapters. Every "succession narrative" row, figure and p-value in this note describes the earlier whole-chapter version (kept in <code>tools/unit-size-lib.js</code> so the numbers reproduce), which is the case this note is about. The re-cut version is a stricter judge, as the note predicts: its 0.05 bar falls from 4.22 to 3.76, and it rejects 21 of 27 Gen-J(B) units at 0.05 where the whole-chapter version rejected 10 (at 0.10: 24 against 16). Re-cut internally: adjusted mean HC 2.40, SD 0.72, 1 of 19 units rejected at 0.05 (2 Sam 13:7–30, the Tamar story, p 0.048).</p>
 
 <h2>In short</h2>
 <ul>

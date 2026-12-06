@@ -2,6 +2,8 @@
 const fs=require('fs'),S=require('../stylo.js');process.chdir(require('path').join(__dirname,'..'));
 const RAW=JSON.parse(fs.readFileSync('data/index.json')),base=JSON.parse(fs.readFileSync('data/corpora.json'));
 S.init(RAW);const U={...S.chapterUnits(),...base.units},C={};for(const k in base.corpora)C[k]=base.corpora[k].units.slice();
+// Note 3 describes the succession narrative as it was built before 2026-12-05 (14 whole chapters); the built-in corpus is now ~650-token units
+C.SucNar=['2Sam.9','2Sam.10','2Sam.11','2Sam.12','2Sam.13','2Sam.14','2Sam.15','2Sam.16','2Sam.17','2Sam.18','2Sam.19','2Sam.20','1Kgs.1','1Kgs.2'];
 const tok=id=>S.ucount(U[id]).tokens;
 const vtok=v=>S.ucount({ranges:[`${v[0]} ${v[1]}:${v[2]}`]}).tokens;
 // split unit id into k pieces of ~equal tokens at verse boundaries
