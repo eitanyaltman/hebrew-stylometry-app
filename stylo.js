@@ -2,7 +2,7 @@
    Pairwise by design: a test uses only features present in the two texts being compared.
    Units are lists of verse ranges; counts are summed from a per-verse feature index. */
 (function (g) {
-  const S = { cache: {}, qt: {} }, LIM = { units: 5, tokens: 5000, perUnit: 250 };
+  const S = { cache: {}, qt: {} }, LIM = { units: 5, tokens: 5000 }; // no per-unit minimum since 2026-12-06 (owner): short units are warned about in the app, not blocked
   const sum = a => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i]; return s; };
   function lg(x) { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, .1208650973866179e-2, -.5395239384953e-5]; let y = x, t = x + 5.5; t -= (x + .5) * Math.log(t); let s = 1.000000000190015; for (let j = 0; j < 6; j++) s += c[j] / ++y; return -t + Math.log(2.5066282746310005 * s / x); }
   function betacf(a, b, x) { const T = 1e-300; let qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap; if (Math.abs(d) < T) d = T; d = 1 / d; let h = d;
@@ -68,7 +68,6 @@
     ids.forEach(i => tok += ucount(units[i]).tokens);
     if (t.length < LIM.units) e.push(`Needs at least ${LIM.units} testable units (has ${t.length}).`);
     if (tok < LIM.tokens) e.push(`Needs at least ${LIM.tokens} tokens (has ${tok}).`);
-    t.forEach(i => { const k = ucount(units[i]).tokens; if (k < LIM.perUnit) e.push(`${units[i].name} has ${k} tokens (minimum ${LIM.perUnit}).`); });
     return e; }
   // Genesis through Kings (OSHB book keys). To pre-build units for more books, add them here.
   const BOOKS = [['Gen', 'Genesis'], ['Exod', 'Exodus'], ['Lev', 'Leviticus'], ['Num', 'Numbers'], ['Deut', 'Deuteronomy'], ['Josh', 'Joshua'], ['Judg', 'Judges'],

@@ -1,4 +1,4 @@
-// Draws the four figures of validation note 3 (unit-size.html) from the engine and writes them into the page
+// Draws the five figures (and the table under figure 1) of validation note 3 (unit-size.html) from the engine and writes them into the page
 // between <!--FIG:name--> and <!--/FIG:name--> markers. Run from the repo root: node tools/unit-size-figs.js (about a minute).
 const {S,U,C,tok,rule,mean,testable,intern,rej}=require('./unit-size-lib.js');
 const fs=require('fs');
@@ -12,24 +12,61 @@ const text=(x,y,s,o={})=>`<text x="${x}" y="${y}" ${TXT} font-size="${o.size||11
 const wrap=(w,h,label,body)=>`<div class="t"><svg viewBox="0 0 ${w} ${h}" style="width:100%;min-width:${Math.min(w,600)}px;height:auto;display:block" role="img" aria-label="${esc(label)}">${body}</svg></div>`;
 const out={};
 
-/* ---- Figure 1: one set of verses, four unit sizes: how many test units Gen-J(B) rejects ---- */
+/* ---- Figure 1: one set of verses, four unit sizes: how many test units Gen-J(B) rejects, at 0.05 and 0.10 ---- */
 {const vs=[];for(const id of C.GenJ)vs.push(...S.verses(U[id].ranges));
  const vt=vs.map(v=>S.ucount({ranges:[`${v[0]} ${v[1]}:${v[2]}`]}).tokens),tot=vt.reduce((a,b)=>a+b,0);
  const chop=T=>{const k=Math.round(tot/T),ids=[];let s=0,acc=0,c=0;const mk=(a,b)=>{const id='GJ'+T+'.'+ids.length;U[id]={ranges:vs.slice(a,b+1).map(v=>`${v[0]} ${v[1]}:${v[2]}`),ref:false};ids.push(id)};
   for(let p=0;p<vs.length;p++){acc+=vt[p];if(c<k-1&&acc>=tot*(c+1)/k){mk(s,p);s=p+1;c++}}mk(s,vs.length-1);return ids};
  const tests=[];for(const k of ['D','DtrH','P','SucNar'])tests.push(...testable(SP[k]));tests.push(...C.GenE,...C.ExNar);
- const rows=[450,650,850,1100].map(T=>{const ids=chop(T),a=intern(ids);let r5=0;for(const t of tests)if(S.testVs(U[t],ids,U).p<=.05)r5++;return {T,tk:a.tok,bar:a.bar,r5,n:tests.length,units:a.n}});
+ const rows=[450,650,850,1100].map(T=>{const ids=chop(T),a=intern(ids);let r5=0,r10=0;for(const t of tests){const p=S.testVs(U[t],ids,U).p;if(p<=.05)r5++;if(p<=.10)r10++}return {T,tk:a.tok,bar:a.bar,r5,r10,n:tests.length,units:a.n}});
  out.fig1=rows;
- const W=720,H=300,x0=70,pw=600,base=236,top=40,bw=96,gap=(pw-4*bw)/3,mx=60;let g='';
- g+=text(x0-10,top-14,'Test units rejected at 0.05 (of '+rows[0].n+')',{size:11,fill:'var(--mut)'});
+ const W=720,H=310,x0=70,pw=600,base=246,top=50,bw=46,gw=110,gap=(pw-4*gw)/3,mx=70;let g='';
+ g+=text(x0-10,18,'Test units rejected (of '+rows[0].n+')',{size:11,fill:'var(--mut)'});
+ g+=`<rect x="${x0+260}" y="8" width="12" height="12" rx="2" fill="var(--s1)"/>`+text(x0+278,18,'at 0.05',{size:11})+`<rect x="${x0+350}" y="8" width="12" height="12" rx="2" fill="var(--s1)" opacity=".45"/>`+text(x0+368,18,'at 0.10',{size:11});
  for(const v of [0,20,40,60]){const y=base-(v/mx)*(base-top);g+=`<line x1="${x0}" x2="${x0+pw}" y1="${y}" y2="${y}" stroke="var(--bd)" stroke-width="1"/>`+text(x0-8,y+4,v,{anchor:'end',size:10,fill:'var(--mut)'})}
- rows.forEach((r,i)=>{const x=x0+i*(bw+gap),h=(r.r5/mx)*(base-top);
-  g+=`<rect x="${x}" y="${base-h}" width="${bw}" height="${h}" rx="3" fill="var(--s1)"><title>Gen-J(B) cut to about ${fx(r.tk)} tokens per unit: rejects ${r.r5} of ${r.n} test units at 0.05; its 0.05 bar is HC ${f2(r.bar)}</title></rect>`;
-  g+=text(x+bw/2,base-h-7,r.r5,{anchor:'middle',size:16,weight:600});
-  g+=text(x+bw/2,base+18,'about '+fx(Math.round(r.tk/10)*10)+' tokens',{anchor:'middle',size:12,weight:600});
-  g+=text(x+bw/2,base+34,r.units+' units · bar '+f2(r.bar),{anchor:'middle',size:10.5,fill:'var(--mut)'})});
+ rows.forEach((r,i)=>{const gx=x0+i*(gw+gap);
+  [[r.r5,'0.05',1,gx+4],[r.r10,'0.10',.45,gx+gw-bw-4]].forEach(([v,lv,op,x])=>{const h=(v/mx)*(base-top);
+   g+=`<rect x="${x}" y="${base-h}" width="${bw}" height="${h}" rx="3" fill="var(--s1)" opacity="${op}"><title>Gen-J(B) cut to about ${fx(r.tk)} tokens per unit: rejects ${v} of ${r.n} test units at ${lv}; its 0.05 bar is HC ${f2(r.bar)}</title></rect>`;
+   g+=text(x+bw/2,base-h-6,v,{anchor:'middle',size:lv==='0.05'?15:13,weight:600})});
+  g+=text(gx+gw/2,base+18,'about '+fx(Math.round(r.tk/10)*10)+' tokens',{anchor:'middle',size:12,weight:600});
+  g+=text(gx+gw/2,base+34,r.units+' units · bar '+f2(r.bar),{anchor:'middle',size:10.5,fill:'var(--mut)'})});
  g+=text(x0+pw/2,base+56,'Gen-J(B) verses cut into units of this size (same verses every time)',{anchor:'middle',size:11,fill:'var(--mut)'});
- out.svg1=wrap(W,H,'Bar chart: the same Gen-J(B) verses cut at four unit sizes reject '+rows.map(r=>r.r5).join(', ')+' of '+rows[0].n+' test units',g)}
+ out.svg1=wrap(W,H,'Bar chart: the same Gen-J(B) verses cut at four unit sizes reject '+rows.map(r=>r.r5+' (0.05) / '+r.r10+' (0.10)').join(', ')+' of '+rows[0].n+' test units',g)}
+
+/* ---- Figure 5 and its table: Gen-J(B) verses as the TEST units, cut to 400-800 tokens (five cut sets per size), against four references as built ---- */
+{const vs=[];for(const id of C.GenJ)vs.push(...S.verses(U[id].ranges));
+ const vt=vs.map(v=>S.ucount({ranges:[`${v[0]} ${v[1]}:${v[2]}`]}).tokens),tot=vt.reduce((a,b)=>a+b,0),cum=[];let acc=0;for(const t of vt){acc+=t;cum.push(acc)}
+ // cut set with phase ph: edges at (j+ph)*L tokens; with ph>0 the partial head and tail are dropped, so every unit is full size
+ const cut=(T,ph)=>{const k=Math.round(tot/T),L=tot/k,ids=[];let st=ph>0?cum.findIndex(x=>x>=ph*L)+1:0,j=1;
+  for(let p=st;p<vs.length;p++)if(cum[p]>=(j+ph)*L){const id=`GT${T}_${ph}_${ids.length}`;U[id]={ranges:vs.slice(st,p+1).map(v=>`${v[0]} ${v[1]}:${v[2]}`),ref:false};ids.push(id);st=p+1;j++}
+  return ids};
+ const refs=['DtrH','P','DD','ExNar'],col={DtrH:'var(--s1)',P:'var(--s3)',DD:'var(--s2)',ExNar:'var(--s4)'};
+ const rows=[400,500,600,700,800].map(T=>{const r={T,n:0,tk:0,p:{}};for(const k of refs)r.p[k]=[0,0];
+  for(const ph of [0,.2,.4,.6,.8]){const ids=cut(T,ph);r.n+=ids.length;for(const id of ids)r.tk+=S.ucount(U[id]).tokens;for(const k of refs){const q=rej(ids,C[k]);r.p[k][0]+=q.a;r.p[k][1]+=q.b}}
+  r.tk/=r.n;for(const k of refs)r.p[k]=r.p[k].map(v=>100*v/r.n);return r});
+ out.fig5=rows;
+ const pc=v=>Math.round(v)+'%';
+ out.tab5=`<div class="t"><table>
+<tr><th></th><th colspan="4" class="n" style="text-align:center;border-bottom:2px solid var(--bd)">% of Gen-J(B) units rejected by each reference, at 0.05 / 0.10</th></tr>
+<tr><th>Gen-J(B) unit size</th>${refs.map(k=>`<th class="n">${SHORT[k]}</th>`).join('')}</tr>
+${rows.map(r=>`<tr><td>${r.T} <span class="m">(${r.n} units)</span></td>${refs.map(k=>`<td class="n" style="white-space:nowrap"><b>${pc(r.p[k][0])}</b> / ${pc(r.p[k][1])}</td>`).join('')}</tr>`).join('\n')}
+</table></div>`;
+ const W=720,H=330,x0=60,pw=480,top=30,base=270,sx=T=>x0+(T-400)/400*pw,sy=v=>base-v/100*(base-top);let g='';
+ g+=text(x0-10,18,'% of Gen-J(B) units rejected',{size:11,fill:'var(--mut)'});
+ for(const v of [0,25,50,75,100])g+=`<line x1="${x0}" x2="${x0+pw}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--bd)"/>`+text(x0-8,sy(v)+4,v+'%',{anchor:'end',size:10,fill:'var(--mut)'});
+ for(const T of [400,500,600,700,800])g+=`<line x1="${sx(T)}" x2="${sx(T)}" y1="${base}" y2="${base+4}" stroke="var(--mut)"/>`+text(sx(T),base+17,T,{anchor:'middle',size:11,fill:'var(--mut)'});
+ g+=`<rect x="${sx(600)}" y="${top}" width="${sx(700)-sx(600)}" height="${base-top}" fill="var(--s3)" opacity=".08"/>`+text((sx(600)+sx(700))/2,top+12,'600–700',{anchor:'middle',size:10,fill:'var(--mut)'});
+ g+=text(x0+pw/2,base+36,'Gen-J(B) test unit size (tokens); the references stay as built (about 610–710 tokens per unit)',{anchor:'middle',size:11,fill:'var(--mut)'});
+ const ends=[];
+ for(const k of refs)for(const [li,dash,op,w] of [[1,'5 4',.55,2],[0,'',1,3]]){const pts=rows.map(r=>[sx(r.T),sy(r.p[k][li])]);
+  g+=`<polyline points="${pts.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${col[k]}" stroke-width="${w}" opacity="${op}"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+  rows.forEach((r,i)=>g+=`<circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="${li?3:4.5}" fill="${col[k]}" opacity="${op}" stroke="var(--bg)" stroke-width="1"><title>Gen-J(B) units of about ${r.T} tokens: ${SHORT[k]} rejects ${pc(r.p[k][li])} at ${li?'0.10':'0.05'}</title></circle>`);
+  if(!li)ends.push({k,y:pts[pts.length-1][1]})}
+ ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<14)ends[i].y=ends[i-1].y+14;
+ for(const e of ends)g+=text(x0+pw+10,e.y+4,SHORT[e.k],{size:12,weight:700,fill:col[e.k]});
+ g+=`<line x1="${x0+pw+70}" x2="${x0+pw+96}" y1="${top+40}" y2="${top+40}" stroke="var(--mut)" stroke-width="3"/>`+text(x0+pw+100,top+44,'at 0.05',{size:10.5,fill:'var(--mut)'});
+ g+=`<line x1="${x0+pw+70}" x2="${x0+pw+96}" y1="${top+58}" y2="${top+58}" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4" opacity=".7"/>`+text(x0+pw+100,top+62,'at 0.10',{size:10.5,fill:'var(--mut)'});
+ out.svg5=wrap(W,H,'Line chart: share of Gen-J(B) units rejected by DtrH*, P*, D** and Exod(NP) as the Gen-J(B) unit size grows from 400 to 800 tokens',g)}
 
 /* ---- Figure 2: strip plot, published against split, per corpus ---- */
 {const order=['D','DtrH','SucNar','P'],R=[];
@@ -108,8 +145,8 @@ const out={};
  g+=text(x0+pw/2,ay+32,'p-value against each of the eight reference corpora (one dot per corpus; green = highest)',{anchor:'middle',size:11,fill:'var(--mut)'});
  out.svg4=wrap(W,ay+42,'Dot plot: p-values of four single units against eight reference corpora',g)}
 
-fs.writeFileSync('/tmp/us/figs.json',JSON.stringify(out,null,1));
+fs.mkdirSync('/tmp/us',{recursive:true});fs.writeFileSync('/tmp/us/figs.json',JSON.stringify(out,null,1));
 let h=fs.readFileSync('unit-size.html','utf8');
-for(const [n,k] of [['fig1','svg1'],['fig2','svg2'],['fig3','svg3'],['fig4','svg4']]){const re=new RegExp(`<!--FIG:${n}-->[\\s\\S]*?<!--/FIG:${n}-->`);
+for(const [n,k] of [['fig1','svg1'],['fig2','svg2'],['fig3','svg3'],['fig4','svg4'],['fig5','svg5'],['tab5','tab5']]){const re=new RegExp(`<!--FIG:${n}-->[\\s\\S]*?<!--/FIG:${n}-->`);
  if(!re.test(h)){console.log('marker missing',n);continue}h=h.replace(re,()=>`<!--FIG:${n}-->${out[k]}<!--/FIG:${n}-->`)}
-fs.writeFileSync('unit-size.html',h);console.log(JSON.stringify(out.fig1),'\n',JSON.stringify(out.fig2),'\n',JSON.stringify(out.fig3.map(r=>[r.k,r.a,r.b])),'\n',out.fig4.map(d=>d.u+' '+d.ps.map(q=>q.p.toFixed(3)).join(' ')).join('\n'));
+fs.writeFileSync('unit-size.html',h);console.log(JSON.stringify(out.fig1),'\n',JSON.stringify(out.fig5),'\n',JSON.stringify(out.fig2),'\n',JSON.stringify(out.fig3.map(r=>[r.k,r.a,r.b])),'\n',out.fig4.map(d=>d.u+' '+d.ps.map(q=>q.p.toFixed(3)).join(' ')).join('\n'));

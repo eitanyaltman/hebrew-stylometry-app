@@ -188,7 +188,7 @@ ul{padding-left:20px}li{margin:3px 0}.call{border-left:3px solid var(--ac);paddi
 </ul>
 
 <h2>The question</h2>
-<p>The app's tests measure a text against a corpus. That only works if the corpus is a fair sample of one voice. The paper's GTCs come with size minimums (we use at least 5 units, 5,000 tokens and 250 tokens per unit) but no check that the units actually belong together. So we asked: from the app's own statistics, can you tell a tight corpus from a mixed one, and what should a good GTC look like?</p>
+<p>The app's tests measure a text against a corpus. That only works if the corpus is a fair sample of one voice. The paper's GTCs come with size minimums (we use at least 5 units and 5,000 tokens) but no check that the units actually belong together. So we asked: from the app's own statistics, can you tell a tight corpus from a mixed one, and what should a good GTC look like?</p>
 
 <h2>The corpora</h2>
 <p>We used the three GTCs from the paper plus two groups of controls that a biblical scholar would not find controversial: three blocks generally read as one hand, and four corpora that are mixed by any account. Two of the mixed ones are deliberate smash-ups of the paper's own GTCs, so we know for certain they contain two sources. All are large and built from chapter-sized units of similar length.</p>
@@ -210,6 +210,7 @@ ${fig4()}
 <p>Mean HC rises steadily with unit size, about ${(B * 1000).toFixed(1)} points per 1,000 tokens (fitted within each text). Bigger units give the per-word tests more power, so small real differences between passages become visible. The SD does not trend with size; it moves by up to about 0.4 between two cuts of the same text, which is a good measure of how noisy an SD is. Rejection counts move by several units between cuts of the same text.</p>
 <p><b>What follows:</b> raw mean HC is only comparable between corpora with similar unit sizes. We therefore report a <b>size-adjusted mean HC</b>: each unit's HC minus ${(B * 1000).toFixed(1)} × (its tokens − ${REF}) / 1,000, with the unit's size capped to ${CAP[0]}–${fx(CAP[1])} tokens (the range the slope was measured on; see Finding 4), averaged — an estimate of the corpus's mean HC if its units were ${REF} tokens long. The adjustment comes only from re-cutting the homogeneous texts, not from the corpora being compared.</p>
 <p class="m">A side observation: 2 Sam 9-20 cut at its chapter breaks scores higher (${f2(D['2 Sam 9-20'].mean)} at ${fx(D['2 Sam 9-20'].tok)} tokens) than the same text cut arbitrarily at the same size (about ${f2(RC.find(r => r.k === '2 Sam 9-20' && r.tgt === 800).mean)}). A likely reason is that chapters are topical scenes, so chapter units differ from each other more than arbitrary slices do; we have not tested this. Gen-J(B), whose units are already packed from scattered verses, shows no such gap.</p>
+<p><b>Read more:</b> unit size changes not only the HC values but which texts get rejected, often by a lot. <a href="unit-size.html">Validation note 3: how unit size changes the results</a> explains why unit size matters so much when testing texts and comparing corpora.</p>
 
 <h2>Finding 2. Size-adjusted mean HC separates the two groups</h2>
 ${fig1()}
