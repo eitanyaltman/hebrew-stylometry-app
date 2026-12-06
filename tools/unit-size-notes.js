@@ -8,7 +8,7 @@ const vtok=v=>S.ucount({ranges:[`${v[0]} ${v[1]}:${v[2]}`]}).tokens;
 function split(id,k){const vs=S.verses(U[id].ranges),per=vs.map(vtok),tot=per.reduce((a,b)=>a+b,0);const out=[];let s=0,acc=0;
  for(let p=0;p<vs.length;p++){acc+=per[p];if(out.length<k-1&&acc>=tot*(out.length+1)/k){out.push([s,p]);s=p+1}}out.push([s,vs.length-1]);
  return out.map(([a,b],j)=>{const nid=id+'~'+'abc'[j];U[nid]={ranges:vs.slice(a,b+1).map(v=>`${v[0]} ${v[1]}:${v[2]}`),ref:false,name:id+'abc'[j]};return nid})}
-function rule(list){const o=[];for(const id of list){if(U[id].ref){o.push(id);continue}const t=tok(id);o.push(...(t>=1500?split(id,3):t>=1000?split(id,2):[id]))}return o}
+function rule(list){const o=[];for(const id of list){if(U[id].ref){o.push(id);continue}const t=tok(id);o.push(...(t>=1000?split(id,2):[id]))}return o}
 const mean=a=>a.reduce((q,v)=>q+v,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((q,v)=>q+(v-m)**2,0)/(a.length-1))};
 const testable=l=>l.filter(i=>!U[i].ref);
 function tq(df){let lo=0,hi=20;for(let i=0;i<60;i++){const m=(lo+hi)/2;S.tsf(m,df)>.05?lo=m:hi=m}return lo}
@@ -16,7 +16,7 @@ function intern(list){const r=S.internal(list,U).filter(x=>x.r);const xs=r.map(x
  return {n,tok:mean(t),hc:mean(xs),sd:sd(xs),bar:mean(xs)+tq(n-1)*sd(xs)*Math.sqrt(1+1/n),r05:r.filter(x=>x.r.p<=.05).map(x=>x.id),r10:r.filter(x=>x.r.p<=.1).map(x=>x.id),per:r.map(x=>[x.id,tok(x.id),x.r.x,x.r.p])}}
 function rej(tests,ref){let a=0,b=0,hs=[];for(const u of tests){const r=S.testVs(U[u],ref,U);if(r.p<=.05)a++;if(r.p<=.1)b++;hs.push(r.x)}return {a,b,n:tests.length,hc:mean(hs)}}
 const L={S,U,C,tok,split,rule,mean,sd,testable,intern,rej,tq};
-console.log('== Paper corpora: original vs split (>=1500 tokens: 3 pieces, 1000-1499: 2) ==');
+console.log('== Paper corpora: original vs split (>=1000 tokens: 2 pieces) ==');
 const keys=['D','DtrH','DD','P','SucNar'],others=['GenJ','GenE','ExNar'];
 const SP={};for(const k of keys)SP[k]=L.rule(C[k]);
 const f=(x,d=2)=>x.toFixed(d);
