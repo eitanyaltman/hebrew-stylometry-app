@@ -20,6 +20,7 @@ dt{font-weight:600;margin-top:16px}dd{margin:4px 0 0 0}ol{padding-left:20px}li{m
 <ol>
 <li><a href="validation.html"><b>How closely does this app reproduce the paper?</b></a> Token counts, dictionary sizes and the paper's Table 1, chapter by chapter, with the differences we can and cannot explain.</li>
 <li><a href="consistency.html"><b>What makes a good corpus?</b></a> What mean HC, SD and internal rejections say (and don't say) about whether a corpus hangs together; the internal rejection paradox; why the paper's P* is distinctive but loose.</li>
+<li><a href="unit-size.html"><b>How unit size changes the results.</b></a> Why a reference with long units is lenient, what a few very long chapters do to D*, DtrH* and the succession narrative, and how to read a long or short unit's test.</li>
 </ol>
 
 <h2>Questions</h2>
@@ -35,6 +36,9 @@ dt{font-weight:600;margin-top:16px}dd{margin:4px 0 0 0}ol{padding-left:20px}li{m
 
 <dt>What is a Ground Truth Corpus (GTC)?</dt>
 <dd>The paper's term for a reference corpus whose authorship is taken as known. In the app, any corpus can be ticked as a GTC once it has at least 5 testable units, 5,000 tokens and 250 tokens per unit. Only GTCs are used as references: they are the columns in the comparison tables and the rows in the unit test. Every corpus, GTC or not, gets the internal consistency, compare and HC discrepancy tests.</dd>
+
+<dt>Does unit size matter when comparing corpora?</dt>
+<dd>Yes, a lot. A unit is judged against the HC range of the reference's own units, and HC grows with length. So a test unit longer than the reference's units tends to be rejected, a shorter one tends to pass, and a reference built from long units is lenient. Keep average unit size around 600–700 tokens on both sides; the app warns outside 585–715. <a href="unit-size.html">Validation note 3</a> has the measurements.</dd>
 
 <dt>How do I tell whether my corpus is consistent enough to be a GTC?</dt>
 <dd>Run internal consistency and read the "This corpus beside the GTCs" table: compare mean HC with the other GTCs, reading it beside mean tokens per unit, because HC rises with unit size. Don't judge by how many of its own units it rejects. <a href="consistency.html">Validation note 2</a> explains why and gives a rough benchmark.</dd>

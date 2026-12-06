@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Validation note 3: unit size</title>
+<style>
+:root{color-scheme:light dark;--bg:#fcfcfb;--fg:#0b0b0b;--mut:#52514e;--bd:#d6d5d0;--ac:#1f5fbf;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--fl:#fde7e0}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1a19;--fg:#f0efec;--mut:#c3c2b7;--bd:#444;--ac:#6ea8ff;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--fl:#4a2a20}}
+body{margin:0 auto;padding:12px 14px 40px;max-width:1040px;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif}
+h1{font-size:20px}h2{font-size:16px;margin-top:28px}a{color:var(--ac)}.m{color:var(--mut);font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--bd);padding:3px 6px;text-align:left}th{font-weight:600}.n{text-align:right;font-variant-numeric:tabular-nums}.pp{color:var(--mut)}td.fl{background:var(--fl)}.t{overflow-x:auto}
+.pl{display:flex;flex-wrap:wrap;gap:8px}figure{margin:0;flex:1 1 300px}svg{width:100%;height:auto;display:block}
+.gr{stroke:var(--bd);stroke-width:1}.dg{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:4 3}.th{stroke:var(--mut);stroke-width:1;opacity:.5}.tk,.ax{fill:var(--mut);font-size:10px}.ax{font-size:11px}
+.pt{stroke:var(--bg);stroke-width:2;paint-order:stroke;opacity:.92}.pt:hover,.pt:focus{opacity:1;stroke:var(--fg);stroke-width:1.5;outline:none}.pt.D{fill:var(--s1)}.pt.DtrH{fill:var(--s2)}.pt.P{fill:var(--s3)}
+.lg{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0}.lg svg{width:14px;height:14px;display:inline;vertical-align:-2px}.lg .D{fill:var(--s1)}.lg .DtrH{fill:var(--s2)}.lg .P{fill:var(--s3)}
+
+dt{font-weight:600;margin-top:16px}dd{margin:4px 0 0 0}ol{padding-left:20px}li{margin:6px 0}
+</style>
+<style>.ch{color:var(--mut)}td.up{font-weight:600}</style></head><body>
+<p><a href="faq.html">&larr; FAQ and validation notes</a> · <a href="index.html">the app</a></p>
+<h1>Validation note 3: how unit size changes the results</h1>
+<p class="m">Hand-written, 2026-12-05. All features, raw p-values (no size adjustment), the app's built-in corpora. Every number here except one marked table can be reproduced with <code>node tools/unit-size-notes.js</code>. The splitting of long chapters described below is an experiment for this note; the built-in D*, DtrH*, P* and succession narrative are unchanged.</p>
+
+<h2>In short</h2>
+<ul>
+<li>HC grows with the length of the unit being tested, about 1.47 points per 1,000 tokens (<a href="consistency.html">note 2</a>). A text is judged against the HC range of the reference corpus's own units. So what matters is the <b>size of the test unit compared with the reference's typical unit</b>.</li>
+<li>A test unit much longer than the reference's units tends to be rejected. A much shorter one tends to pass everything.</li>
+<li>A reference whose units are long has a high bar and is <b>lenient</b>. The same verses cut into shorter units make a stricter reference, even though the word counts are identical.</li>
+<li>In a corpus built from whole chapters, one or two very long chapters can set the bar for the whole corpus. In D*, Deut 28 alone moves the 0.05 bar from 4.03 to 4.74. Splitting those chapters also stops them being flagged as misfits in the internal test.</li>
+<li>For a single unit, length is a handicap against every reference at once. A long unit that still wins clearly tells you more than a short unit that passes everything.</li>
+<li>The app warns when a corpus averages outside 585–715 tokens per unit (650 ± 10%). The p-values themselves are never size-corrected.</li>
+</ul>
+
+<h2>1. Why the reference's unit size sets its bar</h2>
+<p>To test a unit against a corpus, the app scores each of the corpus's own units against the rest of the corpus (leave-one-out). It then asks whether the test unit's HC is unusually high compared with those scores. The 0.05 bar is roughly mean + 1.8–2 × SD of those scores. Long units score high, so a corpus made of long units has a high mean, often a wider SD, and a higher bar. Nothing about the authorship has changed; the yardstick has moved.</p>
+
+<h3>Same verses, four cuts: Gen-J(B) as the reference</h3>
+<p>The 803 Gen-J(B) verses were cut in story order into equal-token units of about 450, 650, 850 and 1,100 tokens. The test units are the same in every row: 94 units from the other GTCs, with the paper corpora's long chapters split as in section 2. Because the verses are the same, each test unit's HC against Gen-J(B) is identical in every row. Only the bar changes.</p>
+<div class="t"><table>
+<tr><th>Gen-J(B) cut to</th><th class="n">units</th><th class="n">mean HC</th><th class="n">SD</th><th class="n">0.05 bar</th><th class="n">D* (11)</th><th class="n">DtrH* (23)</th><th class="n">P* (23)</th><th class="n">2Sam9-1K2 (18)</th><th class="n">Gen-E(B) (9)</th><th class="n">Exod(NP) (10)</th><th class="n">all 94</th></tr>
+<tr><td>452 tokens</td><td class="n">39</td><td class="n">2.52</td><td class="n">0.65</td><td class="n">3.62</td><td class="n">9 / 10</td><td class="n">15 / 19</td><td class="n">22 / 23</td><td class="n">4 / 8</td><td class="n">2 / 2</td><td class="n">3 / 3</td><td class="n"><b>55</b> / 65</td></tr>
+<tr><td>653 tokens</td><td class="n">27</td><td class="n">3.03</td><td class="n">0.62</td><td class="n">4.10</td><td class="n">6 / 8</td><td class="n">9 / 11</td><td class="n">21 / 21</td><td class="n">0 / 1</td><td class="n">2 / 2</td><td class="n">0 / 0</td><td class="n"><b>38</b> / 43</td></tr>
+<tr><td>840 tokens</td><td class="n">21</td><td class="n">3.42</td><td class="n">0.69</td><td class="n">4.64</td><td class="n">3 / 5</td><td class="n">5 / 6</td><td class="n">19 / 20</td><td class="n">0 / 0</td><td class="n">2 / 2</td><td class="n">0 / 0</td><td class="n"><b>29</b> / 33</td></tr>
+<tr><td>1,102 tokens</td><td class="n">16</td><td class="n">3.86</td><td class="n">0.70</td><td class="n">5.12</td><td class="n">1 / 3</td><td class="n">3 / 3</td><td class="n">16 / 19</td><td class="n">0 / 0</td><td class="n">1 / 1</td><td class="n">0 / 0</td><td class="n"><b>21</b> / 26</td></tr>
+</table></div>
+<p class="m">Cells: units rejected at 0.05 / at 0.10. The 653-token row uses equal-token cuts, so it differs slightly from the built-in Gen-J(B) (cut at chapter breaks; mean HC 2.98).</p>
+<p>The same material rejects 55 units when cut short and 21 when cut long. The internal numbers look equally good in every row (0–2 of its own units rejected), so nothing inside the corpus warns you.</p>
+
+<h3>The other direction: Gen-J(B) units as the test texts</h3>
+<p>Here the Gen-J(B) verses are the test units, cut to different sizes (five cut sets per size), and the references stay as built. Share of units rejected at 0.05 (measured 2026-12-04; not part of the script):</p>
+<div class="t"><table>
+<tr><th>Gen-J(B) unit size</th><th class="n">DtrH*</th><th class="n">P*</th><th class="n">D**</th><th class="n">Exod(NP)</th></tr>
+<tr><td>400</td><td class="n">0%</td><td class="n">0%</td><td class="n">1%</td><td class="n">17%</td></tr>
+<tr><td>500</td><td class="n">2%</td><td class="n">0%</td><td class="n">12%</td><td class="n">39%</td></tr>
+<tr><td>600</td><td class="n">9%</td><td class="n">6%</td><td class="n">42%</td><td class="n">54%</td></tr>
+<tr><td>700</td><td class="n">25%</td><td class="n">23%</td><td class="n">62%</td><td class="n">67%</td></tr>
+<tr><td>800</td><td class="n">40%</td><td class="n">44%</td><td class="n">80%</td><td class="n">89%</td></tr>
+</table></div>
+<p>Same verses, same references: going from 400 to 800 tokens per unit moves DtrH*'s rejection rate from 0% to 40%. Before Gen-J(B) was re-cut from 767 to 653 tokens per unit, it looked "rejected by everything" mostly for this reason.</p>
+
+<h2>2. Whole-chapter corpora with a few very long chapters</h2>
+<p>Gen-J(B), Gen-E(B) and the Exodus story are cut into even units by design, so for them unit size is a single setting (section 1). Corpora made of whole chapters are different: most chapters may be ordinary in length, with a few very long ones. These long chapters have a double effect.</p>
+<ul>
+<li>As members, they score high in the leave-one-out test and stretch the corpus's SD, which raises the bar for every text tested against the corpus.</li>
+<li>Being long, they are themselves often flagged as misfits by their own corpus, so the internal test reports a problem that is mostly length.</li>
+</ul>
+<p>To measure this, every chapter of 1,500 tokens or more was split into three pieces of equal size, and every chapter of 1,000–1,499 tokens into two, at verse boundaries. All other chapters were left whole. Chapters split:</p>
+<ul>
+<li>D*: Deut 28 (1,673) into 28:1–25, 26–51, 52–69.</li>
+<li>DtrH*: 1 Kgs 8 (1,797) into 8:1–25, 26–45, 46–66; Judg 6 (1,073); 2 Kgs 23 (1,177).</li>
+<li>D**: 2 Kgs 23 (its Deut 28 is already in two halves).</li>
+<li>P*: Exod 29 (1,071).</li>
+<li>Succession narrative: 2 Sam 13 (1,030), 2 Sam 19 (1,316), 1 Kgs 1 (1,323), 1 Kgs 2 (1,272).</li>
+</ul>
+
+<h3>Internal numbers</h3>
+<div class="t"><table>
+<tr><th>Corpus</th><th class="n">units</th><th class="n">mean tokens</th><th class="n">mean HC</th><th class="n">SD</th><th class="n">0.05 bar</th><th>own units rejected (0.05 / 0.10)</th></tr>
+<tr><td>D* as published</td><td class="n">9</td><td class="n">703</td><td class="n">2.70</td><td class="n">1.04</td><td class="n">4.74</td><td>Deut 28 (p 0.046) / same</td></tr>
+<tr><td>D* split</td><td class="n">11</td><td class="n">575</td><td class="n">2.54</td><td class="n">0.79</td><td class="n">4.03</td><td>none / none</td></tr>
+<tr><td>DtrH* as published</td><td class="n">19</td><td class="n">706</td><td class="n">3.09</td><td class="n">1.00</td><td class="n">4.87</td><td>Josh 6, 1 Kgs 8 (p 0.005) / same</td></tr>
+<tr><td>DtrH* split</td><td class="n">23</td><td class="n">583</td><td class="n">2.87</td><td class="n">0.76</td><td class="n">4.21</td><td>Josh 6 / Josh 6, 1 Kgs 8:26–45 (p 0.085)</td></tr>
+<tr><td>D** as built</td><td class="n">25</td><td class="n">613</td><td class="n">2.94</td><td class="n">0.91</td><td class="n">4.53</td><td>none / 2 Kgs 22, 2 Kgs 23</td></tr>
+<tr><td>D** split</td><td class="n">26</td><td class="n">590</td><td class="n">2.91</td><td class="n">0.88</td><td class="n">4.45</td><td>none / 2 Sam 7, 2 Kgs 22, 2 Kgs 23:1–17</td></tr>
+<tr><td>P* as published</td><td class="n">22</td><td class="n">662</td><td class="n">4.22</td><td class="n">1.09</td><td class="n">6.13</td><td>Exod 16, 28 / + Lev 4</td></tr>
+<tr><td>P* split</td><td class="n">23</td><td class="n">633</td><td class="n">4.14</td><td class="n">1.11</td><td class="n">6.09</td><td>same</td></tr>
+<tr><td>Succession narrative as built</td><td class="n">14</td><td class="n">878</td><td class="n">2.88</td><td class="n">0.73</td><td class="n">4.22</td><td>none / 2 Sam 13</td></tr>
+<tr><td>Succession narrative split</td><td class="n">18</td><td class="n">683</td><td class="n">2.58</td><td class="n">0.85</td><td class="n">4.09</td><td>none / 2 Sam 13:1–19</td></tr>
+</table></div>
+<p>Four points stand out:</p>
+<ul>
+<li><b>D* and DtrH*: one chapter sets the bar.</b> Splitting a single chapter (Deut 28) lowers D*'s SD from 1.04 to 0.79 and its bar from 4.74 to 4.03. DtrH* moves almost as much, mostly because of 1 Kgs 8.</li>
+<li><b>False internal rejections go away.</b> As whole chapters, Deut 28 and 1 Kgs 8 are rejected by their own corpora. As pieces, all three parts of Deut 28 fit D* (p 0.28–0.71), and two of the three parts of 1 Kgs 8 fit DtrH* easily (0.60, 0.68). The middle part (8:26–45, inside Solomon's prayer) stays borderline (p 0.085), so not every flag is length.</li>
+<li><b>The succession narrative works the other way.</b> Its SD goes up (0.73 to 0.85) because its long chapters were not its outliers. Its bar still drops, because the mean falls more.</li>
+<li><b>P* barely moves.</b> Its one long chapter (Exod 29) is only just over 1,000 tokens and already fit well.</li>
+</ul>
+
+<h3>As a reference: how many units of other corpora each version rejects</h3>
+<p>The test units are the same in both rows of each pair, with the other paper corpora in their split form, so only the reference changes. Cells: rejected at 0.05 / at 0.10.</p>
+<div class="t"><table>
+<tr><th>Reference</th><th class="n">Gen-J(B) (27)</th><th class="n">Gen-E(B) (9)</th><th class="n">Exod(NP) (10)</th><th class="n">2Sam9-1K2 (18)</th><th class="n">P* (23)</th><th class="n">DtrH* (23)</th><th class="n">D* (11)</th></tr>
+<tr><td>D* as published</td><td class="n">7 / 21</td><td class="n">3 / 4</td><td class="n">1 / 3</td><td class="n">3 / 8</td><td class="n">17 / 21</td><td class="n">1 / 5</td><td class="n ch">–</td></tr>
+<tr><td>D* split</td><td class="n up">25 / 26</td><td class="n">4 / 8</td><td class="n">5 / 7</td><td class="n up">12 / 15</td><td class="n">22 / 22</td><td class="n up">8 / 9</td><td class="n ch">–</td></tr>
+<tr><td>DtrH* as published</td><td class="n">6 / 14</td><td class="n">2 / 3</td><td class="n">0 / 0</td><td class="n">0 / 2</td><td class="n">19 / 21</td><td class="n ch">–</td><td class="n">2 / 2</td></tr>
+<tr><td>DtrH* split</td><td class="n up">17 / 21</td><td class="n">5 / 6</td><td class="n">1 / 2</td><td class="n">4 / 6</td><td class="n">21 / 21</td><td class="n ch">–</td><td class="n">2 / 4</td></tr>
+<tr><td>D** as built</td><td class="n">15 / 21</td><td class="n">3 / 4</td><td class="n">0 / 3</td><td class="n">5 / 8</td><td class="n">21 / 21</td><td class="n ch">–</td><td class="n ch">–</td></tr>
+<tr><td>D** split</td><td class="n">18 / 22</td><td class="n">4 / 5</td><td class="n">0 / 3</td><td class="n">6 / 9</td><td class="n">21 / 21</td><td class="n ch">–</td><td class="n ch">–</td></tr>
+<tr><td>P* as published</td><td class="n">4 / 9</td><td class="n">2 / 3</td><td class="n">0 / 1</td><td class="n">4 / 5</td><td class="n ch">–</td><td class="n">0 / 3</td><td class="n">1 / 3</td></tr>
+<tr><td>P* split</td><td class="n">5 / 9</td><td class="n">2 / 4</td><td class="n">0 / 1</td><td class="n">4 / 5</td><td class="n ch">–</td><td class="n">0 / 3</td><td class="n">1 / 6</td></tr>
+<tr><td>Succession narrative as built</td><td class="n">10 / 16</td><td class="n">3 / 5</td><td class="n">2 / 4</td><td class="n ch">–</td><td class="n">21 / 22</td><td class="n">9 / 12</td><td class="n">9 / 9</td></tr>
+<tr><td>Succession narrative split</td><td class="n">11 / 21</td><td class="n">3 / 5</td><td class="n">3 / 5</td><td class="n ch">–</td><td class="n">21 / 23</td><td class="n">9 / 15</td><td class="n">9 / 11</td></tr>
+</table></div>
+<p>The as-published D* lets through all but 7 of 27 Gen-J(B) units at 0.05; split, it rejects 25. Nothing about Gen-J(B) changed. A reference with a few oversized units is more permissive than the same reference cut to a size comparable with what it is judging.</p>
+<p><b>Cautions.</b> These cautions keep the result from being read as "the split version is the true one":</p>
+<ul>
+<li>The split D* averages 575 tokens, below Gen-J(B)'s 653, so part of its new strictness is the reverse size effect. A two-way split of Deut 28 (about 837 tokens each, as in D**) would land between the two.</li>
+<li>D* has only 9–11 units, so its bar is fragile; one unit can move it a long way.</li>
+<li>There is no ground truth for whether a Gen-J(B) unit "should" be rejected by D*. What the split shows is that the as-published bar was set largely by one chapter's length.</li>
+</ul>
+
+<h3>Does splitting make everything fit? No.</h3>
+<p>Splitting removes rejections that come from length and keeps rejections that come from content. Number of the eight GTCs (in split form) that reject at 0.05:</p>
+<div class="t"><table>
+<tr><th>Chapter</th><th class="n">tokens</th><th class="n">whole</th><th>pieces</th></tr>
+<tr><td>2 Sam 19</td><td class="n">1,316</td><td class="n">5</td><td>1, 0</td></tr>
+<tr><td>1 Kgs 2</td><td class="n">1,272</td><td class="n">5</td><td>0, 0</td></tr>
+<tr><td>Judg 6</td><td class="n">1,073</td><td class="n">3</td><td>0, 1</td></tr>
+<tr><td>1 Kgs 8</td><td class="n">1,797</td><td class="n">8</td><td>2, 4, 3</td></tr>
+<tr><td>Deut 28</td><td class="n">1,673</td><td class="n">8</td><td>4, 7, 3</td></tr>
+<tr><td>2 Kgs 23</td><td class="n">1,177</td><td class="n">5</td><td>5, 0</td></tr>
+<tr><td>Exod 29</td><td class="n">1,071</td><td class="n">7</td><td>7, 7</td></tr>
+</table></div>
+<p>Exod 29's pieces are still rejected by every non-P reference, and the curses of Deut 28:26–51 by seven of eight. 2 Kgs 23 splits into a distinctive first half (Josiah's reform, 23:1–17) and an ordinary second half. Splitting shows where the oddity sits; it does not erase it.</p>
+
+<h3>The paper's own test</h3>
+<p>Testing the paper's 50 chapters whole against D*, DtrH* and P*, attribution is 41/50 correct with the published corpora and 41/50 with the split ones. Exod 16 is gained, 2 Kgs 23 is lost, and Deut 18 moves from one wrong answer to another. So splitting does not degrade the paper's main result, but it does not improve it either. The app's validation page (<a href="validation.html">note 1</a>) always uses the corpora as published.</p>
+
+<h2>3. Single units: power against size mismatch</h2>
+<p>A single long unit carries more words, so the test has more power to see a difference. But the unit also scores higher HC against <i>every</i> reference whose units are shorter. That is a handicap that looks like rejection. A short unit is the opposite: low power and low HC, so it tends to pass everything. This changes how to read a result:</p>
+<ul>
+<li><b>A long unit that still wins clearly is strong evidence.</b> The winning corpus had to overcome the same size handicap as the losers. 1 Kgs 20 (1,196 tokens, in no corpus) gets p 0.248 against the succession narrative. Every other GTC is at 0.022 or below, and 7 of 8 reject it. Deut 4 (1,290, in no corpus) gets 0.676 against D** and 0.517 against DtrH*, while P*, Gen-J(B), Gen-E(B), the Exodus story and the succession narrative all reject it (p ≤ 0.007). A modest top p with a large gap to the rest says more than a high p alone.</li>
+<li><b>A short unit with a high p everywhere says little.</b> Josh 5 (448 tokens) gets 0.965 against DtrH* (its own corpus, leave-one-out). But it also gets 0.580 against P*, 0.488 against both Gen-J(B) and the Exodus story, and 0.362 against the succession narrative. Josh 23 (518) is above 0.3 against seven of eight GTCs. Exod 31 (362) gets 0.994 against P* but also 0.502 against DtrH*. The "winner" is real only in the sense of being the largest p; the test did not discriminate.</li>
+<li><b>A long unit that loses may be mixed, or may just be long.</b> Deut 28 whole is rejected even by its own corpus (p 0.046) and by all seven others; 1 Kgs 8 whole is rejected by everything, including DtrH* (0.005). Their pieces mostly fit (section 2). Long chapters are also more likely to contain material from more than one hand, so a long unit's failure is hard to interpret.</li>
+</ul>
+<p>Rule of thumb: for one unit, read the gap between the best and second-best p and how many references reject it, beside the unit's size compared with theirs. Units of about 600–700 tokens, similar to the reference corpora's units, are the compromise between power and a fair size match. Very long chapters are worth splitting at a sensible break before testing.</p>
+
+<h2>4. What the app does about it</h2>
+<ul>
+<li>Compare to other corpora shows each reference's mean tokens per unit and a red warning when this corpus or a shown reference averages outside 585–715 tokens (650 ± 10%). The Corpus builder shows the same check live, and a red banner if a ticked GTC averages over 725.</li>
+<li>The p-values are always raw. The "adjusted to 600 tokens" HC shown in internal consistency and the plots moves the displayed values only. It does not correct rejections, and a simple shift underestimates the effect measured in section 1.</li>
+<li>The built-in paper corpora (D*, DtrH*, P*) stay as published so the app can be checked against the paper. D** already holds Deut 28 as two halves. A split version of a paper corpus would be a separate, labelled corpus, and its p-values would no longer be directly comparable with the paper's.</li>
+</ul>
+<p class="m">Limits: one feature set, one size slope; the long-chapter split rule (3 pieces at 1,500 tokens or more, 2 pieces at 1,000–1,499) is a convenience, not an optimum; pieces were cut by token count at verse boundaries, not at literary breaks.</p>
+</body></html>
