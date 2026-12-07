@@ -779,7 +779,7 @@
   },
   "ExNar": {
    "name": "Exodus story (Exod 1–14, non-P verses)",
-   "short": "Exod(NP)",
+   "short": "Exod 1-14(NP)",
    "notes": "Non-priestly narrative of Exodus 1–14, cut into 10 units of about 620 tokens at verse boundaries (608–630), in story order. Ends at the crossing of the sea (Exod 14), since Exod 1–15 is widely read as a complete unit with the Song of the Sea as its climax; the Song itself (Exod 15) is ancient poetry and is left out, and so is the wilderness material that follows (15:22–18:27; removed 2026-12-04 at the owner's request). Left out: the P verses listed in the paper's own P auxiliary text (Exod 1:1-4, 7, 13-14; 2:23-25; 7:1-13, 19-22; 8:1-3, 11-15; 9:8-12; 11:9-10; 12:40-42; 13:20; 14:1-4, 8-10, 15-18, 21-23, 27-29), plus standard P verses that list leaves out because they are law rather than narration or are minor: 1:5; 12:1-20, 28, 43-51; 13:1-2; 14:26. Whole chapter left out: 6 (a P* chapter). Verse numbers follow the Hebrew text (Exod 8:1 Hebrew = 8:5 English). Kept although debated: 12:24-27a (a catechetical passage often read as late or Deuteronomistic-style, not P).",
    "units": [
     "ExNar.01",
