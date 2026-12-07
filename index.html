@@ -17,7 +17,7 @@ button.on{background:var(--on);font-weight:600}
 input,textarea{background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:4px;font:inherit;width:100%;box-sizing:border-box;margin:2px 0}
 input[type=checkbox],input[type=file]{width:auto}
 select{background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:4px;font:inherit;padding:1px 4px}
-details.dd{position:relative}details.dd>summary{cursor:pointer;border:1px solid var(--bd);border-radius:4px;padding:1px 8px;background:var(--bg);color:var(--ac);list-style:none}details.dd>summary::-webkit-details-marker{display:none}details.dd>summary::after{content:' ▾'}details.dd[open]>summary::after{content:' ▴'}.ddp{position:absolute;z-index:20;top:100%;left:0;margin-top:2px;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px 8px;min-width:300px;max-width:min(560px,90vw);max-height:340px;overflow:auto;box-shadow:0 4px 12px rgba(0,0,0,.25)}.ddp .r{gap:6px;font-size:13px}@media(max-width:600px){.ddp{position:fixed;left:8px;right:8px;top:auto;min-width:0;max-width:none}}
+details.dd{position:relative}details.dd>summary{cursor:pointer;border:1px solid var(--bd);border-radius:4px;padding:1px 8px;background:var(--bg);color:var(--ac);list-style:none}details.dd>summary::-webkit-details-marker{display:none}details.dd>summary::after{content:' ▾'}details.dd[open]>summary::after{content:' ▴'}.ddp{position:absolute;z-index:20;top:100%;left:0;margin-top:2px;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px 8px;min-width:300px;max-width:min(560px,90vw);max-height:340px;overflow:auto;box-shadow:0 4px 12px rgba(0,0,0,.25)}.ddp .r{gap:6px;font-size:13px}@media(max-width:600px){.ddp{position:static;min-width:0;max-width:none;margin-top:4px}details.dd[open]{flex-basis:100%}}
 .tg{display:inline-flex;gap:0;margin:4px 0}.tg button{border-radius:0}.tg button:first-child{border-radius:4px 0 0 4px}.tg button:last-child{border-radius:0 4px 4px 0}
 .t{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--bd);padding:3px 6px;text-align:left}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--wn)}td.b2{background:rgba(170,20,20,.62)}td.b3{background:rgba(225,60,50,.40)}td.b4{background:rgba(245,140,30,.38)}td.b6{background:rgba(40,160,90,.20)}td.b7{background:rgba(40,160,90,.42)}.lg2 span{display:inline-block;padding:1px 6px;margin:0 2px 2px 0;border-radius:3px;font-size:11px}td.hl,th.hl{background:var(--on);font-weight:600}th.ib{background:color-mix(in srgb,var(--s3) 16%,transparent);border-top:3px solid var(--s3);font-weight:600;font-size:12px;text-align:center}td.hl.warn{color:var(--wn)}td.top{font-weight:700;box-shadow:inset 0 0 0 2px var(--ok)}tr.sm td{border-top:2px solid var(--bd)}tr.sm~tr.sm td{border-top:1px solid var(--bd)}
@@ -473,11 +473,11 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(d.hxa!==undefined){const j=+d.hxa,old=HX.axes[j],nw=t.value;HX.axes[j]=nw;if(HX.also&&old&&HX.also.has(old)&&!HX.axes.includes(old)){HX.also.delete(old);if(nw)HX.also.add(nw)}else if(HX.also&&nw)HX.also.add(nw);HX.open=false;hcDisc(d.id)}
  else if(d.hxc!==undefined){t.checked?HX.also.add(d.hxc):HX.also.delete(d.hxc);HX.open=true;hcDisc(d.id)}
  else if(d.hxe!==undefined){HX.ell=t.checked;HX.open=false;hcDisc(d.id)}
- else if(d.dwv!==undefined){DW.vs=t.value;DW.all={v:false,o:false};runDist(d.id)}
+ else if(d.dwk!==undefined){t.checked?DW.off.delete(d.dwk):DW.off.add(d.dwk);dwSave();DW.open=true;DW.all={v:false,o:false};runDist(d.id)}
  else if(d.dwc!==undefined){DW.cls=t.value;dwDraw()}
  else if(d.cmpk!==undefined){t.checked?HIDE.delete(d.cmpk):HIDE.add(d.cmpk);try{LS&&LS.setItem('stylo-hide',JSON.stringify([...HIDE]))}catch(x){}CMPOPEN=true;compareCorpus(d.id)}});
 document.addEventListener('click',e=>{document.querySelectorAll('details.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
-document.addEventListener('toggle',e=>{if(e.target.id==='hxd')HX.open=e.target.open;if(e.target.id==='cmpd')CMPOPEN=e.target.open},true);
+document.addEventListener('toggle',e=>{if(e.target.id==='hxd')HX.open=e.target.open;if(e.target.id==='cmpd')CMPOPEN=e.target.open;if(e.target.id==='dwd')DW.open=e.target.open},true);
 $('#pk').addEventListener('change',e=>{const k=e.target.dataset.v;if(!k)return;e.target.checked?pick.add(k):pick.delete(k);updPick()});
 function updPick(){const bc={},cc={};for(const s of pick){const m=/^(\w+) (\d+):/.exec(s);bc[m[1]]=(bc[m[1]]||0)+1;const k=m[1]+' '+m[2];cc[k]=(cc[k]||0)+1}
  document.querySelectorAll('#pk details').forEach(d=>{const b=d.dataset.pb,c=d.dataset.pc,n=c?cc[b+' '+c]||0:bc[b]||0,s=d.querySelector(':scope>summary .sc');if(s)s.textContent=n?` · ${n} checked`:''});
@@ -499,6 +499,7 @@ function endEdit(){editId=null;$('#uh').innerHTML='Unit builder <span class="m">
 async function onAct(a,t){const i=t.dataset.id;
  if(a==='tab')return tab(t.dataset.t);
  if(a==='pks'){const k=t.dataset.k;PSORT=PSORT.k===k?{k,d:-PSORT.d}:{k,d:k==='lab'||k==='nnv'||k==='nnf'?1:-1};return polDraw()}
+ if(a==='dwgall'||a==='dwgnone'){const all=gk().filter(k=>k!==i);if(a==='dwgall')all.forEach(k=>DW.off.delete(k));else all.forEach(k=>DW.off.add(k));dwSave();DW.open=true;return runDist(i)}
  if(a==='dwall'){DW.all[t.dataset.s]=!DW.all[t.dataset.s];return dwDraw()}
  if(a==='pk')return runPolak(i,'c');
  if(a==='pku')return runPolak(i,'u');
@@ -511,7 +512,7 @@ async function onAct(a,t){const i=t.dataset.id;
  if(a==='ec'){const c=my.corpora[i];editC=i;$('#cn').value=c.name;$('#cs').value=c.short||'';$('#cnote').value=c.notes||'';selC.clear();c.units.forEach(x=>selC.add(x));$('#cm').textContent='';$('#ch').innerHTML='Editing corpus <span class="m">(changes are saved over the original)</span>';$('#cx').hidden=false;$('#cb').textContent='Save changes';$('#cgtc').checked=isG(i);drawTree($('#ct'),'pick',$('#cf').value);selCount();tab('corp');return}
  if(a==='ccancel'){endCEdit();selC.clear();$('#cn').value='';$('#cs').value='';$('#cnote').value='';$('#cm').textContent='';drawTree($('#ct'),'pick',$('#cf').value);selCount();return}
  if(a==='ucancel'){endEdit();$('#un').value='';$('#ur').value='';$('#unote').value='';$('#uref').checked=false;$('#um').textContent='';return}
- if(a==='vc')viewCorpus(i);else if(a==='ic')runInternal(i);else if(a==='sp')runStrip(i);else if(a==='xc'){CMPOPEN=false;compareCorpus(i)}else if(a==='hc'){HX.open=false;hcDisc(i)}else if(a==='dw'){runDist(i)}else if(a==='vu')viewUnit(i);else if(a==='tu')testUnit(i);
+ if(a==='vc')viewCorpus(i);else if(a==='ic')runInternal(i);else if(a==='sp')runStrip(i);else if(a==='xc'){CMPOPEN=false;compareCorpus(i)}else if(a==='hc'){HX.open=false;hcDisc(i)}else if(a==='dw'){DW.open=false;runDist(i)}else if(a==='vu')viewUnit(i);else if(a==='tu')testUnit(i);
  else if(a==='hb'){$('#ix').innerHTML='';await hebrewInto($('#ix'),U[i].ranges)}
 else if(a==='du'){const users=Object.keys(my.corpora).filter(k=>my.corpora[k].units.includes(i)).map(k=>my.corpora[k].name);
   if(users.length)return show(`<span class="bad">Cannot delete "${esc(U[i].name)}": it is part of ${users.map(esc).join(', ')}. Remove it from those first.</span>`);
@@ -553,26 +554,28 @@ function whyClose(){$('#wx').hidden=true;WX=null}
 /* Distinctive words: this corpus pooled into one text and compared word by word with another GTC, or with all other GTCs pooled
    (the paper's corpus-vs-corpus HC discrepancy, Definition S3, and its Fig. 3). Verbs first, other parts of speech below.
    Part of speech per lemma from data/featpos.json (tools/build-featpos.js, Open Scriptures morphology); display only. */
-let FPOS=null,fposP=null;const DW={id:null,vs:'*',all:{v:false,o:false},cls:'all',r:null},DWC={};
+let FPOS=null,fposP=null;const DW={id:null,off:new Set(),open:false,all:{v:false,o:false},cls:'all',r:null},DWC={};try{const x=LS&&LS.getItem('stylo-dwoff');if(x)JSON.parse(x).forEach(k=>DW.off.add(k))}catch(e){}
+const dwSave=()=>{try{LS&&LS.setItem('stylo-dwoff',JSON.stringify([...DW.off]))}catch(e){}},dwOth=id=>gk().filter(k=>k!==id&&!DW.off.has(k));
 function loadPos(){return FPOS?Promise.resolve(FPOS):fposP||(fposP=fetch('data/featpos.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status+' fetching data/featpos.json');return r.json()}).then(j=>FPOS=j.pos).catch(e=>{fposP=null;throw e}))}
 const POSN={V:'verb',N:'noun',A:'adjective',R:'preposition',C:'conjunction',D:'adverb',T:'particle',P:'pronoun',S:'pronoun suffix',NP:'proper name','?':''},PFXP={b:'R',k:'R',l:'R',m:'R',c:'C',d:'T',i:'T',s:'T'};
 function fpos(f){if(PFXP[f])return PFXP[f];if(f==='<Np>'||f==='<Ng>'||/^\d+\+$/.test(f))return 'NP';if(/^\[Sp/.test(f))return 'S';return FPOS&&FPOS[f]||'?'}
 const DCLS={all:['All other parts of speech',p=>p!=='V'],na:['Nouns and adjectives',p=>p==='N'||p==='A'],fn:['Function words (prepositions, conjunctions, particles, adverbs, pronouns, prefix letters)',p=>['R','C','T','D','P'].includes(p)],ns:['Proper names and pronoun suffixes',p=>p==='NP'||p==='S']};
 async function runDist(id){$('#ix').innerHTML='<h3 style="font-size:14px;margin:8px 0 2px">Distinctive words</h3><div id="dwx" class="m">Working…</div>';
- if(DW.id!==id){DW.id=id;DW.vs='*';DW.all={v:false,o:false}}
- const others=gk().filter(k=>k!==id);if(DW.vs!=='*'&&!others.includes(DW.vs))DW.vs='*';
- if(!others.length){$('#dwx').innerHTML='<span class="bad">There is no other GTC to compare with.</span>';return}
+ if(DW.id!==id){DW.id=id;DW.all={v:false,o:false}}
+ if(!gk().some(k=>k!==id)){$('#dwx').innerHTML='<span class="bad">There is no other GTC to compare with.</span>';return}
  try{await loadPos()}catch(e){}
  if(!LEX)loadLex().then(()=>{if(DW.id===id&&$('#dwx'))dwDraw()}).catch(()=>{});
- setTimeout(()=>{try{dwCompute();dwDraw()}catch(e){$('#dwx').innerHTML='<span class="bad">'+esc(e.message)+'</span>'}},20)}
-function dwCompute(){const id=DW.id,key=MASKED+'|'+id+'|'+DW.vs+'|'+C[id].units.join(',');if(DWC[key]){DW.r=DWC[key];return}
- const oth=DW.vs==='*'?gk().filter(k=>k!==id):[DW.vs],aIds=C[id].units.filter(i=>U[i]),bIds=[...new Set(oth.flatMap(k=>C[k].units.filter(i=>U[i])))];
+ setTimeout(()=>{try{dwCompute();dwDraw()}catch(e){$('#dwx').innerHTML=dwPick(id)+'<p class="bad">'+esc(e.message)+'</p>'}},20)}
+function dwPick(id){const all=gk().filter(k=>k!==id),n=all.filter(k=>!DW.off.has(k)).length;
+ return `<div class="bar" style="margin:6px 0">Compare ${esc(shortName(id))} with <details class="dd" id="dwd"${DW.open?' open':''}><summary>${n===all.length?'All '+n+' other GTCs':n+' of '+all.length+' other GTCs'}</summary><div class="ddp"><div class="ctl"><button data-a="dwgall" data-id="${esc(id)}">All</button> <button data-a="dwgnone" data-id="${esc(id)}">None</button></div>${all.map(k=>`<label class="r" style="justify-content:flex-start"><input type="checkbox" data-dwk="${esc(k)}" data-id="${esc(id)}"${DW.off.has(k)?'':' checked'}> ${esc(shortName(k))} <span class="m">${esc(C[k].name)}</span></label>`).join('')}</div></details><span class="m">Ticked GTCs are pooled into one text.</span></div>`}
+function dwCompute(){DW.r=null;const id=DW.id,oth=dwOth(id),key=MASKED+'|'+id+'|'+oth.join(',')+'|'+C[id].units.join(',');if(!oth.length)throw new Error('Tick at least one GTC to compare with.');if(DWC[key]){DW.r=DWC[key];return}
+ const aIds=C[id].units.filter(i=>U[i]),bIds=[...new Set(oth.flatMap(k=>C[k].units.filter(i=>U[i])))];
  const A=Stylo.pool(aIds,U),full=Stylo.pool(bIds,U),B=Stylo.pool(bIds,U,A.vs);
  if(!B.tokens)throw new Error('Every verse of the other side is also in this corpus, so nothing is left to compare with.');
  DW.r=DWC[key]={...Stylo.pooled(A.arr,B.arr),shared:full.vs.size-B.vs.size,aV:A.vs.size,bV:B.vs.size,oth}}
-function dwDraw(){const r=DW.r,id=DW.id,el=$('#dwx');if(!r||!el)return;const F=Stylo.S.feats,nA=r.nA,nB=r.nB,tn=esc(shortName(id)),on=DW.vs==='*'?'all other GTCs':esc(shortName(DW.vs));
+function dwDraw(){const r=DW.r,id=DW.id,el=$('#dwx');if(!r||!el)return;const F=Stylo.S.feats,nA=r.nA,nB=r.nB,tn=esc(shortName(id)),all=gk().filter(k=>k!==id),on=r.oth.length===all.length?'all other GTCs':r.oth.length===1?esc(shortName(r.oth[0])):'the '+r.oth.length+' ticked GTCs';
  const sig=r.words.filter(w=>w.p<.05),V=sig.filter(w=>fpos(F[w.w])==='V'),O=sig.filter(w=>DCLS[DW.cls][1](fpos(F[w.w]))),N=25;
- const sel=`<select data-dwv data-id="${esc(id)}" style="max-width:100%"><option value="*"${DW.vs==='*'?' selected':''}>All other GTCs combined</option>${gk().filter(k=>k!==id).map(k=>`<option value="${esc(k)}"${DW.vs===k?' selected':''}>${esc(C[k].name)}</option>`).join('')}</select>`;
+
  const csel=`<select data-dwc style="max-width:100%">${Object.keys(DCLS).map(k=>`<option value="${k}"${DW.cls===k?' selected':''}>${esc(DCLS[k][0])}</option>`).join('')}</select>`;
  const tbl=(L,s,pos)=>{if(!L.length)return '<p class="m">None with p &lt; 0.05.</p>';const sh=DW.all[s]?L:L.slice(0,N),mx=Math.max(...sh.map(w=>-w.lp),1);
   const rows=sh.map((w,i)=>{const f=F[w.w],Lb=flab(f),more=w.a>w.e,len=Math.max(1,Math.round(56*(-w.lp)/mx)),pc=fpos(f);
@@ -581,8 +584,8 @@ function dwDraw(){const r=DW.r,id=DW.id,el=$('#dwx');if(!r||!el)return;const F=S
   return `<div class="t"><table><tr><th>#</th><th>Lemma</th><th>Gloss</th>${pos?'<th>Part of speech</th>':''}<th title="count in ${tn}">${tn}</th><th>/1000</th><th title="count in ${on}">Other</th><th>/1000</th><th>Leans toward</th><th>Word p</th></tr>${rows}</table></div>${L.length>N?`<p><button data-a="dwall" data-s="${s}">${DW.all[s]?'Show top '+N:'Show all '+L.length}</button></p>`:''}`};
  const cnt=L=>{const u=L.filter(w=>w.a>w.e).length;return `${L.length} with p &lt; 0.05: ${u} more in ${tn}, ${L.length-u} more in ${on}`};
  const sw=c=>`<svg width="12" height="12" style="vertical-align:-1px"><rect width="12" height="12" rx="2" fill="${c}"/></svg>`;
- el.className='';el.innerHTML=`<div class="bar" style="margin:6px 0">Compare ${tn} with ${sel}</div>
- <p>${tn} pooled: ${fx(nA)} tokens (${fx(r.aV)} verses) · ${on} pooled: ${fx(nB)} tokens (${fx(r.bV)} verses)${r.shared?` · ${fx(r.shared)} verses that are also in ${tn} left out of the other side`:''}. HC discrepancy of the pooled pair: <b>${r.hc.toFixed(2)}</b>, with <b>${r.k}</b> words in the HC threshold set (•) out of ${fx(r.N)} present.</p>
+ el.className='';el.innerHTML=`${dwPick(id)}
+ <p>${tn} pooled: ${fx(nA)} tokens (${fx(r.aV)} verses) · ${on} pooled${r.oth.length>1&&r.oth.length<all.length?' ('+r.oth.map(k=>esc(shortName(k))).join(', ')+')':''}: ${fx(nB)} tokens (${fx(r.bV)} verses)${r.shared?` · ${fx(r.shared)} verses that are also in ${tn} left out of the other side`:''}. HC discrepancy of the pooled pair: <b>${r.hc.toFixed(2)}</b>, with <b>${r.k}</b> words in the HC threshold set (•) out of ${fx(r.N)} present.</p>
  <div class="lgk"><span>${sw('var(--s1)')}More in ${tn}</span><span>${sw('var(--s2)')}More in ${on}</span><span class="m">Bar length: −log₁₀ of the word's p, scaled to the largest in each table</span></div>
  <h3 style="font-size:14px;margin:10px 0 2px">Verbs <span class="m">(${cnt(V)})</span></h3>${tbl(V,'v',false)}
  <h3 style="font-size:14px;margin:14px 0 2px">Other parts of speech <span class="m">(${cnt(O)})</span></h3><div class="bar" style="margin:4px 0">Show ${csel}</div>${tbl(O,'o',true)}
