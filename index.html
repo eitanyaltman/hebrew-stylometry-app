@@ -152,7 +152,7 @@ const show=h=>{$('#out').innerHTML=(MASKED?MASKNOTE:'')+h;$('#out').scrollIntoVi
 function viewCorpus(id){const c=C[id],ids=c.units.filter(i=>U[i]),F=new Set(),g=isG(id);let tk=0;const sm=n=>n.length>3?n.slice(0,3).concat('and '+(n.length-3)+' more.'):n;
  ids.forEach(i=>{const u=Stylo.ucount(U[i]);tk+=u.tokens;u.arr.forEach((x,j)=>{if(x>0)F.add(j)})});const e=Stylo.validate(ids,U);
  const st=g?(e.length?`<p class="bad">${sm(e).map(esc).join('<br>')}</p>`:''):`<p class="m">Not a GTC: it has the same tests as a GTC but is not a column in the comparison tables or the unit test. ${e.length?'It cannot be a GTC yet. '+sm(e).map(esc).join(' ')+' The tests still run, but with few or short units the results are less reliable (the internal test needs at least 4 testable units).':'It meets the GTC minimums; tick Ground Truth Corpus in the Corpus builder to add it as a reference.'}</p>`;
- show(`<h2>${esc(c.name)} <span class="m">(${g?'GTC':'not a GTC'})</span></h2><p>${ids.length} units (${ids.filter(i=>!U[i].ref).length} testable) · ${fx(tk)} tokens · ${fx(F.size)} distinct features</p>${st}<p class="m">${ids.map(i=>esc(U[i].name)).join(', ')}</p>${note(c)}<div class="bar"><button data-a="ic" data-id="${esc(id)}">Internal consistency</button><button data-a="sp" data-id="${esc(id)}">HC strip plot</button><button data-a="xc" data-id="${esc(id)}">Compare to other corpora</button><button data-a="hc" data-id="${esc(id)}">HC discrepancy</button><button data-a="pk" data-id="${esc(id)}">Polak style profile</button>${my.corpora[id]?`<span class="ed"><button data-a="ec" data-id="${esc(id)}">Edit custom corpus</button></span>`:''}</div><div id="ix"></div>`)}
+ show(`<h2>${esc(c.name)} <span class="m">(${g?'GTC':'not a GTC'})</span></h2><p>${ids.length} units (${ids.filter(i=>!U[i].ref).length} testable) · ${fx(tk)} tokens · ${fx(F.size)} distinct features</p>${st}<p class="m">${ids.map(i=>esc(U[i].name)).join(', ')}</p>${note(c)}<div class="bar"><button data-a="ic" data-id="${esc(id)}">Internal consistency</button><button data-a="sp" data-id="${esc(id)}">HC strip plot</button><button data-a="xc" data-id="${esc(id)}">Compare to other corpora</button><button data-a="hc" data-id="${esc(id)}">HC discrepancy</button><button data-a="dw" data-id="${esc(id)}">Distinctive words</button><button data-a="pk" data-id="${esc(id)}">Polak style profile</button>${my.corpora[id]?`<span class="ed"><button data-a="ec" data-id="${esc(id)}">Edit custom corpus</button></span>`:''}</div><div id="ix"></div>`)}
 const INTC={};
 const SZ=1.47,CAP=[400,1000]; // HC points per 1,000 tokens per unit, measured in validation note 2 (consistency.html) on units of 400-1,000 tokens; sizes outside that range are capped to it
 const adjHC=(x,t)=>x-SZ*(Math.max(CAP[0],Math.min(CAP[1],t))-600)/1000;
@@ -473,6 +473,8 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(d.hxa!==undefined){const j=+d.hxa,old=HX.axes[j],nw=t.value;HX.axes[j]=nw;if(HX.also&&old&&HX.also.has(old)&&!HX.axes.includes(old)){HX.also.delete(old);if(nw)HX.also.add(nw)}else if(HX.also&&nw)HX.also.add(nw);HX.open=false;hcDisc(d.id)}
  else if(d.hxc!==undefined){t.checked?HX.also.add(d.hxc):HX.also.delete(d.hxc);HX.open=true;hcDisc(d.id)}
  else if(d.hxe!==undefined){HX.ell=t.checked;HX.open=false;hcDisc(d.id)}
+ else if(d.dwv!==undefined){DW.vs=t.value;DW.all={v:false,o:false};runDist(d.id)}
+ else if(d.dwc!==undefined){DW.cls=t.value;dwDraw()}
  else if(d.cmpk!==undefined){t.checked?HIDE.delete(d.cmpk):HIDE.add(d.cmpk);try{LS&&LS.setItem('stylo-hide',JSON.stringify([...HIDE]))}catch(x){}CMPOPEN=true;compareCorpus(d.id)}});
 document.addEventListener('click',e=>{document.querySelectorAll('details.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
 document.addEventListener('toggle',e=>{if(e.target.id==='hxd')HX.open=e.target.open;if(e.target.id==='cmpd')CMPOPEN=e.target.open},true);
@@ -497,6 +499,7 @@ function endEdit(){editId=null;$('#uh').innerHTML='Unit builder <span class="m">
 async function onAct(a,t){const i=t.dataset.id;
  if(a==='tab')return tab(t.dataset.t);
  if(a==='pks'){const k=t.dataset.k;PSORT=PSORT.k===k?{k,d:-PSORT.d}:{k,d:k==='lab'||k==='nnv'||k==='nnf'?1:-1};return polDraw()}
+ if(a==='dwall'){DW.all[t.dataset.s]=!DW.all[t.dataset.s];return dwDraw()}
  if(a==='pk')return runPolak(i,'c');
  if(a==='pku')return runPolak(i,'u');
  if(a==='spm'){STRIPMODE=t.dataset.m;return stripChart(t.dataset.id)}
@@ -508,7 +511,7 @@ async function onAct(a,t){const i=t.dataset.id;
  if(a==='ec'){const c=my.corpora[i];editC=i;$('#cn').value=c.name;$('#cs').value=c.short||'';$('#cnote').value=c.notes||'';selC.clear();c.units.forEach(x=>selC.add(x));$('#cm').textContent='';$('#ch').innerHTML='Editing corpus <span class="m">(changes are saved over the original)</span>';$('#cx').hidden=false;$('#cb').textContent='Save changes';$('#cgtc').checked=isG(i);drawTree($('#ct'),'pick',$('#cf').value);selCount();tab('corp');return}
  if(a==='ccancel'){endCEdit();selC.clear();$('#cn').value='';$('#cs').value='';$('#cnote').value='';$('#cm').textContent='';drawTree($('#ct'),'pick',$('#cf').value);selCount();return}
  if(a==='ucancel'){endEdit();$('#un').value='';$('#ur').value='';$('#unote').value='';$('#uref').checked=false;$('#um').textContent='';return}
- if(a==='vc')viewCorpus(i);else if(a==='ic')runInternal(i);else if(a==='sp')runStrip(i);else if(a==='xc'){CMPOPEN=false;compareCorpus(i)}else if(a==='hc'){HX.open=false;hcDisc(i)}else if(a==='vu')viewUnit(i);else if(a==='tu')testUnit(i);
+ if(a==='vc')viewCorpus(i);else if(a==='ic')runInternal(i);else if(a==='sp')runStrip(i);else if(a==='xc'){CMPOPEN=false;compareCorpus(i)}else if(a==='hc'){HX.open=false;hcDisc(i)}else if(a==='dw'){runDist(i)}else if(a==='vu')viewUnit(i);else if(a==='tu')testUnit(i);
  else if(a==='hb'){$('#ix').innerHTML='';await hebrewInto($('#ix'),U[i].ranges)}
 else if(a==='du'){const users=Object.keys(my.corpora).filter(k=>my.corpora[k].units.includes(i)).map(k=>my.corpora[k].name);
   if(users.length)return show(`<span class="bad">Cannot delete "${esc(U[i].name)}": it is part of ${users.map(esc).join(', ')}. Remove it from those first.</span>`);
@@ -547,6 +550,44 @@ function whyDraw(){const {e,k,label,all}=WX,r=e.r,t=(r.x-r.mean)/(r.sd*Math.sqrt
  ${e.k>25?`<p><button data-a="wxall">${all?'Show top 25':'Show all '+e.k}</button></p>`:''}
  <p class="m" id="wxl">Glosses: ${LEX?'':'loading… · '}Strong's Hebrew Dictionary via the Open Scriptures Hebrew Lexicon (CC BY). Prefix letters, pronoun suffixes, proper names and gentilics are the app's own feature codes. "Expected" is the count this text would have if the word were spread between text and corpus in proportion to their sizes (the binomial model). Word p is that word's exact binomial test. Corpus units sharing verses with this text are left out, as in the test.</p>`}
 function whyClose(){$('#wx').hidden=true;WX=null}
+/* Distinctive words: this corpus pooled into one text and compared word by word with another GTC, or with all other GTCs pooled
+   (the paper's corpus-vs-corpus HC discrepancy, Definition S3, and its Fig. 3). Verbs first, other parts of speech below.
+   Part of speech per lemma from data/featpos.json (tools/build-featpos.js, Open Scriptures morphology); display only. */
+let FPOS=null,fposP=null;const DW={id:null,vs:'*',all:{v:false,o:false},cls:'all',r:null},DWC={};
+function loadPos(){return FPOS?Promise.resolve(FPOS):fposP||(fposP=fetch('data/featpos.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status+' fetching data/featpos.json');return r.json()}).then(j=>FPOS=j.pos).catch(e=>{fposP=null;throw e}))}
+const POSN={V:'verb',N:'noun',A:'adjective',R:'preposition',C:'conjunction',D:'adverb',T:'particle',P:'pronoun',S:'pronoun suffix',NP:'proper name','?':''},PFXP={b:'R',k:'R',l:'R',m:'R',c:'C',d:'T',i:'T',s:'T'};
+function fpos(f){if(PFXP[f])return PFXP[f];if(f==='<Np>'||f==='<Ng>'||/^\d+\+$/.test(f))return 'NP';if(/^\[Sp/.test(f))return 'S';return FPOS&&FPOS[f]||'?'}
+const DCLS={all:['All other parts of speech',p=>p!=='V'],na:['Nouns and adjectives',p=>p==='N'||p==='A'],fn:['Function words (prepositions, conjunctions, particles, adverbs, pronouns, prefix letters)',p=>['R','C','T','D','P'].includes(p)],ns:['Proper names and pronoun suffixes',p=>p==='NP'||p==='S']};
+async function runDist(id){$('#ix').innerHTML='<h3 style="font-size:14px;margin:8px 0 2px">Distinctive words</h3><div id="dwx" class="m">Working…</div>';
+ if(DW.id!==id){DW.id=id;DW.vs='*';DW.all={v:false,o:false}}
+ const others=gk().filter(k=>k!==id);if(DW.vs!=='*'&&!others.includes(DW.vs))DW.vs='*';
+ if(!others.length){$('#dwx').innerHTML='<span class="bad">There is no other GTC to compare with.</span>';return}
+ try{await loadPos()}catch(e){}
+ if(!LEX)loadLex().then(()=>{if(DW.id===id&&$('#dwx'))dwDraw()}).catch(()=>{});
+ setTimeout(()=>{try{dwCompute();dwDraw()}catch(e){$('#dwx').innerHTML='<span class="bad">'+esc(e.message)+'</span>'}},20)}
+function dwCompute(){const id=DW.id,key=MASKED+'|'+id+'|'+DW.vs+'|'+C[id].units.join(',');if(DWC[key]){DW.r=DWC[key];return}
+ const oth=DW.vs==='*'?gk().filter(k=>k!==id):[DW.vs],aIds=C[id].units.filter(i=>U[i]),bIds=[...new Set(oth.flatMap(k=>C[k].units.filter(i=>U[i])))];
+ const A=Stylo.pool(aIds,U),full=Stylo.pool(bIds,U),B=Stylo.pool(bIds,U,A.vs);
+ if(!B.tokens)throw new Error('Every verse of the other side is also in this corpus, so nothing is left to compare with.');
+ DW.r=DWC[key]={...Stylo.pooled(A.arr,B.arr),shared:full.vs.size-B.vs.size,aV:A.vs.size,bV:B.vs.size,oth}}
+function dwDraw(){const r=DW.r,id=DW.id,el=$('#dwx');if(!r||!el)return;const F=Stylo.S.feats,nA=r.nA,nB=r.nB,tn=esc(shortName(id)),on=DW.vs==='*'?'all other GTCs':esc(shortName(DW.vs));
+ const sig=r.words.filter(w=>w.p<.05),V=sig.filter(w=>fpos(F[w.w])==='V'),O=sig.filter(w=>DCLS[DW.cls][1](fpos(F[w.w]))),N=25;
+ const sel=`<select data-dwv data-id="${esc(id)}" style="max-width:100%"><option value="*"${DW.vs==='*'?' selected':''}>All other GTCs combined</option>${gk().filter(k=>k!==id).map(k=>`<option value="${esc(k)}"${DW.vs===k?' selected':''}>${esc(C[k].name)}</option>`).join('')}</select>`;
+ const csel=`<select data-dwc style="max-width:100%">${Object.keys(DCLS).map(k=>`<option value="${k}"${DW.cls===k?' selected':''}>${esc(DCLS[k][0])}</option>`).join('')}</select>`;
+ const tbl=(L,s,pos)=>{if(!L.length)return '<p class="m">None with p &lt; 0.05.</p>';const sh=DW.all[s]?L:L.slice(0,N),mx=Math.max(...sh.map(w=>-w.lp),1);
+  const rows=sh.map((w,i)=>{const f=F[w.w],Lb=flab(f),more=w.a>w.e,len=Math.max(1,Math.round(56*(-w.lp)/mx)),pc=fpos(f);
+   const bar=`<svg width="120" height="12" style="display:block" aria-hidden="true"><line x1="60" y1="0" x2="60" y2="12" stroke="var(--bd)"/><rect x="${more?60:60-len}" y="2" width="${len}" height="8" rx="1.5" fill="${more?'var(--s1)':'var(--s2)'}"/></svg>`;
+   return `<tr><td>${i+1}</td><td class="heb" style="font-size:18px;text-align:right">${esc(Lb.h)}</td><td>${esc(Lb.g)} <span class="m">${esc(f)}</span></td>${pos?`<td>${esc(POSN[pc]||'')}</td>`:''}<td>${w.a}</td><td>${(1000*w.a/nA).toFixed(1)}</td><td>${w.b}</td><td>${(1000*w.b/nB).toFixed(1)}</td><td title="${more?'More in '+tn:'More in '+on}">${bar}</td><td>${fp(w.p)}${w.hc?' <span title="In the HC threshold set">•</span>':''}</td></tr>`}).join('');
+  return `<div class="t"><table><tr><th>#</th><th>Lemma</th><th>Gloss</th>${pos?'<th>Part of speech</th>':''}<th title="count in ${tn}">${tn}</th><th>/1000</th><th title="count in ${on}">Other</th><th>/1000</th><th>Leans toward</th><th>Word p</th></tr>${rows}</table></div>${L.length>N?`<p><button data-a="dwall" data-s="${s}">${DW.all[s]?'Show top '+N:'Show all '+L.length}</button></p>`:''}`};
+ const cnt=L=>{const u=L.filter(w=>w.a>w.e).length;return `${L.length} with p &lt; 0.05: ${u} more in ${tn}, ${L.length-u} more in ${on}`};
+ const sw=c=>`<svg width="12" height="12" style="vertical-align:-1px"><rect width="12" height="12" rx="2" fill="${c}"/></svg>`;
+ el.className='';el.innerHTML=`<div class="bar" style="margin:6px 0">Compare ${tn} with ${sel}</div>
+ <p>${tn} pooled: ${fx(nA)} tokens (${fx(r.aV)} verses) · ${on} pooled: ${fx(nB)} tokens (${fx(r.bV)} verses)${r.shared?` · ${fx(r.shared)} verses that are also in ${tn} left out of the other side`:''}. HC discrepancy of the pooled pair: <b>${r.hc.toFixed(2)}</b>, with <b>${r.k}</b> words in the HC threshold set (•) out of ${fx(r.N)} present.</p>
+ <div class="lgk"><span>${sw('var(--s1)')}More in ${tn}</span><span>${sw('var(--s2)')}More in ${on}</span><span class="m">Bar length: −log₁₀ of the word's p, scaled to the largest in each table</span></div>
+ <h3 style="font-size:14px;margin:10px 0 2px">Verbs <span class="m">(${cnt(V)})</span></h3>${tbl(V,'v',false)}
+ <h3 style="font-size:14px;margin:14px 0 2px">Other parts of speech <span class="m">(${cnt(O)})</span></h3><div class="bar" style="margin:4px 0">Show ${csel}</div>${tbl(O,'o',true)}
+ <p class="m" id="dwl">How to read it: each side is pooled into one text and every word is given the same exact binomial test as in the "words behind this result" panel (expected counts in proportion to the two sides' sizes), as in the paper's Fig. 3, which compares each paper corpus with the other two combined. Words are ranked by their p, smallest first. With whole corpora the counts are large, so many words reach very small p and topic words (names of objects, places, cult terms) rank high; read the ranking, not the significance. This is a description of how the two sides differ, not a same-author test: the HC figure above is not compared with anything and gives no p-value. Part of speech is each lemma's most frequent tag in the Open Scriptures morphology (a lemma used as both noun and verb is listed under its usual use); prefix letters, pronoun suffixes, proper names and gentilics are the app's own feature codes.${FPOS?'':' <span class="bad">Part-of-speech data could not be loaded, so every word is listed under "Other".</span>'} Glosses: ${LEX?'':'loading… · '}Strong's Hebrew Dictionary via the Open Scriptures Hebrew Lexicon (CC BY).</p>`}
+
 document.addEventListener('click',e=>{const td=e.target.closest('td[data-wk]');if(td){const k=td.dataset.wk;const u=U[td.dataset.wu],l=u.name;whyOpen(u,k,l);return}
  if(e.target.id==='wx'||e.target.closest('[data-a="wxclose"]')){whyClose();return}
  if(e.target.closest('[data-a="wxall"]')&&WX){WX.all=!WX.all;whyDraw()}});

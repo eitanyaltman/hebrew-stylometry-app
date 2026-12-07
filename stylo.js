@@ -74,6 +74,23 @@
     ['1Sam', '1 Samuel'], ['2Sam', '2 Samuel'], ['1Kgs', '1 Kings'], ['2Kgs', '2 Kings']];
   // one auto-generated unit per complete chapter, id "Book.chapter" (e.g. "Deut.6")
   function chapterUnits() { const out = {}; for (const [k, n] of BOOKS) for (const c of chapters(k)) out[k + '.' + c] = { name: n + ' ' + c, ranges: [k + ' ' + c], ref: false, auto: true, book: k, ch: c }; return out; }
-  const api = { init, verses, ucount, quickTokens, chapters, chapterUnits, BOOKS, testVs, internal, validate, sum, tsf, explain, LIM, S };
+  // natural log of the same two-sided exact binomial p as binP, computed in log space (binP underflows to 0 for very large pooled counts)
+  function binLogP(a, n, q) { if (q <= 0 || q >= 1) return 0; const mu = n * q, dev = Math.abs(a - mu) - 1e-9, lq = Math.log(q / (1 - q)), L = [];
+    let lp = n * Math.log(1 - q); for (let k = 0; k <= n; k++) { if (Math.abs(k - mu) >= dev) L.push(lp); lp += Math.log((n - k) / (k + 1)) + lq; }
+    if (!L.length) return 0; const mx = Math.max(...L); let s = 0; for (const x of L) s += Math.exp(x - mx); return Math.min(0, mx + Math.log(s)); }
+  // Pooled word counts of a set of units (verses deduplicated; reference-only units included); excl (a Set of "Book c.v") removes verses
+  function pool(ids, units, excl) { const arr = new Float64Array(S.F), vs = new Set();
+    for (const id of ids) for (const [b, c, v] of verses(units[id].ranges)) { const k = b + ' ' + c + '.' + v; if (vs.has(k) || (excl && excl.has(k))) continue; vs.add(k);
+      const a = S.idx[b][c + '.' + v]; for (let i = 0; i < a.length; i += 2) arr[a[i]] += a[i + 1]; }
+    return { arr, vs, tokens: sum(arr) }; }
+  // Two pooled texts compared word by word, as in the paper's corpus-vs-corpus HC discrepancy (Definition S3) and its Fig. 3:
+  // every word present, with counts, expected count in A, exact binomial p, log10 p, and whether it is in the HC threshold set. Same calculation as dHC.
+  function pooled(A, B) { const nA = sum(A), nB = sum(B), W = [];
+    for (let w = 0; w < A.length; w++) { const a = A[w], n = a + B[w]; if (!n) continue; const q = (nA - a) / (nA + nB - n), p = binP(a, n, q);
+      W.push({ w, a, b: B[w], e: n * q, p, lp: p > 1e-250 ? Math.log10(p) : binLogP(a, n, q) / Math.LN10 }); }
+    W.sort((x, y) => x.lp - y.lp); const N = W.length, km = Math.max(1, Math.floor(.35 * N)); let m = -1e9, k = 1;
+    for (let i = 1; i <= km; i++) { const f = i / N, z = Math.sqrt(N) * (f - W[i - 1].p) / Math.sqrt(f * (1 - f)); if (z > m) { m = z; k = i; } }
+    W.forEach((x, i) => x.hc = i < k); return { hc: m, N, k, nA, nB, words: W }; }
+  const api = { init, verses, ucount, quickTokens, chapters, chapterUnits, BOOKS, testVs, internal, validate, sum, tsf, explain, pool, pooled, LIM, S };
   if (typeof module !== 'undefined') module.exports = api; else g.Stylo = api;
 })(this);
