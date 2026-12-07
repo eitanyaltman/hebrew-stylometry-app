@@ -157,7 +157,7 @@
    "name": "Gen E01 (14:18–20:12)",
    "ranges": [
     "Gen 14:18-20",
-    "Gen 15:1,3-6,9-11,16-21",
+    "Gen 15:1-6,9-11,16-21",
     "Gen 20:1-12"
    ],
    "ref": false
@@ -175,7 +175,7 @@
    "name": "Gen E03 (22:3–31:5)",
    "ranges": [
     "Gen 22:3-14,19",
-    "Gen 28:11-12,17-19",
+    "Gen 28:11-12,17-19,22",
     "Gen 30:3,17-19,21-23",
     "Gen 31:1-2,4-5"
    ],
@@ -191,8 +191,8 @@
   "GenE.05": {
    "name": "Gen E05 (31:36–34:10)",
    "ranges": [
-    "Gen 31:36-48,50-55",
-    "Gen 32:1,27,30",
+    "Gen 31:36-48,50-54",
+    "Gen 32:1-2,28,31",
     "Gen 33:19-20",
     "Gen 34:3-4,6,8-10"
    ],
@@ -203,7 +203,7 @@
    "ranges": [
     "Gen 34:11-12,14-24,28-29",
     "Gen 35:17-18,20",
-    "Gen 37:12-13,15-18,21-22,24,29-30,36"
+    "Gen 37:12-18,21-22,24,29-30,36"
    ],
    "ref": false
   },
@@ -233,10 +233,17 @@
    "ref": false
   },
   "GenJ.01": {
-   "name": "Gen J01 (2:6–4:5)",
+   "name": "Gen J01 (2:5–3:5)",
    "ranges": [
-    "Gen 2:6,10-14,17,20,23-25",
-    "Gen 3:2-7,10-12,15-20,24",
+    "Gen 2:5-25",
+    "Gen 3:1-5"
+   ],
+   "ref": false
+  },
+  "GenJ.01b": {
+   "name": "Gen J01b (3:6–4:5)",
+   "ranges": [
+    "Gen 3:6-24",
     "Gen 4:1-5"
    ],
    "ref": false
@@ -361,18 +368,18 @@
    "ref": false
   },
   "GenJ.16": {
-   "name": "Gen J16 (30:11–32:5)",
+   "name": "Gen J16 (30:11–32:6)",
    "ranges": [
     "Gen 30:11-16,25-42",
     "Gen 31:3",
-    "Gen 32:3-5"
+    "Gen 32:4-6"
    ],
    "ref": false
   },
   "GenJ.17": {
-   "name": "Gen J17 (32:6–33:7)",
+   "name": "Gen J17 (32:7–33:7)",
    "ranges": [
-    "Gen 32:6-26,32",
+    "Gen 32:7-27,33",
     "Gen 33:1-7"
    ],
    "ref": false
@@ -407,7 +414,7 @@
    "name": "Gen J21 (39:13–42:18)",
    "ranges": [
     "Gen 39:13-23",
-    "Gen 41:41-43",
+    "Gen 41:41-43,57",
     "Gen 42:1-18"
    ],
    "ref": false
@@ -722,9 +729,10 @@
   "GenJ": {
    "name": "Genesis (J source - Baden)",
    "short": "Gen-J(B)",
-   "notes": "Genesis J passages following Joel Baden's source divisions, as marked in navy blue on the Genesis page of the Wikiversity Documentary Hypothesis resource (Bible/King James/Documentary Hypothesis/Genesis), with the footnotes to Baden's explanations. Only verses coloured entirely as J are included; verses shared with P, E or R are left out, so chapters are only partly covered. Chapters 15, 17, 20 and 23 have no wholly J verses and are absent. Gen 49 (poetry) is left out. Units are sized to about 650 tokens each, to match the Gen-E(B) units.",
+   "notes": "Genesis J passages following Joel Baden's source divisions, as marked in navy blue on the Genesis page of the Wikiversity Documentary Hypothesis resource (Bible/King James/Documentary Hypothesis/Genesis), with the footnotes to Baden's explanations. Only verses coloured entirely as J are included, plus (since 2026-12-07) verses where another source accounts for under 10% of the verse (19 verses, nearly all single-word redactional inserts such as 'Elohim' in 'YHWH Elohim' in Gen 2–3, and Gen 41:57); other mixed verses are left out, so chapters are only partly covered. Chapters 15, 17, 20 and 23 have no wholly J verses and are absent. Gen 49 (poetry) is left out. Units are sized to about 650 tokens each, to match the Gen-E(B) units; Gen J01 was split in two (about 550 tokens each) when the Gen 2–3 verses were added on 2026-12-07. Verse numbers are Hebrew (Masoretic, as in the Open Scriptures text the app uses). The Wikiversity page uses English (KJV) numbers, which differ in Genesis only at 31:55–32:32 (English 31:55 = Hebrew 32:1, English 32:1–32 = Hebrew 32:2–33); the Gen 32 verses were converted on 2026-12-07.",
    "units": [
     "GenJ.01",
+    "GenJ.01b",
     "GenJ.02",
     "GenJ.03",
     "GenJ.04",
@@ -756,7 +764,7 @@
   "GenE": {
    "name": "Genesis (E source - Baden)",
    "short": "Gen-E(B)",
-   "notes": "Genesis E passages following Joel Baden's source divisions, as marked in teal on the Genesis page of the Wikiversity Documentary Hypothesis resource (Bible/King James/Documentary Hypothesis/Genesis), with the footnotes to Baden's explanations. Only verses coloured entirely as E are included; verses shared with J, P or R are left out, so chapters are only partly covered. Units are sized to about 600-650 tokens each.",
+   "notes": "Genesis E passages following Joel Baden's source divisions, as marked in teal on the Genesis page of the Wikiversity Documentary Hypothesis resource (Bible/King James/Documentary Hypothesis/Genesis), with the footnotes to Baden's explanations. Only verses coloured entirely as E are included, plus (since 2026-12-07) verses where another source accounts for under 10% of the verse (Gen 15:2, 28:22, 37:14); other mixed verses are left out, so chapters are only partly covered. Units are sized to about 600-650 tokens each. Verse numbers are Hebrew (Masoretic, as in the Open Scriptures text the app uses). The Wikiversity page uses English (KJV) numbers, which differ in Genesis only at 31:55–32:32 (English 31:55 = Hebrew 32:1, English 32:1–32 = Hebrew 32:2–33); the Gen 32 verses were converted on 2026-12-07.",
    "units": [
     "GenE.01",
     "GenE.02",
