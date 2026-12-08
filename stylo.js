@@ -49,7 +49,7 @@
     for (let w = 0; w < A.length; w++) { const a = A[w], n = a + B[w]; if (n) { const q = (nA - a) / (nA + nB - n); W.push({ w, a, b: B[w], e: n * q, p: binP(a, n, q) }); } }
     W.sort((x, y) => x.p - y.p); const N = W.length, km = Math.max(1, Math.floor(.35 * N)); let m = -1e9, k = 1;
     for (let i = 1; i <= km; i++) { const f = i / N, z = Math.sqrt(N) * (f - W[i - 1].p) / Math.sqrt(f * (1 - f)); if (z > m) { m = z; k = i; } }
-    return { hc: m, N, k, nA, nB, words: W.slice(0, k) }; }
+    return { hc: m, N, k, nA, nB, words: W.slice(0, k), all: W }; }
   function refsFor(T, ids, units) { const tests = [], refs = [];
     for (const id of ids) { const d = units[id]; let c = ucount(d);
       if (overlap(T, c)) { if (!d.ref) continue; c = ucount(d, T.vs); if (!c.tokens) continue; }

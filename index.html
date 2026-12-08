@@ -29,7 +29,7 @@ details.dd{position:relative}details.dd>summary{cursor:pointer;border:1px solid 
 .hb{max-height:380px;overflow:auto;border:1px solid var(--bd);border-radius:4px;padding:6px 8px;background:var(--bg)}
 .hv{display:flex;gap:10px;align-items:baseline;padding:2px 0;border-bottom:1px solid var(--bd)}.vr{flex:0 0 74px;color:var(--mut);font-size:11px}
 .heb{flex:1;direction:rtl;text-align:right;font-size:20px;line-height:1.7;font-family:"SBL Hebrew","Ezra SIL","Times New Roman",serif}.qv{color:var(--mut);font-size:17px}
-.pw{position:relative}.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:4px 8px;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.25);white-space:nowrap;z-index:5}.tip b{font-size:13px}.lgk{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0;font-size:12px}.lgk svg{vertical-align:-3px;margin-right:4px}table.pkt td{white-space:nowrap}table.pkt tr.pkb td{background:rgba(128,128,128,.17)}.pkg{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 20px}.pkg>div{min-width:0}.pkg h4{min-height:2.6em}@media(min-width:900px){.pkg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pkg svg{min-width:0!important}}
+.pw{position:relative}.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:4px 8px;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.25);white-space:nowrap;z-index:5}.tip b{font-size:13px}button.tg[aria-pressed="true"]{background:var(--ac);color:#fff;border-color:var(--ac)}.lgk{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0;font-size:12px}.lgk svg{vertical-align:-3px;margin-right:4px}table.pkt td{white-space:nowrap}table.pkt tr.pkb td{background:rgba(128,128,128,.17)}.pkg{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 20px}.pkg>div{min-width:0}.pkg h4{min-height:2.6em}@media(min-width:900px){.pkg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pkg svg{min-width:0!important}}
 .nt{white-space:pre-wrap;font-style:italic}td[data-wk]{cursor:pointer}td[data-wk]:hover{outline:2px solid var(--ac);outline-offset:-2px}#wx{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow:auto}#wx[hidden]{display:none}#wxp{background:var(--bg);border:1px solid var(--bd);border-radius:8px;max-width:980px;width:100%;padding:12px 14px;position:relative}#wxp .x{position:absolute;right:10px;top:8px}
 .bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}.bar .ed{margin-left:auto;padding-left:24px}.r.gtc{border-left:3px solid var(--ac);padding-left:6px}.tag.gt{color:var(--ac);border-color:var(--ac);font-weight:600}
 </style></head><body>
@@ -478,8 +478,8 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(d.hxa!==undefined){const j=+d.hxa,old=HX.axes[j],nw=t.value;HX.axes[j]=nw;if(HX.also&&old&&HX.also.has(old)&&!HX.axes.includes(old)){HX.also.delete(old);if(nw)HX.also.add(nw)}else if(HX.also&&nw)HX.also.add(nw);HX.open=false;hcDisc(d.id)}
  else if(d.hxc!==undefined){t.checked?HX.also.add(d.hxc):HX.also.delete(d.hxc);HX.open=true;hcDisc(d.id)}
  else if(d.hxe!==undefined){HX.ell=t.checked;HX.open=false;hcDisc(d.id)}
- else if(d.dwk!==undefined){t.checked?DW.off.delete(d.dwk):DW.off.add(d.dwk);dwSave();DW.open=true;DW.all={v:false,o:false};runDist(d.id)}
- else if(d.dwc!==undefined){DW.cls=t.value;dwDraw()}
+ else if(d.dwk!==undefined){t.checked?DW.off.delete(d.dwk):DW.off.add(d.dwk);dwSave();DW.open=true;DW.all=false;runDist(d.id)}
+ else if(d.wvp!==undefined){WV.pos=t.value;try{LS&&LS.setItem('stylo-wpos',t.value)}catch(x){}wvRedraw()}
  else if(d.pkc!==undefined){PCOLL=t.checked;polDraw()}
  else if(d.pkg!==undefined){PGTC=t.checked;polDraw()}
  else if(d.pkgx!==undefined){t.checked?PGOFF.delete(d.pkgx):PGOFF.add(d.pkgx);pgSave();polDraw()}
@@ -508,7 +508,8 @@ async function onAct(a,t){const i=t.dataset.id;
  if(a==='tab')return tab(t.dataset.t);
  if(a==='pks'){const k=t.dataset.k;PSORT=PSORT.k===k?{k,d:-PSORT.d}:{k,d:k==='lab'||k==='nnv'||k==='nnf'?1:-1};return polDraw()}
  if(a==='dwgall'||a==='dwgnone'){const all=gk().filter(k=>k!==i);if(a==='dwgall')all.forEach(k=>DW.off.delete(k));else all.forEach(k=>DW.off.add(k));dwSave();DW.open=true;return runDist(i)}
- if(a==='dwall'){DW.all[t.dataset.s]=!DW.all[t.dataset.s];return dwDraw()}
+ if(a==='dwall'){DW.all=!DW.all;return dwDraw()}
+ if(a==='wvu'){WV.uniq=!WV.uniq;return wvRedraw()}
  if(a==='pkall'||a==='pknone'){if(a==='pkall')PGOFF.clear();else (PCUR&&PCUR.gtc||[]).forEach(r=>PGOFF.add(r.gid));pgSave();return polDraw()}
  if(a==='pk')return runPolak(i,'c');
  if(a==='pku')return runPolak(i,'u');
@@ -547,30 +548,44 @@ function flab(f){if(PFX[f])return{h:PFX[f][0],g:PFX[f][1]};const sm=/^\[Sp(\w+)\
  const cm=/^(\d+)\+$/.exec(f),id=cm?cm[1]:f,e=LEX&&LEX[id];return{h:e?e.h:'',g:(e?e.g:(LEX?'':'…'))+(cm?' (part of a compound name)':'')}}
 let WX=null;
 function whyOpen(u,k,label){const ov=$('#wx');ov.hidden=false;$('#wxb').innerHTML='<p>Working…</p>';
- setTimeout(()=>{try{const e=Stylo.explain(u,C[k].units,U);if(!e)throw new Error('Too few units remained in this corpus for a test.');WX={e,u,k,label,all:false};whyDraw();
+ setTimeout(()=>{try{const e=Stylo.explain(u,C[k].units,U);if(!e)throw new Error('Too few units remained in this corpus for a test.');WX={e,u,k,label,all:false};whyDraw();if(!FPOS)loadPos().then(()=>{if(WX&&WX.e===e)whyDraw()}).catch(()=>{});
   if(!LEX)loadLex().then(()=>{if(WX&&WX.e===e)whyDraw()}).catch(()=>{const n=$('#wxl');if(n)n.textContent='Glosses could not be loaded (Open Scriptures lexicon unreachable); Strong\'s numbers are shown.'})}catch(x){$('#wxb').innerHTML='<p class="bad">'+esc(x.message)+'</p>'}},20)}
-function whyDraw(){const {e,k,label,all}=WX,r=e.r,t=(r.x-r.mean)/(r.sd*Math.sqrt(1+1/r.m)),F=Stylo.S.feats,nT=e.nA,nC=e.nB;
- const ws=all?e.words:e.words.slice(0,25),up=e.words.filter(w=>w.a>w.e).length;
- const rows=ws.map((w,i)=>{const f=F[w.w],L=flab(f),more=w.a>w.e;return `<tr><td>${i+1}</td><td class="heb" style="font-size:18px;text-align:right">${esc(L.h)}</td><td>${esc(L.g)} <span class="m">${esc(f)}</span></td><td>${w.a}</td><td>${w.e.toFixed(1)}</td><td>${w.b}</td><td>${(1000*w.a/nT).toFixed(1)}</td><td>${(1000*w.b/nC).toFixed(1)}</td><td class="${more?'ok':'warn'}">${more?'▲ more':'▼ less'}</td><td>${fp(w.p)}</td></tr>`}).join('');
+function whyDraw(){const {e,k,label,all}=WX,r=e.r,t=(r.x-r.mean)/(r.sd*Math.sqrt(1+1/r.m)),nT=e.nA,nC=e.nB;
+ if(!WX.ws)WX.ws=e.all.map((w,i)=>({...w,hc:i<e.k,lp:Math.log10(Math.max(w.p,1e-300))})).filter(w=>w.p<.05||w.hc);
+ const up=e.words.filter(w=>w.a>w.e).length;
  $('#wxb').innerHTML=`${MASKED?MASKNOTE:''}<h2>${esc(label)} vs ${esc(C[k].short||C[k].name)}</h2>
  <p>p = <b>${fp(r.p)}</b> · this text's HC discrepancy <b>${r.x.toFixed(2)}</b> · the corpus's own units score ${r.mean.toFixed(2)} ± ${r.sd.toFixed(2)} (leave-one-out, ${r.m} units) · t = <b>${ft(t)}</b></p>
- <p class="m">Why the p is what it is: the HC score below comes from the words listed, and the p-value compares that score with how far the corpus's own units sit from the rest of it. A large HC against a corpus whose units vary a lot can still give a moderate p.</p>
- <p><b>${e.k}</b> discriminating words (the HC threshold set) out of ${fx(e.N)} words present in the pair; ${up} used more in this text than expected, ${e.k-up} less. Text ${fx(nT)} tokens, corpus ${fx(nC)} tokens${e.nRefs?' (including reference-only text)':''}.</p>
- <div class="t"><table><tr><th>#</th><th>Lemma</th><th>Gloss</th><th title="count in this text">Text</th><th title="count expected in this text if both shared one author">Expected</th><th title="count in the corpus">Corpus</th><th title="per 1,000 tokens">Text /1000</th><th title="per 1,000 tokens">Corpus /1000</th><th>In this text</th><th>Word p</th></tr>${rows}</table></div>
- ${e.k>25?`<p><button data-a="wxall">${all?'Show top 25':'Show all '+e.k}</button></p>`:''}
- <p class="m" id="wxl">Glosses: ${LEX?'':'loading… · '}Strong's Hebrew Dictionary via the Open Scriptures Hebrew Lexicon (CC BY). Prefix letters, pronoun suffixes, proper names and gentilics are the app's own feature codes. "Expected" is the count this text would have if the word were spread between text and corpus in proportion to their sizes (the binomial model). Word p is that word's exact binomial test. Corpus units sharing verses with this text are left out, as in the test.</p>`}
+ <p class="m">Why the p is what it is: the HC score comes from the words in the HC threshold set (•), and the p-value compares that score with how far the corpus's own units sit from the rest of it. A large HC against a corpus whose units vary a lot can still give a moderate p.</p>
+ <p>This text: ${fx(nT)} tokens · Other GTC (${esc(C[k].short||C[k].name)}): ${fx(nC)} tokens${e.nRefs?' (including reference-only text)':''}. <b>${e.k}</b> words in the HC threshold set (•) out of ${fx(e.N)} present in the pair; ${up} used more in this text than expected, ${e.k-up} less.</p>
+ ${wordTable(WX.ws,nT,nC,{all,act:'wxall',other:C[k].short||C[k].name})}
+ ${wordNote('wxl','Words in other-GTC units that share verses with this text are left out, as in the test.')}`}
 function whyClose(){$('#wx').hidden=true;WX=null}
 /* Distinctive words: this corpus pooled into one text and compared word by word with another GTC, or with all other GTCs pooled
    (the paper's corpus-vs-corpus HC discrepancy, Definition S3, and its Fig. 3). Verbs first, other parts of speech below.
    Part of speech per lemma from data/featpos.json (tools/build-featpos.js, Open Scriptures morphology); display only. */
-let FPOS=null,fposP=null;const DW={id:null,off:new Set(),open:false,all:{v:false,o:false},cls:'all',r:null},DWC={};try{const x=LS&&LS.getItem('stylo-dwoff');if(x)JSON.parse(x).forEach(k=>DW.off.add(k))}catch(e){}
+let FPOS=null,fposP=null;const DW={id:null,off:new Set(),open:false,all:false,r:null},DWC={};try{const x=LS&&LS.getItem('stylo-dwoff');if(x)JSON.parse(x).forEach(k=>DW.off.add(k))}catch(e){}
 const dwSave=()=>{try{LS&&LS.setItem('stylo-dwoff',JSON.stringify([...DW.off]))}catch(e){}},dwOth=id=>gk().filter(k=>k!==id&&!DW.off.has(k));
 function loadPos(){return FPOS?Promise.resolve(FPOS):fposP||(fposP=fetch('data/featpos.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status+' fetching data/featpos.json');return r.json()}).then(j=>FPOS=j.pos).catch(e=>{fposP=null;throw e}))}
 const POSN={V:'verb',N:'noun',A:'adjective',R:'preposition',C:'conjunction',D:'adverb',T:'particle',P:'pronoun',S:'pronoun suffix',NP:'proper name','?':''},PFXP={b:'R',k:'R',l:'R',m:'R',c:'C',d:'T',i:'T',s:'T'};
 function fpos(f){if(PFXP[f])return PFXP[f];if(f==='<Np>'||f==='<Ng>'||/^\d+\+$/.test(f))return 'NP';if(/^\[Sp/.test(f))return 'S';return FPOS&&FPOS[f]||'?'}
-const DCLS={all:['All other parts of speech',p=>p!=='V'],na:['Nouns and adjectives',p=>p==='N'||p==='A'],fn:['Function words (prepositions, conjunctions, particles, adverbs, pronouns, prefix letters)',p=>['R','C','T','D','P'].includes(p)],ns:['Proper names and pronoun suffixes',p=>p==='NP'||p==='S']};
+/* Shared word table: used by the "words behind this result" pop-up (unit vs one GTC) and by Distinctive words (corpus vs pooled GTCs).
+   One renderer so the two views stay in step. Lists words with p < 0.05 or in the HC threshold set; part-of-speech filter (remembered in
+   stylo-wpos, default verbs) and the Unique words toggle (other side count 0) are shared by both views. */
+const WPOS={V:['Verbs only',p=>p==='V'],all:['All parts of speech',p=>true],nv:['All except verbs',p=>p!=='V'],na:['Nouns and adjectives',p=>p==='N'||p==='A'],fn:['Function words (prepositions, conjunctions, particles, adverbs, pronouns, prefix letters)',p=>['R','C','T','D','P'].includes(p)],ns:['Proper names and pronoun suffixes',p=>p==='NP'||p==='S']};
+const WV={pos:'V',uniq:false};try{const x=LS&&LS.getItem('stylo-wpos');if(x&&WPOS[x])WV.pos=x}catch(e){}
+function wvRedraw(){if(WX)whyDraw();if(DW.r&&$('#dwx'))dwDraw()}
+function wordTable(words,nA,nB,o){const F=Stylo.S.feats,N=20,on=esc(o.other),L=words.filter(w=>WPOS[WV.pos][1](fpos(F[w.w]))&&(!WV.uniq||w.b===0)),sh=o.all?L:L.slice(0,N),mx=Math.max(...sh.map(w=>-w.lp),1),up=L.filter(w=>w.a>w.e).length;
+ const sw=c=>`<svg width="12" height="12" style="vertical-align:-1px"><rect width="12" height="12" rx="2" fill="${c}"/></svg>`;
+ const ctl=`<div class="bar" style="margin:8px 0 4px">Show <select data-wvp style="max-width:100%">${Object.keys(WPOS).map(k=>`<option value="${k}"${WV.pos===k?' selected':''}>${esc(WPOS[k][0])}</option>`).join('')}</select> <button data-a="wvu" class="tg" aria-pressed="${WV.uniq}" title="Only words that do not occur at all on the Other GTC side (Other GTC count 0)">Unique words</button> <span class="m">${L.length} listed: ${up} more in this text, ${L.length-up} more in ${on}</span></div>
+ <div class="lgk"><span>${sw('var(--s1)')}More in this text</span><span>${sw('var(--s2)')}More in ${on}</span><span class="m">Bar length: −log₁₀ of the word's p, scaled to the largest shown</span></div>`;
+ if(!L.length)return ctl+'<p class="m">No words to list with this filter.</p>';
+ const rows=sh.map((w,i)=>{const f=F[w.w],Lb=flab(f),more=w.a>w.e,len=Math.max(1,Math.round(56*(-w.lp)/mx)),pc=fpos(f);
+  const bar=`<svg width="120" height="12" style="display:block" aria-hidden="true"><line x1="60" y1="0" x2="60" y2="12" stroke="var(--bd)"/><rect x="${more?60:60-len}" y="2" width="${len}" height="8" rx="1.5" fill="${more?'var(--s1)':'var(--s2)'}"/></svg>`;
+  return `<tr><td>${i+1}</td><td class="heb" style="font-size:18px;text-align:right">${esc(Lb.h)}</td><td>${esc(Lb.g)} <span class="m">${esc(f)}</span></td><td>${esc(POSN[pc]||'')}</td><td>${w.a}</td><td>${w.e.toFixed(1)}</td><td>${w.b}</td><td>${(1000*w.a/nA).toFixed(1)}</td><td>${(1000*w.b/nB).toFixed(1)}</td><td title="${more?'More in this text':'More in '+on}">${bar}</td><td>${fp(w.p)}${w.hc?' <span title="In the HC threshold set">•</span>':''}</td></tr>`}).join('');
+ return `${ctl}<div class="t"><table><tr><th>#</th><th>Lemma</th><th>Gloss</th><th>Part of speech</th><th title="count in this text">This Text</th><th title="count expected in this text if the word were spread between the two sides in proportion to their sizes">Expected</th><th title="count in ${on}">Other GTC</th><th title="per 1,000 tokens of this text">Text/1000</th><th title="per 1,000 tokens of the other side">Other/1000</th><th>Leans toward</th><th>Word p</th></tr>${rows}</table></div>${L.length>N?`<p><button data-a="${o.act}">${o.all?'Show top '+N:'Show all '+L.length}</button></p>`:''}`}
+function wordNote(id,extra){return `<p class="m" id="${id}">How to read it: every word gets an exact binomial test (the paper's per-word test). "Expected" is the count this text would have if the word were spread between the two sides in proportion to their sizes; the per-1,000 rates put both sides on the same scale. Listed: words with p &lt; 0.05 or in the HC threshold set (•, the words the HC score is built from), smallest p first. "Unique words" keeps only words with an Other GTC count of 0. ${extra} Part of speech is each lemma's most frequent tag in the Open Scriptures morphology (a lemma used as both noun and verb is listed under its usual use); prefix letters, pronoun suffixes, proper names and gentilics are the app's own feature codes.${FPOS?'':' <span class="bad">Part-of-speech data could not be loaded, so no word is labelled a verb.</span>'} Glosses: ${LEX?'':'loading… · '}Strong's Hebrew Dictionary via the Open Scriptures Hebrew Lexicon (CC BY).</p>`}
 async function runDist(id){$('#ix').innerHTML='<h3 style="font-size:14px;margin:8px 0 2px">Distinctive words</h3><div id="dwx" class="m">Working…</div>';
- if(DW.id!==id){DW.id=id;DW.all={v:false,o:false}}
+ if(DW.id!==id){DW.id=id;DW.all=false}
  if(!gk().some(k=>k!==id)){$('#dwx').innerHTML='<span class="bad">There is no other GTC to compare with.</span>';return}
  try{await loadPos()}catch(e){}
  if(!LEX)loadLex().then(()=>{if(DW.id===id&&$('#dwx'))dwDraw()}).catch(()=>{});
@@ -582,23 +597,12 @@ function dwCompute(){DW.r=null;const id=DW.id,oth=dwOth(id),key=MASKED+'|'+id+'|
  const A=Stylo.pool(aIds,U),full=Stylo.pool(bIds,U),B=Stylo.pool(bIds,U,A.vs);
  if(!B.tokens)throw new Error('Every verse of the other side is also in this corpus, so nothing is left to compare with.');
  DW.r=DWC[key]={...Stylo.pooled(A.arr,B.arr),shared:full.vs.size-B.vs.size,aV:A.vs.size,bV:B.vs.size,oth}}
-function dwDraw(){const r=DW.r,id=DW.id,el=$('#dwx');if(!r||!el)return;const F=Stylo.S.feats,nA=r.nA,nB=r.nB,tn=esc(shortName(id)),all=gk().filter(k=>k!==id),on=r.oth.length===all.length?'all other GTCs':r.oth.length===1?esc(shortName(r.oth[0])):'the '+r.oth.length+' ticked GTCs';
- const sig=r.words.filter(w=>w.p<.05),V=sig.filter(w=>fpos(F[w.w])==='V'),O=sig.filter(w=>DCLS[DW.cls][1](fpos(F[w.w]))),N=25;
-
- const csel=`<select data-dwc style="max-width:100%">${Object.keys(DCLS).map(k=>`<option value="${k}"${DW.cls===k?' selected':''}>${esc(DCLS[k][0])}</option>`).join('')}</select>`;
- const tbl=(L,s,pos)=>{if(!L.length)return '<p class="m">None with p &lt; 0.05.</p>';const sh=DW.all[s]?L:L.slice(0,N),mx=Math.max(...sh.map(w=>-w.lp),1);
-  const rows=sh.map((w,i)=>{const f=F[w.w],Lb=flab(f),more=w.a>w.e,len=Math.max(1,Math.round(56*(-w.lp)/mx)),pc=fpos(f);
-   const bar=`<svg width="120" height="12" style="display:block" aria-hidden="true"><line x1="60" y1="0" x2="60" y2="12" stroke="var(--bd)"/><rect x="${more?60:60-len}" y="2" width="${len}" height="8" rx="1.5" fill="${more?'var(--s1)':'var(--s2)'}"/></svg>`;
-   return `<tr><td>${i+1}</td><td class="heb" style="font-size:18px;text-align:right">${esc(Lb.h)}</td><td>${esc(Lb.g)} <span class="m">${esc(f)}</span></td>${pos?`<td>${esc(POSN[pc]||'')}</td>`:''}<td>${w.a}</td><td>${(1000*w.a/nA).toFixed(1)}</td><td>${w.b}</td><td>${(1000*w.b/nB).toFixed(1)}</td><td title="${more?'More in '+tn:'More in '+on}">${bar}</td><td>${fp(w.p)}${w.hc?' <span title="In the HC threshold set">•</span>':''}</td></tr>`}).join('');
-  return `<div class="t"><table><tr><th>#</th><th>Lemma</th><th>Gloss</th>${pos?'<th>Part of speech</th>':''}<th title="count in ${tn}">${tn}</th><th>/1000</th><th title="count in ${on}">Other</th><th>/1000</th><th>Leans toward</th><th>Word p</th></tr>${rows}</table></div>${L.length>N?`<p><button data-a="dwall" data-s="${s}">${DW.all[s]?'Show top '+N:'Show all '+L.length}</button></p>`:''}`};
- const cnt=L=>{const u=L.filter(w=>w.a>w.e).length;return `${L.length} with p &lt; 0.05: ${u} more in ${tn}, ${L.length-u} more in ${on}`};
- const sw=c=>`<svg width="12" height="12" style="vertical-align:-1px"><rect width="12" height="12" rx="2" fill="${c}"/></svg>`;
+function dwDraw(){const r=DW.r,id=DW.id,el=$('#dwx');if(!r||!el)return;const nA=r.nA,nB=r.nB,tn=esc(shortName(id)),all=gk().filter(k=>k!==id),on=r.oth.length===all.length?'all other GTCs':r.oth.length===1?shortName(r.oth[0]):'the '+r.oth.length+' ticked GTCs';
+ if(!r.ws)r.ws=r.words.filter(w=>w.p<.05||w.hc);
  el.className='';el.innerHTML=`${dwPick(id)}
- <p>${tn} pooled: ${fx(nA)} tokens (${fx(r.aV)} verses) · ${on} pooled${r.oth.length>1&&r.oth.length<all.length?' ('+r.oth.map(k=>esc(shortName(k))).join(', ')+')':''}: ${fx(nB)} tokens (${fx(r.bV)} verses)${r.shared?` · ${fx(r.shared)} verses that are also in ${tn} left out of the other side`:''}. HC discrepancy of the pooled pair: <b>${r.hc.toFixed(2)}</b>, with <b>${r.k}</b> words in the HC threshold set (•) out of ${fx(r.N)} present.</p>
- <div class="lgk"><span>${sw('var(--s1)')}More in ${tn}</span><span>${sw('var(--s2)')}More in ${on}</span><span class="m">Bar length: −log₁₀ of the word's p, scaled to the largest in each table</span></div>
- <h3 style="font-size:14px;margin:10px 0 2px">Verbs <span class="m">(${cnt(V)})</span></h3>${tbl(V,'v',false)}
- <h3 style="font-size:14px;margin:14px 0 2px">Other parts of speech <span class="m">(${cnt(O)})</span></h3><div class="bar" style="margin:4px 0">Show ${csel}</div>${tbl(O,'o',true)}
- <p class="m" id="dwl">How to read it: each side is pooled into one text and every word is given the same exact binomial test as in the "words behind this result" panel (expected counts in proportion to the two sides' sizes), as in the paper's Fig. 3, which compares each paper corpus with the other two combined. Words are ranked by their p, smallest first. With whole corpora the counts are large, so many words reach very small p and topic words (names of objects, places, cult terms) rank high; read the ranking, not the significance. This is a description of how the two sides differ, not a same-author test: the HC figure above is not compared with anything and gives no p-value. Part of speech is each lemma's most frequent tag in the Open Scriptures morphology (a lemma used as both noun and verb is listed under its usual use); prefix letters, pronoun suffixes, proper names and gentilics are the app's own feature codes.${FPOS?'':' <span class="bad">Part-of-speech data could not be loaded, so every word is listed under "Other".</span>'} Glosses: ${LEX?'':'loading… · '}Strong's Hebrew Dictionary via the Open Scriptures Hebrew Lexicon (CC BY).</p>`}
+ <p>This text (${tn}, pooled): ${fx(nA)} tokens (${fx(r.aV)} verses) · Other GTC (${esc(on)}, pooled${r.oth.length>1&&r.oth.length<all.length?': '+r.oth.map(k=>esc(shortName(k))).join(', '):''}): ${fx(nB)} tokens (${fx(r.bV)} verses)${r.shared?` · ${fx(r.shared)} verses that are also in ${tn} left out of the other side`:''}. HC discrepancy of the pooled pair: <b>${r.hc.toFixed(2)}</b>, with <b>${r.k}</b> words in the HC threshold set (•) out of ${fx(r.N)} present.</p>
+ ${wordTable(r.ws,nA,nB,{all:DW.all,act:'dwall',other:on})}
+ ${wordNote('dwl','Here each side is pooled into one text, as in the paper\'s Fig. 3, which compares each paper corpus with the other two combined. With whole corpora the counts are large, so many words reach very small p and topic words (objects, places, cult terms) rank high; read the ranking, not the significance. This is a description of how the two sides differ, not a same-author test: the HC figure above is not compared with anything and gives no p-value.')}`}
 
 document.addEventListener('click',e=>{const td=e.target.closest('td[data-wk]');if(td){const k=td.dataset.wk;const u=U[td.dataset.wu],l=u.name;whyOpen(u,k,l);return}
  if(e.target.id==='wx'||e.target.closest('[data-a="wxclose"]')){whyClose();return}
