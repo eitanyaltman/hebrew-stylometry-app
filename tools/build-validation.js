@@ -3,7 +3,7 @@ const fs = require('fs'), Stylo = require('../stylo.js');
 const idx = JSON.parse(fs.readFileSync('data/index.json')), base = JSON.parse(fs.readFileSync('data/corpora.json')), PAPER = JSON.parse(fs.readFileSync('tools/paper-table1.json'));
 Stylo.init(idx);
 const U = { ...Stylo.chapterUnits(), ...base.units }, K = ['D', 'DtrH', 'P'], C = base.corpora;
-const pk = id => { const u = U[id]; if (id === '2Kgs.17.1-21') return '2 Kgs 17'; return u.name.replace(/^(\d) (\w+)/, '$1 $2').replace('Genesis', 'Gen').replace('Exodus', 'Exod').replace('Leviticus', 'Lev').replace('Deuteronomy', 'Deut').replace('Joshua', 'Josh').replace('Judges', 'Judg').replace('Samuel', 'Sam').replace('Kings', 'Kgs'); };
+const pk = id => { const u = U[id]; if (id === '2Kgs.17.1-21') return '2 Kgs 17'; return u.name.replace(/ 0(\d)$/, ' $1').replace(/^(\d) (\w+)/, '$1 $2').replace('Genesis', 'Gen').replace('Exodus', 'Exod').replace('Leviticus', 'Lev').replace('Deuteronomy', 'Deut').replace('Joshua', 'Josh').replace('Judges', 'Judg').replace('Samuel', 'Sam').replace('Kings', 'Kgs'); };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fp = p => p < 1e-2 ? p.toExponential(1).replace('e-', '×10⁻').replace(/⁻(\d)/, (m, d) => '⁻' + '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]) : p.toFixed(2);
 const fx = n => n.toLocaleString('en-US');

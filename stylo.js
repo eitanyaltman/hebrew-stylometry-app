@@ -73,7 +73,7 @@
   const BOOKS = [['Gen', 'Genesis'], ['Exod', 'Exodus'], ['Lev', 'Leviticus'], ['Num', 'Numbers'], ['Deut', 'Deuteronomy'], ['Josh', 'Joshua'], ['Judg', 'Judges'],
     ['1Sam', '1 Samuel'], ['2Sam', '2 Samuel'], ['1Kgs', '1 Kings'], ['2Kgs', '2 Kings']];
   // one auto-generated unit per complete chapter, id "Book.chapter" (e.g. "Deut.6")
-  function chapterUnits() { const out = {}; for (const [k, n] of BOOKS) for (const c of chapters(k)) out[k + '.' + c] = { name: n + ' ' + c, ranges: [k + ' ' + c], ref: false, auto: true, book: k, ch: c }; return out; }
+  function chapterUnits() { const out = {}; for (const [k, n] of BOOKS) for (const c of chapters(k)) out[k + '.' + c] = { name: n + ' ' + String(c).padStart(2, '0'), ranges: [k + ' ' + c], ref: false, auto: true, book: k, ch: c }; return out; }
   // natural log of the same two-sided exact binomial p as binP, computed in log space (binP underflows to 0 for very large pooled counts)
   function binLogP(a, n, q) { if (q <= 0 || q >= 1) return 0; const mu = n * q, dev = Math.abs(a - mu) - 1e-9, lq = Math.log(q / (1 - q)), L = [];
     let lp = n * Math.log(1 - q); for (let k = 0; k <= n; k++) { if (Math.abs(k - mu) >= dev) L.push(lp); lp += Math.log((n - k) / (k + 1)) + lq; }

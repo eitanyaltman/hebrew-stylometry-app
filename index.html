@@ -104,7 +104,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const note=o=>o&&o.notes?`<p class="m nt">${esc(o.notes)}</p>`:'';
 const bname=k=>(Stylo.BOOKS.find(b=>b[0]===k)||[k,k])[1];
 const tok=id=>{try{return Stylo.quickTokens(U[id].ranges)}catch(e){return 0}};
-const lab=id=>U[id].auto?'Chapter '+U[id].ch:U[id].name;
+const lab=id=>U[id].auto?'Chapter '+String(U[id].ch).padStart(2,'0'):U[id].name;
 const parseRanges=t=>t.split(/[\n;]+/).map(s=>s.trim()).filter(Boolean);
 function adopt(j){const o={units:j.units||{},corpora:j.corpora||{}};for(const k in (j.sections||{}))o.corpora[k]={...j.sections[k],gtc:false};return o}
 function load(){try{const j=JSON.parse((LS&&LS.getItem('stylo'))||'{}'),a=adopt(j);my.units=a.units;my.corpora=a.corpora;if(j.sections)save()}catch(e){}}
