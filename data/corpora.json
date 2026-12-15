@@ -980,6 +980,22 @@
     "GenJ.27"
    ]
   },
+  "GenE": {
+   "name": "Genesis (E source - JB)",
+   "short": "Gen-E*(JB)",
+   "notes": "Genesis E passages following Joel Baden's source divisions, as marked in teal on the Genesis page of the Wikiversity Documentary Hypothesis resource (Bible/King James/Documentary Hypothesis/Genesis), with the footnotes to Baden's explanations. Only verses coloured entirely as E are included, plus (since 2026-12-07) verses where another source accounts for under 10% of the verse (Gen 15:2, 28:22, 37:14); other mixed verses are left out, so chapters are only partly covered. Units are sized to about 600-650 tokens each. Verse numbers are Hebrew (Masoretic, as in the Open Scriptures text the app uses). The Wikiversity page uses English (KJV) numbers, which differ in Genesis only at 31:55–32:32 (English 31:55 = Hebrew 32:1, English 32:1–32 = Hebrew 32:2–33); the Gen 32 verses were converted on 2026-12-07.",
+   "units": [
+    "GenE.01",
+    "GenE.02",
+    "GenE.03",
+    "GenE.04",
+    "GenE.05",
+    "GenE.06",
+    "GenE.07",
+    "GenE.08",
+    "GenE.09"
+   ]
+  },
   "GenJRF": {
    "name": "Genesis (J source - RF)",
    "short": "Gen-J*(RF)",
@@ -1011,22 +1027,6 @@
     "GenJRF.24",
     "GenJRF.25",
     "GenJRF.26"
-   ]
-  },
-  "GenE": {
-   "name": "Genesis (E source - JB)",
-   "short": "Gen-E*(JB)",
-   "notes": "Genesis E passages following Joel Baden's source divisions, as marked in teal on the Genesis page of the Wikiversity Documentary Hypothesis resource (Bible/King James/Documentary Hypothesis/Genesis), with the footnotes to Baden's explanations. Only verses coloured entirely as E are included, plus (since 2026-12-07) verses where another source accounts for under 10% of the verse (Gen 15:2, 28:22, 37:14); other mixed verses are left out, so chapters are only partly covered. Units are sized to about 600-650 tokens each. Verse numbers are Hebrew (Masoretic, as in the Open Scriptures text the app uses). The Wikiversity page uses English (KJV) numbers, which differ in Genesis only at 31:55–32:32 (English 31:55 = Hebrew 32:1, English 32:1–32 = Hebrew 32:2–33); the Gen 32 verses were converted on 2026-12-07.",
-   "units": [
-    "GenE.01",
-    "GenE.02",
-    "GenE.03",
-    "GenE.04",
-    "GenE.05",
-    "GenE.06",
-    "GenE.07",
-    "GenE.08",
-    "GenE.09"
    ]
   },
   "ExNar": {
