@@ -232,457 +232,352 @@
    ],
    "ref": false
   },
-  "GenJ.01": {
-   "name": "Gen(JB) J01 (2:5–3:5)",
+  "GenJS.01": {
+   "name": "Gen(JB+RF) S01 (2:5–3:9)",
    "ranges": [
     "Gen 2:5-25",
-    "Gen 3:1-5"
+    "Gen 3:1-9"
    ],
    "ref": false
   },
-  "GenJ.01b": {
-   "name": "Gen(JB) J01b (3:6–4:5)",
+  "GenJS.02": {
+   "name": "Gen(JB+RF) S02 (3:10–4:16)",
    "ranges": [
-    "Gen 3:6-24",
-    "Gen 4:1-5"
+    "Gen 3:10-24",
+    "Gen 4:1-16"
    ],
    "ref": false
   },
-  "GenJ.02": {
-   "name": "Gen(JB) J02 (4:6–7:3)",
+  "GenJS.03": {
+   "name": "Gen(JB+RF) S03 (4:17–8:20)",
    "ranges": [
-    "Gen 4:6-26",
+    "Gen 4:17-24,26",
     "Gen 5:29",
     "Gen 6:1-6,8",
-    "Gen 7:1-3"
+    "Gen 7:1-5,10,12,23",
+    "Gen 8:8-12,20"
    ],
    "ref": false
   },
-  "GenJ.03": {
-   "name": "Gen(JB) J03 (7:4–10:27)",
+  "GenJS.04": {
+   "name": "Gen(JB+RF) S04 (8:21–11:9)",
    "ranges": [
-    "Gen 7:4-5,10,12,23",
-    "Gen 8:8-12,20-22",
+    "Gen 8:21-22",
     "Gen 9:20-21,23-27",
-    "Gen 10:8-19,21,25-27"
+    "Gen 10:8-19,21,25-30",
+    "Gen 11:1-9"
    ],
    "ref": false
   },
-  "GenJ.04": {
-   "name": "Gen(JB) J04 (10:28–13:2)",
+  "GenJ.01": {
+   "name": "Gen(JB) J01 (12:1–13:17)",
    "ranges": [
-    "Gen 10:28-30",
-    "Gen 11:1-9,29-30",
     "Gen 12:1-3,6-20",
-    "Gen 13:1-2"
-   ],
-   "ref": false
-  },
-  "GenJ.05": {
-   "name": "Gen(JB) J05 (13:3–14:17)",
-   "ranges": [
-    "Gen 13:3-5,7-10,13-18",
-    "Gen 14:1-17"
-   ],
-   "ref": false
-  },
-  "GenJ.06": {
-   "name": "Gen(JB) J06 (14:21–18:18)",
-   "ranges": [
-    "Gen 14:21,23-24",
-    "Gen 16:2,4-8,10-14",
-    "Gen 18:1-18"
-   ],
-   "ref": false
-  },
-  "GenJ.07": {
-   "name": "Gen(JB) J07 (18:19–19:13)",
-   "ranges": [
-    "Gen 18:19-33",
-    "Gen 19:1-13"
-   ],
-   "ref": false
-  },
-  "GenJ.08": {
-   "name": "Gen(JB) J08 (19:14–21:27)",
-   "ranges": [
-    "Gen 19:14-28,30-38",
-    "Gen 21:1,7,22-24,27"
-   ],
-   "ref": false
-  },
-  "GenJ.09": {
-   "name": "Gen(JB) J09 (21:31–24:22)",
-   "ranges": [
-    "Gen 21:31-33",
-    "Gen 22:20-24",
-    "Gen 24:1-22"
-   ],
-   "ref": false
-  },
-  "GenJ.10": {
-   "name": "Gen(JB) J10 (24:23–50)",
-   "ranges": [
-    "Gen 24:23-50"
-   ],
-   "ref": false
-  },
-  "GenJ.11": {
-   "name": "Gen(JB) J11 (24:51–25:34)",
-   "ranges": [
-    "Gen 24:51-66",
-    "Gen 25:1-6,21-25,27-34"
-   ],
-   "ref": false
-  },
-  "GenJ.12": {
-   "name": "Gen(JB) J12 (26:1–27:2)",
-   "ranges": [
-    "Gen 26:1-12,16-17,19-33",
-    "Gen 27:1-2"
-   ],
-   "ref": false
-  },
-  "GenJ.13": {
-   "name": "Gen(JB) J13 (27:3–32)",
-   "ranges": [
-    "Gen 27:3-32"
-   ],
-   "ref": false
-  },
-  "GenJ.14": {
-   "name": "Gen(JB) J14 (27:33–29:9)",
-   "ranges": [
-    "Gen 27:33-45",
-    "Gen 28:10,13-15",
-    "Gen 29:1-9"
-   ],
-   "ref": false
-  },
-  "GenJ.15": {
-   "name": "Gen(JB) J15 (29:10–30:10)",
-   "ranges": [
-    "Gen 29:10-23,25-28,30-35",
-    "Gen 30:1-2,5-10"
-   ],
-   "ref": false
-  },
-  "GenJ.16": {
-   "name": "Gen(JB) J16 (30:11–32:6)",
-   "ranges": [
-    "Gen 30:11-16,25-42",
-    "Gen 31:3",
-    "Gen 32:4-6"
-   ],
-   "ref": false
-  },
-  "GenJ.17": {
-   "name": "Gen(JB) J17 (32:7–33:7)",
-   "ranges": [
-    "Gen 32:7-27,33",
-    "Gen 33:1-7"
-   ],
-   "ref": false
-  },
-  "GenJ.18": {
-   "name": "Gen(JB) J18 (33:8–37:6)",
-   "ranges": [
-    "Gen 33:8-17",
-    "Gen 34:1,5,7,26,30-31",
-    "Gen 35:1-5,7-8,21",
-    "Gen 37:3-6"
-   ],
-   "ref": false
-  },
-  "GenJ.19": {
-   "name": "Gen(JB) J19 (37:7–38:15)",
-   "ranges": [
-    "Gen 37:7-10,19-20,23,26-27,31-35",
-    "Gen 38:1-15"
-   ],
-   "ref": false
-  },
-  "GenJ.20": {
-   "name": "Gen(JB) J20 (38:16–39:12)",
-   "ranges": [
-    "Gen 38:16-30",
-    "Gen 39:2-12"
-   ],
-   "ref": false
-  },
-  "GenJ.21": {
-   "name": "Gen(JB) J21 (39:13–42:18)",
-   "ranges": [
-    "Gen 39:13-23",
-    "Gen 41:41-43,57",
-    "Gen 42:1-18"
-   ],
-   "ref": false
-  },
-  "GenJ.22": {
-   "name": "Gen(JB) J22 (42:19–43:7)",
-   "ranges": [
-    "Gen 42:19-38",
-    "Gen 43:1-7"
-   ],
-   "ref": false
-  },
-  "GenJ.23": {
-   "name": "Gen(JB) J23 (43:8–34)",
-   "ranges": [
-    "Gen 43:8-34"
-   ],
-   "ref": false
-  },
-  "GenJ.24": {
-   "name": "Gen(JB) J24 (44:1–30)",
-   "ranges": [
-    "Gen 44:1-30"
-   ],
-   "ref": false
-  },
-  "GenJ.25": {
-   "name": "Gen(JB) J25 (44:31–45:25)",
-   "ranges": [
-    "Gen 44:31-34",
-    "Gen 45:1-25"
-   ],
-   "ref": false
-  },
-  "GenJ.26": {
-   "name": "Gen(JB) J26 (45:26–47:21)",
-   "ranges": [
-    "Gen 45:26-28",
-    "Gen 46:28-34",
-    "Gen 47:1-4,12-21"
-   ],
-   "ref": false
-  },
-  "GenJ.27": {
-   "name": "Gen(JB) J27 (47:22–50:22)",
-   "ranges": [
-    "Gen 47:22-26,29-31",
-    "Gen 50:1-11,14-22"
+    "Gen 13:1-5,7-10,13-17"
    ],
    "ref": false
   },
   "GenJRF.01": {
-   "name": "Gen(RF) J01 (2:5–3:8)",
+   "name": "Gen(RF) J01 (12:1–13:10)",
    "ranges": [
-    "Gen 2:5-25",
-    "Gen 3:1-8"
+    "Gen 12:1-3,6-20",
+    "Gen 13:1-5,7-10"
    ],
    "ref": false
   },
   "GenJRF.02": {
-   "name": "Gen(RF) J02 (3:9–4:14)",
+   "name": "Gen(RF) J02 (13:13–16:7)",
    "ranges": [
-    "Gen 3:9-24",
-    "Gen 4:1-14"
+    "Gen 13:13-18",
+    "Gen 15:1-12,17-21",
+    "Gen 16:1-2,4-7"
+   ],
+   "ref": false
+  },
+  "GenJ.02": {
+   "name": "Gen(JB) J02 (13:18–18:22)",
+   "ranges": [
+    "Gen 13:18",
+    "Gen 16:2,4-8,10-14",
+    "Gen 18:1-22"
    ],
    "ref": false
   },
   "GenJRF.03": {
-   "name": "Gen(RF) J03 (4:15–7:19)",
+   "name": "Gen(RF) J03 (16:8–18:22)",
    "ranges": [
-    "Gen 4:15-24,26",
-    "Gen 5:29",
-    "Gen 6:1-8",
-    "Gen 7:1-5,7,10,12,17-19"
+    "Gen 16:8-14",
+    "Gen 18:1-22"
+   ],
+   "ref": false
+  },
+  "GenJS.05": {
+   "name": "Gen(JB+RF) S05 (18:23–19:16)",
+   "ranges": [
+    "Gen 18:23-33",
+    "Gen 19:1-16"
+   ],
+   "ref": false
+  },
+  "GenJ.03": {
+   "name": "Gen(JB) J03 (19:17–24:2)",
+   "ranges": [
+    "Gen 19:17-28,30-38",
+    "Gen 21:1,7,22-24,27,31-33",
+    "Gen 22:20-24",
+    "Gen 24:1-2"
    ],
    "ref": false
   },
   "GenJRF.04": {
-   "name": "Gen(RF) J04 (7:20–10:21)",
+   "name": "Gen(RF) J04 (19:17–24:2)",
    "ranges": [
-    "Gen 7:20,22-23",
-    "Gen 8:6,8-12,20-22",
-    "Gen 9:18-27",
-    "Gen 10:8-19,21"
+    "Gen 19:17-28,30-38",
+    "Gen 21:1,7",
+    "Gen 22:20-24",
+    "Gen 24:1-2"
+   ],
+   "ref": false
+  },
+  "GenJS.06": {
+   "name": "Gen(JB+RF) S06 (24:3–31)",
+   "ranges": [
+    "Gen 24:3-31"
+   ],
+   "ref": false
+  },
+  "GenJS.07": {
+   "name": "Gen(JB+RF) S07 (24:32–61)",
+   "ranges": [
+    "Gen 24:32-61"
+   ],
+   "ref": false
+  },
+  "GenJ.04": {
+   "name": "Gen(JB) J04 (24:62–26:10)",
+   "ranges": [
+    "Gen 24:62-66",
+    "Gen 25:1-6,21-25,27-34",
+    "Gen 26:1-10"
    ],
    "ref": false
   },
   "GenJRF.05": {
-   "name": "Gen(RF) J05 (10:23–12:19)",
+   "name": "Gen(RF) J05 (24:62–26:11)",
    "ranges": [
-    "Gen 10:23-30",
-    "Gen 11:1-9",
-    "Gen 12:1-3,6-19"
+    "Gen 24:62-66",
+    "Gen 25:21-34",
+    "Gen 26:1-11"
+   ],
+   "ref": false
+  },
+  "GenJ.05": {
+   "name": "Gen(JB) J05 (26:11–27:13)",
+   "ranges": [
+    "Gen 26:11-12,16-17,19-33",
+    "Gen 27:1-13"
    ],
    "ref": false
   },
   "GenJRF.06": {
-   "name": "Gen(RF) J06 (12:20–15:19)",
+   "name": "Gen(RF) J06 (26:12–27:13)",
    "ranges": [
-    "Gen 12:20",
-    "Gen 13:1-5,7-10,13-18",
-    "Gen 15:1-12,17-19"
+    "Gen 26:12,16-17,19-33",
+    "Gen 27:1-13"
+   ],
+   "ref": false
+  },
+  "GenJS.08": {
+   "name": "Gen(JB+RF) S08 (27:14–41)",
+   "ranges": [
+    "Gen 27:14-41"
+   ],
+   "ref": false
+  },
+  "GenJ.06": {
+   "name": "Gen(JB) J06 (27:42–29:23)",
+   "ranges": [
+    "Gen 27:42-45",
+    "Gen 28:10,13-15",
+    "Gen 29:1-23"
    ],
    "ref": false
   },
   "GenJRF.07": {
-   "name": "Gen(RF) J07 (15:20–18:16)",
+   "name": "Gen(RF) J07 (27:42–29:16)",
    "ranges": [
-    "Gen 15:20-21",
-    "Gen 16:1-2,4-14",
-    "Gen 18:1-16"
+    "Gen 27:42-45",
+    "Gen 28:10,13-16,19",
+    "Gen 29:1-16"
    ],
    "ref": false
   },
   "GenJRF.08": {
-   "name": "Gen(RF) J08 (18:17–19:12)",
+   "name": "Gen(RF) J08 (29:17–30:34)",
    "ranges": [
-    "Gen 18:17-33",
-    "Gen 19:1-12"
+    "Gen 29:17-35",
+    "Gen 30:25-34"
+   ],
+   "ref": false
+  },
+  "GenJ.07": {
+   "name": "Gen(JB) J07 (29:25–30:31)",
+   "ranges": [
+    "Gen 29:25-28,30-35",
+    "Gen 30:1-2,5-16,25-31"
+   ],
+   "ref": false
+  },
+  "GenJ.08": {
+   "name": "Gen(JB) J08 (30:32–32:18)",
+   "ranges": [
+    "Gen 30:32-42",
+    "Gen 31:3",
+    "Gen 32:4-18"
    ],
    "ref": false
   },
   "GenJRF.09": {
-   "name": "Gen(RF) J09 (19:13–22:22)",
+   "name": "Gen(RF) J09 (30:35–34:3)",
    "ranges": [
-    "Gen 19:13-28,30-38",
-    "Gen 21:1,7",
-    "Gen 22:20-22"
+    "Gen 30:35-43",
+    "Gen 31:3,17",
+    "Gen 32:4-13",
+    "Gen 33:1,4,16",
+    "Gen 34:1-3"
+   ],
+   "ref": false
+  },
+  "GenJ.09": {
+   "name": "Gen(JB) J09 (32:19–34:7)",
+   "ranges": [
+    "Gen 32:19-27,33",
+    "Gen 33:1-17",
+    "Gen 34:1,5,7"
    ],
    "ref": false
   },
   "GenJRF.10": {
-   "name": "Gen(RF) J10 (22:23–24:28)",
+   "name": "Gen(RF) J10 (34:4–30)",
    "ranges": [
-    "Gen 22:23-24",
-    "Gen 24:1-28"
+    "Gen 34:4-30"
+   ],
+   "ref": false
+  },
+  "GenJ.10": {
+   "name": "Gen(JB) J10 (34:26–38:1)",
+   "ranges": [
+    "Gen 34:26,30-31",
+    "Gen 35:1-5,7-8,21",
+    "Gen 37:3-10,19-20,23,26-27,31-35",
+    "Gen 38:1"
    ],
    "ref": false
   },
   "GenJRF.11": {
-   "name": "Gen(RF) J11 (24:29–55)",
+   "name": "Gen(RF) J11 (34:31–38:1)",
    "ranges": [
-    "Gen 24:29-55"
+    "Gen 34:31",
+    "Gen 35:21-22",
+    "Gen 36:31-39",
+    "Gen 37:3,5-11,19-20,23,25-27,31-35",
+    "Gen 38:1"
+   ],
+   "ref": false
+  },
+  "GenJS.09": {
+   "name": "Gen(JB+RF) S09 (38:2–39:2)",
+   "ranges": [
+    "Gen 38:2-30",
+    "Gen 39:2"
+   ],
+   "ref": false
+  },
+  "GenJ.11": {
+   "name": "Gen(JB) J11 (39:3–41:43)",
+   "ranges": [
+    "Gen 39:3-23",
+    "Gen 41:41-43"
    ],
    "ref": false
   },
   "GenJRF.12": {
-   "name": "Gen(RF) J12 (24:56–26:5)",
+   "name": "Gen(RF) J12 (39:3–42:10)",
    "ranges": [
-    "Gen 24:56-67",
-    "Gen 25:21-34",
-    "Gen 26:1-5"
+    "Gen 39:3-23",
+    "Gen 42:1-4,6,8-10"
+   ],
+   "ref": false
+  },
+  "GenJ.12": {
+   "name": "Gen(JB) J12 (41:57–42:27)",
+   "ranges": [
+    "Gen 41:57",
+    "Gen 42:1-27"
    ],
    "ref": false
   },
   "GenJRF.13": {
-   "name": "Gen(RF) J13 (26:6–27:3)",
+   "name": "Gen(RF) J13 (42:11–43:12)",
    "ranges": [
-    "Gen 26:6-33",
-    "Gen 27:1-3"
+    "Gen 42:11-20,26-34,38",
+    "Gen 43:1-12"
+   ],
+   "ref": false
+  },
+  "GenJ.13": {
+   "name": "Gen(JB) J13 (42:28–43:12)",
+   "ranges": [
+    "Gen 42:28-38",
+    "Gen 43:1-12"
+   ],
+   "ref": false
+  },
+  "GenJS.10": {
+   "name": "Gen(JB+RF) S10 (43:13–44:5)",
+   "ranges": [
+    "Gen 43:13,15-34",
+    "Gen 44:1-5"
+   ],
+   "ref": false
+  },
+  "GenJS.11": {
+   "name": "Gen(JB+RF) S11 (44:6–34)",
+   "ranges": [
+    "Gen 44:6-34"
+   ],
+   "ref": false
+  },
+  "GenJS.12": {
+   "name": "Gen(JB+RF) S12 (45:1–46:28)",
+   "ranges": [
+    "Gen 45:1-2,4-28",
+    "Gen 46:28"
+   ],
+   "ref": false
+  },
+  "GenJ.14": {
+   "name": "Gen(JB) J14 (46:29–47:23)",
+   "ranges": [
+    "Gen 46:29-34",
+    "Gen 47:1-4,12-23"
    ],
    "ref": false
   },
   "GenJRF.14": {
-   "name": "Gen(RF) J14 (27:4–33)",
+   "name": "Gen(RF) J14 (46:29–50:22)",
    "ranges": [
-    "Gen 27:4-33"
-   ],
-   "ref": false
-  },
-  "GenJRF.15": {
-   "name": "Gen(RF) J15 (27:34–29:9)",
-   "ranges": [
-    "Gen 27:34-45",
-    "Gen 28:10,13-16,19",
-    "Gen 29:1-9"
-   ],
-   "ref": false
-  },
-  "GenJRF.16": {
-   "name": "Gen(RF) J16 (29:10–30:29)",
-   "ranges": [
-    "Gen 29:10-35",
-    "Gen 30:25-29"
-   ],
-   "ref": false
-  },
-  "GenJRF.17": {
-   "name": "Gen(RF) J17 (30:30–32:13)",
-   "ranges": [
-    "Gen 30:30-43",
-    "Gen 31:3,17",
-    "Gen 32:4-13"
-   ],
-   "ref": false
-  },
-  "GenJRF.18": {
-   "name": "Gen(RF) J18 (33:1–34:27)",
-   "ranges": [
-    "Gen 33:1,4,16",
-    "Gen 34:1-27"
-   ],
-   "ref": false
-  },
-  "GenJRF.19": {
-   "name": "Gen(RF) J19 (34:28–37:32)",
-   "ranges": [
-    "Gen 34:28-31",
-    "Gen 35:21-22",
-    "Gen 36:31-39",
-    "Gen 37:3,5-11,19-20,23,25-27,31-32"
-   ],
-   "ref": false
-  },
-  "GenJRF.20": {
-   "name": "Gen(RF) J20 (37:33–38:27)",
-   "ranges": [
-    "Gen 37:33-35",
-    "Gen 38:1-27"
-   ],
-   "ref": false
-  },
-  "GenJRF.21": {
-   "name": "Gen(RF) J21 (38:28–39:23)",
-   "ranges": [
-    "Gen 38:28-30",
-    "Gen 39:1-23"
-   ],
-   "ref": false
-  },
-  "GenJRF.22": {
-   "name": "Gen(RF) J22 (42:1–43:6)",
-   "ranges": [
-    "Gen 42:1-4,6,8-20,26-34,38",
-    "Gen 43:1-6"
-   ],
-   "ref": false
-  },
-  "GenJRF.23": {
-   "name": "Gen(RF) J23 (43:7–33)",
-   "ranges": [
-    "Gen 43:7-13,15-33"
-   ],
-   "ref": false
-  },
-  "GenJRF.24": {
-   "name": "Gen(RF) J24 (43:34–44:30)",
-   "ranges": [
-    "Gen 43:34",
-    "Gen 44:1-30"
-   ],
-   "ref": false
-  },
-  "GenJRF.25": {
-   "name": "Gen(RF) J25 (44:31–45:27)",
-   "ranges": [
-    "Gen 44:31-34",
-    "Gen 45:1-2,4-27"
-   ],
-   "ref": false
-  },
-  "GenJRF.26": {
-   "name": "Gen(RF) J26 (45:28–50:22)",
-   "ranges": [
-    "Gen 45:28",
-    "Gen 46:28-34",
+    "Gen 46:29-34",
     "Gen 47:1-4,29-31",
     "Gen 50:1-11,14,22"
+   ],
+   "ref": false
+  },
+  "GenJ.15": {
+   "name": "Gen(JB) J15 (47:24–50:22)",
+   "ranges": [
+    "Gen 47:24-26,29-31",
+    "Gen 50:1-11,14-22"
    ],
    "ref": false
   },
@@ -949,69 +844,68 @@
   "GenJRF": {
    "name": "Genesis (J source - RF)",
    "short": "Gen-J*(RF)",
-   "notes": "Genesis J passages following Richard Elliott Friedman's source divisions, from the J list in 'The Hidden Book in the Bible', with the owner's corrections from Friedman's 'The Bible with Sources Revealed' (Gen 15:1-12 and 47:1-4). Verses are the ones Friedman lists as J. Seven partial verses the owner checked by hand count as whole J verses (Gen 4:26, 21:1, 33:1, 37:3, 37:25, 43:23, 50:22); the other partial verses (a or b halves, 20 verses) are left out, which matches how the Gen-J*(JB) corpus treats Baden's mixed verses. Gen 49:1-27 (poetry, in parentheses in Friedman's list) is left out. 779 verses, 16,864 tokens, in 26 units of about 650 tokens (615-680), packed in story order at verse boundaries. Verse numbers are Hebrew (Masoretic, as in the Open Scriptures text the app uses): Friedman's Gen 32:4-14a is read as Hebrew numbering. Per-verse source codes are in the project file Genesis_author_codes.csv (column RF_author: J, JX = partial). 697 of its verses also appear in Gen-J*(JB) (which has 822 J verses, 125 of them not in this list); the two lists are independent scholarly references, so they share verses (for example Gen 15:1-12 is E in Baden).",
+   "notes": "Genesis J passages following Richard Elliott Friedman's source divisions, from the J list in 'The Hidden Book in the Bible', with the owner's corrections from Friedman's 'The Bible with Sources Revealed' (Gen 15:1-12 and 47:1-4). Verses are the ones Friedman lists as J. Seven partial verses the owner checked by hand count as whole J verses (Gen 4:26, 21:1, 33:1, 37:3, 37:25, 43:23, 50:22); the other partial verses (a or b halves, 20 verses) are left out, which matches how the Gen-J*(JB) corpus treats Baden's mixed verses. Gen 49:1-27 (poetry, in parentheses in Friedman's list) is left out. 760 verses (the 779 J verses minus 19 that Baden does not list as J, left out of the chapters where the two scholars nearly agree: Gen 2–13, 18–19, 24, 26–27, 38–39, 43–46; rebuilt 2026-12-15), 16,497 tokens, in 26 units of 559–702 tokens (mean 635), packed in story order at verse boundaries. 12 of the units are shared with Gen-J*(JB) ('Gen(JB+RF) S01' and so on) and 14 are RF only; the units between the agreed chapters are cut separately for each scholar. Verse numbers are Hebrew (Masoretic, as in the Open Scriptures text the app uses): Friedman's Gen 32:4-14a is read as Hebrew numbering. Per-verse source codes are in the project file Genesis_author_codes.csv (column RF_author: J, JX = partial). 697 of its verses also appear in Gen-J*(JB) (797 verses, 100 of them not in this list); the two lists are independent scholarly references, so they share verses (for example Gen 15:1-12 is E in Baden).",
    "units": [
+    "GenJS.01",
+    "GenJS.02",
+    "GenJS.03",
+    "GenJS.04",
     "GenJRF.01",
     "GenJRF.02",
     "GenJRF.03",
+    "GenJS.05",
     "GenJRF.04",
+    "GenJS.06",
+    "GenJS.07",
     "GenJRF.05",
     "GenJRF.06",
+    "GenJS.08",
     "GenJRF.07",
     "GenJRF.08",
     "GenJRF.09",
     "GenJRF.10",
     "GenJRF.11",
+    "GenJS.09",
     "GenJRF.12",
     "GenJRF.13",
-    "GenJRF.14",
-    "GenJRF.15",
-    "GenJRF.16",
-    "GenJRF.17",
-    "GenJRF.18",
-    "GenJRF.19",
-    "GenJRF.20",
-    "GenJRF.21",
-    "GenJRF.22",
-    "GenJRF.23",
-    "GenJRF.24",
-    "GenJRF.25",
-    "GenJRF.26"
+    "GenJS.10",
+    "GenJS.11",
+    "GenJS.12",
+    "GenJRF.14"
    ]
   },
   "GenJ": {
    "name": "Genesis (J source - JB)",
    "short": "Gen-J*(JB)",
-   "notes": "Genesis J passages following Joel Baden's source divisions, as marked in navy blue on the Genesis page of the Wikiversity Documentary Hypothesis resource (Bible/King James/Documentary Hypothesis/Genesis), with the footnotes to Baden's explanations. Only verses coloured entirely as J are included, plus (since 2026-12-07) verses where another source accounts for under 10% of the verse (19 verses, nearly all single-word redactional inserts such as 'Elohim' in 'YHWH Elohim' in Gen 2–3, and Gen 41:57); other mixed verses are left out, so chapters are only partly covered. Chapters 15, 17, 20 and 23 have no wholly J verses and are absent. Gen 49 (poetry) is left out. Units are sized to about 650 tokens each, to match the Gen-E(B) units; Gen J01 was split in two (about 550 tokens each) when the Gen 2–3 verses were added on 2026-12-07. Verse numbers are Hebrew (Masoretic, as in the Open Scriptures text the app uses). The Wikiversity page uses English (KJV) numbers, which differ in Genesis only at 31:55–32:32 (English 31:55 = Hebrew 32:1, English 32:1–32 = Hebrew 32:2–33); the Gen 32 verses were converted on 2026-12-07.",
+   "notes": "Genesis J passages following Joel Baden's source divisions, as marked in navy blue on the Genesis page of the Wikiversity Documentary Hypothesis resource (Bible/King James/Documentary Hypothesis/Genesis), with the footnotes to Baden's explanations. Only verses coloured entirely as J are included, plus (since 2026-12-07) verses where another source accounts for under 10% of the verse (19 verses, nearly all single-word redactional inserts such as 'Elohim' in 'YHWH Elohim' in Gen 2–3, and Gen 41:57); other mixed verses are left out, so chapters are only partly covered. Chapters 15, 17, 20 and 23 have no wholly J verses and are absent, and Gen 14 is left out (see below). Gen 49 (poetry) is left out. Rebuilt on 2026-12-15 so that it can share units with Gen-J*(RF): Gen 14 (20 verses) is left out; in the chapters where Baden and Friedman nearly agree on J (Gen 2–13, 18–19, 24, 26–27, 38–39, 43–46) the five verses that Friedman does not list as J are left out too (Gen 4:25, 11:29–30, 43:14, 45:3), and the units there are identical to Gen-J*(RF)'s ('Gen(JB+RF) S01' and so on). 797 verses, 17,553 tokens, 27 units of 563–736 tokens (mean 650): 12 shared with Gen-J*(RF) and 15 for Baden only, in story order. The units between the agreed chapters are cut separately for each scholar. Verse numbers are Hebrew (Masoretic, as in the Open Scriptures text the app uses). The Wikiversity page uses English (KJV) numbers, which differ in Genesis only at 31:55–32:32 (English 31:55 = Hebrew 32:1, English 32:1–32 = Hebrew 32:2–33); the Gen 32 verses were converted on 2026-12-07.",
    "units": [
+    "GenJS.01",
+    "GenJS.02",
+    "GenJS.03",
+    "GenJS.04",
     "GenJ.01",
-    "GenJ.01b",
     "GenJ.02",
+    "GenJS.05",
     "GenJ.03",
+    "GenJS.06",
+    "GenJS.07",
     "GenJ.04",
     "GenJ.05",
+    "GenJS.08",
     "GenJ.06",
     "GenJ.07",
     "GenJ.08",
     "GenJ.09",
     "GenJ.10",
+    "GenJS.09",
     "GenJ.11",
     "GenJ.12",
     "GenJ.13",
+    "GenJS.10",
+    "GenJS.11",
+    "GenJS.12",
     "GenJ.14",
-    "GenJ.15",
-    "GenJ.16",
-    "GenJ.17",
-    "GenJ.18",
-    "GenJ.19",
-    "GenJ.20",
-    "GenJ.21",
-    "GenJ.22",
-    "GenJ.23",
-    "GenJ.24",
-    "GenJ.25",
-    "GenJ.26",
-    "GenJ.27"
+    "GenJ.15"
    ]
   },
   "GenE": {
