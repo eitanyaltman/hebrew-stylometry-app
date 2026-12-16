@@ -945,6 +945,39 @@
     "P-aux"
    ]
   },
+  "GenJRF": {
+   "name": "Genesis (J source - RF)",
+   "short": "Gen-J*(RF)",
+   "notes": "Genesis J passages following Richard Elliott Friedman's source divisions, from the J list in 'The Hidden Book in the Bible', with the owner's corrections from Friedman's 'The Bible with Sources Revealed' (Gen 15:1-12 and 47:1-4). Verses are the ones Friedman lists as J. Seven partial verses the owner checked by hand count as whole J verses (Gen 4:26, 21:1, 33:1, 37:3, 37:25, 43:23, 50:22); the other partial verses (a or b halves, 20 verses) are left out, which matches how the Gen-J*(JB) corpus treats Baden's mixed verses. Gen 49:1-27 (poetry, in parentheses in Friedman's list) is left out. 779 verses, 16,864 tokens, in 26 units of about 650 tokens (637-661), packed in story order at verse boundaries. Verse numbers are Hebrew (Masoretic, as in the Open Scriptures text the app uses): Friedman's Gen 32:4-14a is read as Hebrew numbering. Per-verse source codes are in the project file Genesis_author_codes.csv (column RF_author: J, JX = partial). 697 of its verses also appear in Gen-J*(JB) (which has 822 J verses, 125 of them not in this list); the two lists are independent scholarly references, so they share verses (for example Gen 15:1-12 is E in Baden).",
+   "units": [
+    "GenJRF.01",
+    "GenJRF.02",
+    "GenJRF.03",
+    "GenJRF.04",
+    "GenJRF.05",
+    "GenJRF.06",
+    "GenJRF.07",
+    "GenJRF.08",
+    "GenJRF.09",
+    "GenJRF.10",
+    "GenJRF.11",
+    "GenJRF.12",
+    "GenJRF.13",
+    "GenJRF.14",
+    "GenJRF.15",
+    "GenJRF.16",
+    "GenJRF.17",
+    "GenJRF.18",
+    "GenJRF.19",
+    "GenJRF.20",
+    "GenJRF.21",
+    "GenJRF.22",
+    "GenJRF.23",
+    "GenJRF.24",
+    "GenJRF.25",
+    "GenJRF.26"
+   ]
+  },
   "GenJ": {
    "name": "Genesis (J source - JB)",
    "short": "Gen-J*(JB)",
@@ -994,39 +1027,6 @@
     "GenE.07",
     "GenE.08",
     "GenE.09"
-   ]
-  },
-  "GenJRF": {
-   "name": "Genesis (J source - RF)",
-   "short": "Gen-J*(RF)",
-   "notes": "Genesis J passages following Richard Elliott Friedman's source divisions, from the J list in 'The Hidden Book in the Bible', with the owner's corrections from Friedman's 'The Bible with Sources Revealed' (Gen 15:1-12 and 47:1-4). Verses are the ones Friedman lists as J. Seven partial verses the owner checked by hand count as whole J verses (Gen 4:26, 21:1, 33:1, 37:3, 37:25, 43:23, 50:22); the other partial verses (a or b halves, 20 verses) are left out, which matches how the Gen-J*(JB) corpus treats Baden's mixed verses. Gen 49:1-27 (poetry, in parentheses in Friedman's list) is left out. 779 verses, 16,864 tokens, in 26 units of about 650 tokens (637-661), packed in story order at verse boundaries. Verse numbers are Hebrew (Masoretic, as in the Open Scriptures text the app uses): Friedman's Gen 32:4-14a is read as Hebrew numbering. Per-verse source codes are in the project file Genesis_author_codes.csv (column RF_author: J, JX = partial). 697 of its verses also appear in Gen-J*(JB) (which has 822 J verses, 125 of them not in this list); the two lists are independent scholarly references, so they share verses (for example Gen 15:1-12 is E in Baden).",
-   "units": [
-    "GenJRF.01",
-    "GenJRF.02",
-    "GenJRF.03",
-    "GenJRF.04",
-    "GenJRF.05",
-    "GenJRF.06",
-    "GenJRF.07",
-    "GenJRF.08",
-    "GenJRF.09",
-    "GenJRF.10",
-    "GenJRF.11",
-    "GenJRF.12",
-    "GenJRF.13",
-    "GenJRF.14",
-    "GenJRF.15",
-    "GenJRF.16",
-    "GenJRF.17",
-    "GenJRF.18",
-    "GenJRF.19",
-    "GenJRF.20",
-    "GenJRF.21",
-    "GenJRF.22",
-    "GenJRF.23",
-    "GenJRF.24",
-    "GenJRF.25",
-    "GenJRF.26"
    ]
   },
   "ExNar": {
